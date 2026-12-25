@@ -1,0 +1,273 @@
+/* 手機頁的樣式；.hc 開頭的骨架與元件後台也一起用，.hc-phone 開頭的只給手機頁 */
+.hc-phone .pass-deck {position:relative;height:452px;margin:8px 24px 0}
+.hc-phone .pass-deck>div {border-radius:26px;box-shadow:0 21px 34px -17px #14221b66,0 2px 5px #14221b1f;z-index:1}
+.hc-phone .pass-deck.has-next>div:first-child {position:absolute!important;left:13px;top:13px;border-radius:26px;transform:translateX(21px) scale(.94);transform-origin:right center;filter:saturate(.7) brightness(.92)}
+.hc-phone .pass-deck.has-next>div:last-child {transform:translateX(-8px)}
+.hc-phone .pass-band {margin:16px 24px 0}
+.hc-phone .pass-help {margin:8px auto 0;padding:0 21px;width:fit-content}
+.hc-phone .pass-hint {display:flex;align-items:center;justify-content:center;gap:8px;margin-top:21px;font-size:16px;color:var(--ash)}
+.hc-phone .pass-hint .ht-i {color:var(--slate)}
+
+/* ───── 骨架：上半頁整片是答案 ───── */
+.hc .pg {position:absolute;inset:0;display:flex;flex-direction:column}
+.hc .pg.has-dock {padding-bottom:97px}
+.hc .ans {position:relative;display:flex;flex-direction:column;min-height:397px;padding:0 24px;background:var(--bg);--bg:var(--celadon);--tone:var(--pine)}
+.hc .t-info {--bg:var(--mist);--tone:var(--slate)}
+.hc .t-hold {--bg:var(--sand);--tone:#7a5640}
+.hc .t-end {--bg:var(--stone);--tone:#5d665f}
+.hc .ans .apphead {padding-inline:0;flex:none}
+.hc .bar {display:flex;align-items:center;height:89px;padding-top:34px;flex:none;font-size:17px;font-weight:650}
+.hc .bar button {width:48px;margin-left:-14px}
+.hc .bar>span+* {margin-left:auto}
+.hc .ans h1 {font-size:45px;line-height:1.12;letter-spacing:-.045em}
+.hc .ans h1.m {font-size:37px}
+.hc .ans h1.clock {display:flex;flex-direction:column;gap:3px}
+.hc .num {font-family:var(--num);font-variant-numeric:tabular-nums lining-nums}
+.hc .ans h1.clock b {font-size:97px;line-height:.92;font-weight:640;letter-spacing:-.065em;margin-left:-5px}
+.hc .ans h1 small {font-size:34px;font-weight:780}
+.hc .eye {font-size:17px;font-weight:600;margin:8px 0 5px}
+.hc .lead {font-size:18px;line-height:1.5;margin-top:13px;max-width:330px}
+.hc .ans-band {margin:auto -24px 0;padding-top:21px}
+.hc .ans .band {--tone:inherit;height:107px}
+.hc .ans .band-rail {height:47px;background:#ffffff8c;box-shadow:none}
+.hc .ans .band-nums {bottom:54px}
+.hc .ans .band-now {height:79px}
+.hc .ans .band-mark {bottom:16px;width:15px;height:15px;margin-left:-7.5px;box-shadow:0 0 0 2px #fff}
+/* 很多人先後到：一個人一條細線，靠得近也數得出來 */
+.hc .ans .band-mark.tick {bottom:10px;width:3px;height:27px;margin-left:-1.5px;transform:none;border:0;background:#fff;box-shadow:none}
+.hc .band-now b {white-space:nowrap}
+.hc .hg {font-style:normal;margin-left:-.5em}
+.hc .band-now.l b {transform:none;left:-1px}
+.hc .band-now.r b {transform:translateX(-100%);left:3px}
+.hc .band-span em,.hc .band-gap em {position:absolute;left:0;right:0;top:0;bottom:0;display:grid;place-items:center;font:600 15px var(--mono);font-size:clamp(0px,(100cqw*var(--fw,1) - var(--tw,0px))*999,15px);font-style:normal;color:#fff;white-space:nowrap;z-index:1}
+.hc .band-rail {container-type:inline-size}
+.hc .band-span.soft {background:none}
+.hc .band-span.soft em {color:var(--ink)}
+.hc .band-span.other em {color:var(--ink)}
+.hc .band-span.other em {background:#ffffffb3;inset:auto 13px 11px;justify-self:center;padding:2px 8px;width:fit-content;margin:auto;border-radius:3px}
+.hc .band-span:has(em)~.band-ticks {opacity:.35}
+/* 字在上、虛線在下，中間留空，才不會疊在一起 */
+.hc .band-gap {position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,#c33d18 0 5px,transparent 5px 10px) 0 78%/100% 2px no-repeat}
+.hc .band-gap em {color:var(--rust);background:none;inset:0 0 15px;font-family:"HT Sans TC";font-weight:700}
+.hc .body {flex:1;min-height:0;padding:13px 24px 0;overflow:auto;scrollbar-width:none}
+.hc .body .progress {margin-top:21px;font-size:18px}
+.hc .foot {padding:13px 24px 34px;display:grid;gap:10px;flex:none}
+.hc .has-dock .foot {padding-bottom:17px}
+.hc .foot .plain {justify-self:center;padding:0 13px}
+.hc .rv {display:flex;align-items:center;gap:8px;text-align:right;font-size:17px;font-weight:650;color:var(--ink)}
+.hc .rv .ht-i {width:16px;height:16px;color:var(--ash)}
+.hc .body .row>:first-child {font-size:16px;flex:none}
+.hc .toast {position:absolute;left:24px;right:24px;bottom:113px;z-index:10;background:var(--ink);color:#fff;padding:16px 21px;border-radius:8px;font-size:16px;text-align:center;animation:hcp-toast 2.6s var(--ease) both}
+@keyframes hcp-toast {0% {transform:translateY(21px);opacity:0} 9%,88% {transform:none;opacity:1} 100% {opacity:0}}
+.hc .fld {display:grid;gap:3px;padding:10px 0;border-bottom:1px solid #8a988e}
+.hc .fld span {font-size:15px;color:var(--ash)}
+.hc .fld input {font-size:21px;font-weight:650;min-height:44px;width:100%}
+.hc .fld em {font-style:normal;font-size:15px;color:var(--ash)}
+.hc .tel {font-size:55px;font-weight:640;letter-spacing:-.04em;margin-top:13px;line-height:1}
+
+/* 沒有細節的頁：色塊一路延伸到按鈕上方 */
+.hc .full .ans {flex:1}
+.hc .full .foot {padding-top:21px}
+.hc .scene {display:block;width:390px;margin:auto -24px 0;mix-blend-mode:multiply;align-self:center;filter:brightness(1.08) contrast(1.04);-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
+.hc .mini {position:relative;height:26px;background:#19231f12;flex:1}
+.hc .mini i {position:absolute;top:0;bottom:0;background:var(--pine)}
+.hc .mini i.past {background:#8b776a}
+.hc .mini i.other {background:repeating-linear-gradient(-55deg,#e5e6df 0 4px,#a5aca3 4px 6px)}
+.hc .mini i.pick {background:var(--slate)}
+.hc .mini b {position:absolute;top:8px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:var(--pine);box-shadow:0 0 0 2px #fff}
+.hc .mini i~b {background:#fff;box-shadow:none}
+.hc .mini b.out {background:#fff;border:2px solid var(--pine);box-shadow:none}
+.hc .mini b.no {background:var(--orange);box-shadow:0 0 0 2px #fff}
+.hc .mini u {position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--orange)}
+.hc .primary.risk {background:var(--rust)}
+.hc .primary.risk:hover {background:#7e240d}
+
+/* 答案裡可以拖的時段 */
+.hc .ans .range {height:auto;padding:0;background:none;margin:auto 0 0;position:static}
+.hc .ans .range .measure {height:76px;font-size:55px;font-weight:640;letter-spacing:-.055em}
+.hc .ans .range .hint {position:static;font-size:15px;order:-1;margin:0 0 5px;text-align:left}
+.hc .ans .range {display:flex;flex-direction:column}
+.hc .ans .range .band {height:89px;margin:0 -24px}
+.hc .ans .grip {bottom:-3px}
+.hc .ans .band-nums span:first-child,.hc .ans .band-nums span:last-child {visibility:hidden}
+.hc .ans-band .band-nums span:first-child,.hc .ans-band .band-nums span:last-child {visibility:visible}
+
+/* 門：進不去的時候，先看你在哪一扇 */
+.hc .doors {display:flex;justify-content:space-between;align-items:flex-end;margin:auto 0 0}
+.hc .dr {display:grid;justify-items:center;gap:8px;min-height:0;position:relative;font-size:16px;font-weight:650}
+.hc .dr>i {position:relative;display:grid;place-items:center;width:89px;height:144px;background:#fff8;border:2px solid var(--ink);border-bottom-width:5px;font-style:normal;transition:background-color .2s}
+.hc .dr>i:after {content:"";position:absolute;right:10px;top:52%;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.hc .dr>i b {font:640 45px/1 var(--num)}
+.hc .dr.goal>i {background:var(--pine);border-color:var(--pine);color:#fff}
+.hc .dr.goal>i:after {background:#fff}
+.hc .pick3 {padding-bottom:47px}
+.hc .pick3 .dr:hover>i {background:var(--ink);color:#fff}
+.hc .pick3 em {position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:15px;color:var(--pine);font-weight:700}
+.hc .pick3 .dr:first-child em {left:0;transform:none}
+.hc .walk {align-items:center;padding:21px 13px 26px}
+.hc .walk .dr>i {width:97px;height:157px}
+.hc .walk .dr {margin:0}
+.hc .walk .here>i:before {content:"";width:21px;height:21px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 8px #ff572d3d}
+.hc .walk .way {flex:1;display:grid;place-items:center;padding-bottom:26px}
+.hc .walk .way .ht-i {width:42px;height:42px}
+.hc-phone .p-help.s-door .ans {min-height:477px}
+.hc-phone .p-help.s-wrongdoor .ans {min-height:466px}
+
+/* ───── 別人會收到的通行碼：從色塊底邊升上來 ───── */
+.hc-phone .peek {position:relative;flex:1;margin:21px -24px 0;overflow:hidden}
+.hc-phone .peek>div {position:absolute!important;left:24px;top:8px;border-radius:26px;box-shadow:0 21px 42px -13px #14221b80;animation:hcp-rise .55s var(--ease) both}
+@keyframes hcp-rise {from {transform:translateY(120px)}}
+.hc .qrbox {width:233px;padding:16px;background:#fff;margin:auto;border-radius:8px;box-shadow:0 13px 26px -13px #14221b59}
+.hc .qrbox svg {display:block;width:100%;height:auto}
+.hc .qrbox~.lead {margin:0 0 24px;text-align:center;max-width:none}
+.hc-phone .p-face.s-code .lead,.hc-phone .p-crew.s-invite .lead {order:3;text-align:center;margin:0 0 26px;max-width:none}
+.hc .minidoor {margin:auto;border-radius:13px;overflow:hidden;box-shadow:0 0 0 8px #14181a,0 21px 34px -8px #14221b80}
+
+/* 第一次來：用 LINE 掃的時候看到的樣子 */
+.hc-phone .vf-view {flex:1;background:#14181a 50% 40%/auto 118%;color:#fff;position:relative;display:flex;flex-direction:column;padding:0 24px;box-shadow:inset 0 0 0 999px #1014169c}
+.hc-phone .vf-frame {margin:auto;width:267px;height:301px;display:grid;place-items:center;background:linear-gradient(#fff,#fff) 0 0/42px 4px,linear-gradient(#fff,#fff) 0 0/4px 42px,linear-gradient(#fff,#fff) 100% 0/42px 4px,linear-gradient(#fff,#fff) 100% 0/4px 42px,linear-gradient(#fff,#fff) 0 100%/42px 4px,linear-gradient(#fff,#fff) 0 100%/4px 42px,linear-gradient(#fff,#fff) 100% 100%/42px 4px,linear-gradient(#fff,#fff) 100% 100%/4px 42px;background-repeat:no-repeat}
+.hc-phone .vf-sign {width:199px;padding:13px 21px 13px;background:#fff;color:var(--ink);text-align:center;border-radius:5px;transform:rotate(-1.4deg);box-shadow:0 13px 26px #000a}
+.hc-phone .vf-sign b {display:block;font-size:24px;font-weight:800}
+.hc-phone .vf-sign svg {display:block;width:157px;height:auto;margin:8px 0}
+.hc-phone .vf-sign span {font-size:17px;font-weight:650}
+.hc-phone .vf-view>p {text-align:center;font-size:17px;padding-bottom:34px}
+
+/* 清單 */
+.hc .item {display:grid;grid-template-columns:1fr auto;gap:3px 13px;align-items:center;width:100%;min-height:63px;padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-size:17px}
+.hc .item .who {font-weight:700}
+.hc .item .when {font-size:17px;text-align:right}
+.hc .item .mini {grid-column:1/-1;height:21px}
+.hc .item .mini b {top:5.5px}
+.hc .item .st {font-size:16px;color:var(--ash);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.hc .item:not(:has(.mini)) {grid-template-columns:1fr auto 97px}
+.hc .item:has(.mini) .st {grid-column:1/-1;text-align:left}
+.hc .todo {color:var(--rust)!important;font-weight:700!important}
+.hc-phone .p-stay .item:not(:has(.mini)),.hc-phone .p-guests .item:not(:has(.mini)),.hc-phone .p-bookings .item:not(:has(.mini)) {grid-template-columns:1fr auto}
+.hc-phone .p-guests .item .when,.hc-phone .p-stay .item .when {display:none}
+.hc .dayrow {display:grid;grid-template-columns:29px 1fr 89px;gap:13px;align-items:center;width:100%;min-height:55px;border-bottom:1px solid var(--line);text-align:left;font-size:17px;font-weight:700}
+.hc .dayrow em {font-style:normal;font-size:15px;font-weight:500;text-align:right;color:var(--ash)}
+.hc .dayrow em b {display:block}
+.hc .axis {position:relative;height:26px;font-size:15px}
+.hc .axis span {position:absolute;transform:translateX(-50%)}
+.hc .axis span:first-child {transform:none}.hc .axis span:last-child {transform:translateX(-100%)}
+.hc .axis.in {margin:0 102px 0 42px}
+.hc .pair {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.hc .foot .pair {margin:0}
+
+/* 場地與場所：小場景加一句話 */
+.hc .spot {width:100%;display:grid;grid-template-columns:123px 1fr auto;gap:16px;align-items:center;text-align:left;min-height:110px;border-bottom:1px solid var(--line);padding:8px 0}
+.hc .spot .scene {-webkit-mask:none;mask:none;filter:none;width:123px;height:92px;object-fit:cover;margin:0;border-radius:8px;mix-blend-mode:normal}
+.hc .spot span {font-size:16px;color:var(--ash);font-weight:500}
+.hc .spot b {display:block;font-size:21px;color:var(--ink);font-weight:760;line-height:1.35}
+.hc .spot.on>.ht-i {color:var(--pine)}
+
+/* 二選一、分段選、付款方式、開關 */
+.hc .fork {display:grid;grid-template-columns:1fr 1fr;gap:13px;padding-top:21px}
+.hc .fork button {flex-direction:column;align-items:flex-start;gap:5px;padding:21px;min-height:199px;background:#fff;border:1px solid #8a988e;border-radius:8px;text-align:left;font-size:16px;color:var(--ash);font-weight:500}
+.hc .fork .ht-i {width:55px;height:55px;margin-bottom:auto;color:var(--ink)}
+.hc .fork b {font-size:24px;color:var(--ink);font-weight:760}
+.hc .fork button:hover {background:var(--celadon);border-color:var(--pine)}
+.hc .seg {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:13px 0 0;border:1px solid var(--ink);border-radius:5px;overflow:hidden}
+.hc .seg button {min-height:55px;font-size:17px}
+.hc .seg button+button {border-left:1px solid var(--ink)}
+.hc .seg .on {background:var(--ink);color:#fff}
+.hc .band-span.plus {background:var(--ink)}
+.hc .band-span.zone {background:var(--pine)}
+.hc .way {display:grid;grid-template-columns:42px 1fr 34px;gap:13px;align-items:center;width:100%;min-height:89px;border-bottom:1px solid var(--line);text-align:left}
+.hc .way .ht-i {width:37px;height:37px}
+.hc .way span {font-size:16px;color:var(--ash);font-weight:500}
+.hc .way b {display:block;font-size:21px;color:var(--ink);font-weight:760}
+.hc .way u {width:34px;height:34px;border:1.5px solid #8a988e;border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.hc .way .on,.hc .way.on u {background:var(--ink);border-color:var(--ink);color:#fff}
+.hc .way u .ht-i {width:19px;height:19px}
+.hc .ans h1.sum {display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.hc .ans h1.sum .cur {font:640 34px var(--num)}
+.hc .ans h1.sum b {font-size:123px;line-height:1;letter-spacing:-.07em;font-weight:640}
+.hc-phone .p-pay.s-choose .ans,.hc-phone .p-walkin.s-pay .ans {min-height:343px;padding-bottom:26px}
+.hc .sumline {font-size:89px;font-weight:640;letter-spacing:-.065em;line-height:1;margin:auto 0 34px}
+.hc .tog {display:grid;grid-template-columns:1fr 60px;gap:13px;align-items:center;width:100%;min-height:89px;border-bottom:1px solid var(--line);text-align:left}
+.hc .tog span {font-size:16px;color:var(--ash);font-weight:500}
+.hc .tog b {display:block;font-size:20px;color:var(--ink);font-weight:720}
+.hc .tog i {width:60px;height:34px;border-radius:17px;background:#a9b2aa;position:relative;transition:background-color .2s}
+.hc .tog i:after {content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .24s var(--ease)}
+.hc .tog.on i {background:var(--pine)}
+.hc .tog.on i:after {transform:translateX(26px)}
+
+/* 名單一格一個人；次數一洞一次 */
+.hc .seats {display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:auto 0 34px}
+.hc .seats i {aspect-ratio:1;border:1.5px solid #20493f80;border-radius:50%}
+.hc .seats .on {background:#ffffffd9;border-color:var(--ink)}
+.hc .seats .in {background:var(--pine);border-color:var(--pine)}
+.hc .holes {display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:auto 0 34px}
+.hc .holes i {aspect-ratio:1;border-radius:50%;border:2px dashed #49658b8c;display:grid;place-items:center;font:640 24px var(--num);color:transparent}
+.hc .holes .on {background:#fff;border:2px solid var(--ink);color:var(--ink)}
+
+/* 會議室：三間並排 */
+.hc-phone .p-meeting .axis {margin-left:110px}
+.hc .room {display:grid;grid-template-columns:97px 1fr;gap:13px;align-items:center;width:100%;min-height:63px;text-align:left;font-size:15px;color:var(--ash);font-weight:500}
+.hc .room b {display:block;font-size:17px;color:var(--ink);font-weight:720}
+.hc .room .mini {height:37px}
+.hc .room.on b {color:var(--slate)}
+
+/* 怎麼用 */
+.hc .how {display:grid;gap:21px}
+.hc .how li {display:grid;grid-template-columns:63px 1fr;gap:16px;align-items:center}
+.hc .how .ht-i {width:55px;height:55px}
+.hc .how b {font-size:21px;font-weight:760}
+.hc .how p {font-size:17px;color:var(--ash)}
+
+/* 有細節的頁：答案短一點，讓清單露出來 */
+.hc-phone .p-me .ans,.hc-phone .p-reserve.s-choose .ans {min-height:220px;padding-bottom:21px}
+.hc-phone .p-me.s-remove .ans,.hc-phone .p-me.s-pending .ans,.hc-phone .p-me.s-face .ans {min-height:360px}
+.hc-phone .p-invite.s-list .ans,.hc-phone .p-crew.s-members .ans,.hc-phone .p-records.s-list .ans,.hc-phone .p-attendance.s-history .ans,.hc-phone .p-stay.s-guests .ans {min-height:240px;padding-bottom:24px}
+.hc-phone .p-crew.s-today .ans {min-height:320px}
+.hc-phone .p-meeting.s-slots .ans {min-height:290px;padding-bottom:21px}
+.hc-phone .p-join.s-invite .ans {min-height:470px}
+.hc-phone .p-guests.s-list .ans,.hc-phone .p-guests.s-arrived .ans {min-height:440px}
+.hc-phone .p-worksite .row {min-height:68px}
+.hc .ans h1.sum .k {font-size:97px}
+
+/* ───── 複查後補的 ───── */
+/* 說明只在標點後換行；開頭的全形括號往外掛，左緣才對得齊 */
+.hc .lead .cl {display:inline-block}
+.hc-phone .item .who,.hc-phone .eye,.hc-phone .lead .cl {text-spacing-trim:trim-start}
+.hc-phone .rv.hang {margin-right:-.42em}
+/* 證底下：不能用的時候，解法和「進不去？」並排 */
+.hc-phone .pass-do {display:grid;grid-template-columns:1fr auto;gap:10px;margin:13px 24px 0}
+.hc-phone .pass-do>:only-child {grid-column:1/-1}
+.hc-phone .pass-do .primary {padding:0 16px}
+.hc-phone .pass-do .secondary+.secondary,.hc-phone .pass-do .primary+.secondary {width:auto;padding:0 13px;font-size:16px}
+.hc-phone .pass-do .secondary.later {grid-column:1/-1;width:100%;font-size:17px}
+/* 按鈕右邊的一句話，跟「進不去？」同一個位置，不多佔一排 */
+.hc-phone .pass-side {align-self:center;font-size:16px;line-height:21px;color:var(--ash)}
+/* 抬頭右邊的入口 */
+.hc-phone .headlink {flex:none;white-space:nowrap;font-size:16px;font-weight:650;gap:3px;margin-right:-5px}
+.hc-phone .headlink .ht-i {width:15px;height:15px}
+.hc-phone .item .when .ht-i {display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-left:8px;color:var(--ash)}
+/* 門牌號在上、門把在下，才不會看成「1.」 */
+.hc-phone .pick3 .dr>i {place-items:start center;padding-top:21px}
+.hc-phone .pick3 .dr>i:after {top:67%}
+.hc .walk .walk-to {flex:1;display:grid;place-items:center;padding-bottom:26px}
+.hc .walk .walk-to .ht-i {width:42px;height:42px}
+.hc-phone .tel {font-size:63px;margin:34px 0 0}
+/* 這次適用的那一條規則 */
+.hc-phone .row.hot>:first-child,.hc-phone .row.hot .rv {color:var(--rust);font-weight:750}
+.hc-phone .range .hint.bad {color:var(--rust);font-weight:750}
+.hc-phone .primary:disabled {background:#8b958d;cursor:default}
+.hc-phone .foot .pair .plain {width:100%}
+/* 名單三個問題共用一張圖 */
+.hc-phone .p-guests:not(.s-full) .ans {min-height:410px}
+.hc-phone .p-guests .seg {margin:3px 0 8px}
+.hc-phone .legend {display:flex;gap:21px;margin-top:16px;font-size:15px;color:var(--ash)}
+.hc-phone .legend span {display:flex;align-items:center;gap:8px}
+.hc-phone .legend b {width:10px;height:10px;transform:rotate(45deg);background:var(--pine)}
+.hc-phone .legend .out {background:#fff;border:2px solid var(--pine)}
+.hc-phone .legend .no {background:var(--orange)}
+.hc-phone .p-walkin.s-choose .ans {min-height:343px;padding-bottom:26px}
+.hc-phone .fork button {min-height:267px}
+.hc-phone .sumline {white-space:nowrap}
+.hc-phone .sumline.k {font-size:71px}
+/* 共用的 QR 已經自帶四格白邊，外框不再加一圈，碼才夠大 */
+.hc-phone .qrbox {padding:0}
+.hc-phone .vf-sign svg {width:189px;margin:-5px -16px -8px}
+.hc-phone .tel .hg {margin-left:-.36em}

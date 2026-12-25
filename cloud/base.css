@@ -1,0 +1,124 @@
+/*
+ * 手機頁與後台共用的底：顏色、字、按鈕、時間帶、底部彈出層。
+ * 全部收在 .hc 底下，因為會和八套門機主題放在同一頁。各頁自己的樣式寫在 phone.css／admin.css。
+ */
+.hc {
+  --ink:#19231f; --ash:#4e5953; --paper:#f6f7f2; --card:#fff; --celadon:#c9d9bf; --mist:#d7e0ee; --sand:#f1d1ae; --stone:#e2e2db;
+  --pine:#204b40; --slate:#49658b; --orange:#ff572d; --rust:#a53113; --line:#ced4cd; --edge:24px;
+  --mono:"DM Mono","HT Sans TC",sans-serif; --num:"Geist","HT Sans TC",sans-serif; --ease:cubic-bezier(.2,.72,.24,1);
+  position:relative; overflow:hidden; isolation:isolate; background:var(--paper); color:var(--ink); text-align:left;
+  font:500 16px/1.45 "HT Sans TC",sans-serif; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; text-wrap-style:balance;
+}
+/* 斷行：字和字中間不斷，只斷在標點和 base.js 的 HC.tidy 放的斷點，每行字數接近。門機與通行碼照主題自己的。
+   手機和後台以外的地方要用：外層加 class="wrap-zh"，字放好以後叫一次 HC.tidy(外層) */
+.wrap-zh {word-break:keep-all;text-wrap-style:balance}
+:is(.hc,.wrap-zh) :has(>wbr),.wrap-zh:has(>wbr) {overflow-wrap:anywhere}
+:where(.hc .ht-stage) {word-break:normal;text-wrap-style:auto}
+.hc :where(time) {white-space:nowrap}
+.hc-phone {width:390px;height:844px}
+.hc-admin {width:1440px;height:900px;--edge:55px;background:#fbfcf8}
+.hc-admin.is-mobile {width:390px;height:844px;--edge:21px;background:var(--paper)}
+.hc :where(*,*::before,*::after) {box-sizing:border-box}
+.hc :where(h1,h2,h3,h4,p,ul,ol,dl,dd,figure) {margin:0;padding:0}
+.hc :where(ul,ol) {list-style:none}
+.hc :where(h1,h2,h3,h4) {line-height:1.15;letter-spacing:-.035em;font-weight:780;text-wrap:balance}
+.hc :where(.ht-stage p) {text-wrap:pretty}
+.hc :where(button,input,select,textarea) {color:inherit;font:inherit;border:0;background:none;padding:0;min-width:0;letter-spacing:inherit}
+.hc :where(button,a,select) {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hc :where(button) {display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-weight:650;transition:background-color .2s,color .2s,transform .16s}
+.hc :where(button:active) {transform:translateY(2px) scale(.985)}
+.hc :focus-visible {outline:3px solid var(--slate);outline-offset:2px}
+.hc .ht-i {width:21px;height:21px;display:block;flex:none}
+
+/* 按鈕：一頁最多一個主要動作。右下的切角是整套唯一的按鈕記號。 */
+.hc .primary,.hc .secondary {width:100%;min-height:55px;padding:0 21px;justify-content:space-between;font-size:17px;border-radius:5px;text-align:left}
+.hc .primary {background:var(--ink);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+.hc .primary:hover {background:var(--pine)}
+.hc .secondary {border:1px solid #8a988e}
+.hc .secondary:hover {background:#e5ecdf}
+.hc .plain {min-height:48px;font-size:16px}
+.hc .plain:hover {color:var(--slate)}
+.hc .danger {color:var(--rust)}
+
+/* 抬頭與底部三個入口 */
+.hc .brand {display:flex;align-items:center;gap:5px;mix-blend-mode:multiply}
+.hc .brand img:first-child {width:48px}
+.hc .brand img+img {width:91px}
+.hc .apphead {padding:34px var(--edge) 0;height:89px;display:flex;align-items:center;justify-content:space-between}
+.hc .apphead .where {display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.hc .dock {position:absolute;bottom:0;left:0;right:0;height:97px;display:flex;justify-content:space-around;padding:0 13px 26px;border-top:1px solid var(--line);background:var(--paper);z-index:2}
+.hc .dock button {font-size:15px;flex:1;flex-direction:column;gap:3px;color:var(--ash);font-weight:500;position:relative}
+.hc .dock .ht-i {height:24px;width:24px}
+.hc .dock .on,.hc .dock button:hover {color:var(--pine);font-weight:750}
+.hc .dock .on:before {content:"";height:3px;width:42px;background:var(--pine);position:absolute;top:-1px}
+
+/* 時間帶：全產品共用的記號。實心＝可以進的時段，橘線＝現在。 */
+.hc .band {position:relative;height:96px;font:500 15px/19px var(--mono);--tone:var(--pine);--bleed:0px}
+.hc .band-nums {position:absolute;left:0;right:0;bottom:46px;height:19px}
+.hc .band-nums span {position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hc .band-rail {position:absolute;left:0;right:0;bottom:0;height:38px;background:#fff9;box-shadow:inset 0 0 0 1px #19231f14}
+.hc .band-span {position:absolute;top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));background:var(--tone);transform-origin:left;animation:hc-sweep .5s var(--ease)}
+.hc .band-span.past {background:#765e50}
+.hc .band-span.other {background:repeating-linear-gradient(-55deg,#e5e6df 0 4px,#9aa198 4px 6px)}
+.hc .band-ticks {position:absolute;inset:0}
+.hc .band-ticks i {position:absolute;bottom:0;height:9px;border-left:1px solid #3348398a}
+.hc .band-ticks .half {height:15px}
+.hc .band-ticks .major {height:28px}
+.hc .band-ticks.lit i {border-color:#ffffffb8}
+.hc .band-ticks.lit .major {border-color:#fff}
+.hc .band-now {position:absolute;left:var(--now);bottom:0;width:2px;height:70px;margin-left:-1px;background:var(--orange);z-index:2;transition:left .48s var(--ease)}
+.hc .band-now b {position:absolute;bottom:100%;left:1px;transform:translateX(-50%);background:var(--orange);color:#171b16;padding:2px 8px;border-radius:3px;font:500 17px/22px var(--mono)}
+.hc .band-now:before {content:"";position:absolute;left:1px;top:0;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--orange)}
+.hc .band-mark {position:absolute;left:var(--at);bottom:12px;width:13px;height:13px;margin-left:-6px;transform:rotate(45deg);background:var(--pine);border:2px solid var(--pine);z-index:1;box-shadow:0 0 0 2px var(--paper)}
+.hc .band-mark.out {background:#fff}
+.hc .band-mark.no {background:var(--rust);border-color:var(--rust)}
+.hc .band-mark.help {background:var(--orange);border-color:var(--orange);border-radius:50%}
+@keyframes hc-sweep {from {transform:scaleX(0)}}
+
+/* 可以拖的時段 */
+.hc .range {position:relative;background:var(--celadon);border-radius:13px;padding:13px 21px 0;height:212px}
+.hc .range .measure {display:flex;height:76px;justify-content:space-between;align-items:center;font:650 45px var(--num);letter-spacing:-.035em}
+.hc .range .measure .ht-i {width:29px;height:29px}
+.hc .range .band {height:62px}
+.hc .range .hint {position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:15px}
+.hc .grip {position:absolute;bottom:-7px;width:52px;height:52px;margin-left:-26px;touch-action:none;cursor:ew-resize;z-index:3}
+.hc .grip:before {content:"";position:absolute;background:var(--ink);width:22px;height:52px;border-radius:6px;box-shadow:0 3px 5px #1a242645}
+.hc .grip:after {content:"";position:absolute;height:17px;width:3px;border-inline:1px solid #fff}
+.hc .grip:active {transform:none}
+.hc .grip:active:before {background:var(--rust)}
+
+/* 一行一件事：左邊是什麼，右邊是現在怎樣 */
+.hc .row {display:flex;justify-content:space-between;align-items:center;gap:13px;width:100%;min-height:58px;border-bottom:1px solid var(--line);text-align:left;font-weight:550}
+.hc .row>:first-child {color:var(--ash);font-size:15px;font-weight:500}
+.hc .row time,.hc .mono {font:500 17px var(--mono)}
+.hc button.row:hover {background:#eff2eb}
+.hc .pick {position:relative;display:flex;align-items:center}
+.hc .pick select {appearance:none;font-size:17px;font-weight:600;padding:0 24px 0 8px;min-height:48px;field-sizing:content;text-align:right}
+.hc .pick .ht-i {width:15px;position:absolute;right:0;pointer-events:none}
+
+/* 進度：已經做到哪一步 */
+.hc .progress li {position:relative;padding:0 0 26px 34px;color:var(--ash)}
+.hc .progress li:last-child {padding-bottom:0}
+.hc .progress li:before {content:"";position:absolute;left:5px;top:6px;width:11px;height:11px;border:1px solid;transform:rotate(45deg)}
+.hc .progress li:not(:last-child):after {content:"";position:absolute;left:11px;top:21px;bottom:-3px;width:1px;background:#8d9d92}
+.hc .progress .done {color:var(--pine);font-weight:750}
+.hc .progress .done:before {background:var(--pine)}
+
+/* 由下往上的小窗（桌機置中） */
+.hc .overlay {position:absolute;inset:0;z-index:9;display:flex;align-items:flex-end;background:#14221b59;animation:hc-veil .24s both}
+.hc .sheet {background:var(--paper);width:100%;padding:13px 26px 42px;border-radius:21px 21px 0 0;animation:hc-rise .36s var(--ease);max-height:96%;overflow:auto}
+.hc .sheet>header {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:21px}
+.hc .sheet>header h3 {font-size:18px}
+.hc .sheet>header button {width:48px;margin-right:-13px}
+.hc .sheet h2 {font-size:30px;margin-bottom:8px}
+.hc .sheet h2+p {font-size:17px;margin-bottom:21px;color:var(--ash);line-height:1.6}
+.hc .sheet>button+button {margin-top:13px}
+.hc-admin:not(.is-mobile) .overlay {align-items:center;justify-content:center}
+.hc-admin:not(.is-mobile) .sheet {width:500px;border-radius:13px;padding:21px 34px 34px}
+@keyframes hc-rise {from {transform:translateY(65px);opacity:0}}
+@keyframes hc-veil {from {background:transparent}}
+@keyframes hc-in {from {transform:translateX(21px);opacity:0}}
+.hc>.view {position:absolute;inset:0;animation:hc-in .3s var(--ease)}
+.hc>.view.still {animation:none}
+@media (prefers-reduced-motion:reduce) {.hc *,.hc *::before,.hc *::after {animation:none!important;transition:none!important}}

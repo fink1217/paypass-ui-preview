@@ -1,0 +1,335 @@
+/* 光門。底圖都由 src/lightset.py 用同一個光源方向算出來，畫面 1 px 對底圖 3 px。
+   字只有兩種顏色：--lit 是被照亮的牆的米白，--ink 是沒被照到的牆的深藍（取兩張牆的平均色）。字由門機即時疊上去，不可以靠底圖、混色或遮罩，陰影最多一層。
+   --u（0→1）是光打開的進度，換頁時由 theme.js 推動；平常是 1。--slim（0 或 1）是光柱有沒有收窄。 */
+.t-lightdoor{--lit:#f4eee0;--ink:#2c3d54;--u:1;--slim:0;background:#24334a;color:var(--lit)}
+.t-lightdoor h1,.t-lightdoor p,.t-lightdoor b{font-weight:inherit;white-space:nowrap}
+
+/* ── 牆與連續圖 ── */
+.t-lightdoor .w,.t-lightdoor .film{position:absolute;left:0;top:0;width:272px;height:480px;display:block;background-size:100% 100%}
+.t-lightdoor .film{transition:opacity .2s}
+.t-lightdoor .film.gone{opacity:0}
+.t-lightdoor.opening .w:not(:first-child),.t-lightdoor.opening :is(.dn,.grow){visibility:hidden}
+/* 等待：光從門腳沿著兩邊門框往上爬，在門頂會合 */
+.t-lightdoor .climb{-webkit-mask:conic-gradient(from 180deg at 50% 58%,#000 calc(var(--u)*200deg - 20deg),#0000 calc(var(--u)*200deg)),conic-gradient(from 180deg at 50% 58%,#0000 calc(360deg - var(--u)*200deg),#000 calc(380deg - var(--u)*200deg));mask:conic-gradient(from 180deg at 50% 58%,#000 calc(var(--u)*200deg - 20deg),#0000 calc(var(--u)*200deg)),conic-gradient(from 180deg at 50% 58%,#0000 calc(360deg - var(--u)*200deg),#000 calc(380deg - var(--u)*200deg))}
+
+/* ── 字：光與影 ── */
+.t-lightdoor .lt{color:var(--lit)}
+.t-lightdoor .st{color:var(--ink)}
+.t-lightdoor .hang{margin-left:-.46em}
+
+/* ── 門聯：直排標題＋說明 ── */
+.t-lightdoor .cp{position:absolute;display:flex;flex-direction:row-reverse;gap:10px;align-items:flex-start;opacity:calc((var(--u) - .3)*2.2)}
+.t-lightdoor .cp.end{align-items:flex-end}
+.t-lightdoor .cp h1{writing-mode:vertical-rl;font-size:46px;line-height:50px;font-weight:380;letter-spacing:1px}
+.t-lightdoor .cp p{writing-mode:vertical-rl;font-size:20px;line-height:22px;font-weight:430;letter-spacing:1px}
+
+.t-lightdoor .cp p.two{line-height:26px}                                    /* 兩欄的距離要比字距大，才不會橫著讀 */
+
+/* ── 橫排標題 ── */
+.t-lightdoor .hd{position:absolute;left:22px;top:24px;opacity:calc((var(--u) - .3)*2.2)}
+.t-lightdoor .hd h1{font-size:50px;line-height:56px;font-weight:350;margin-left:-2px}
+.t-lightdoor .hd p{font-size:20px;line-height:26px;font-weight:430;margin-top:13px}
+
+/* ── 石塊 ── */
+.t-lightdoor :is(.stone,.key,.step){isolation:isolate}                      /* 字疊在按住那層影子上面，但不可以疊到下一頁去 */
+.t-lightdoor .stone,.t-lightdoor .key{position:absolute;display:grid;place-items:center;white-space:nowrap;overflow:visible}
+.t-lightdoor .stone{font-size:18px;font-weight:520;letter-spacing:.5px}
+.t-lightdoor .stone.long{letter-spacing:0}
+/* 左石塊在陰影裡，正面再壓暗一點，亮字才夠清楚；右石塊的字擺在被照亮的那一段，不落到側邊陰影 */
+.t-lightdoor .stone.a{background:rgba(36,51,74,0.10)}
+.t-lightdoor .stone.b{padding-right:20px}
+.t-lightdoor .stone.b.long{font-size:17px}
+.t-lightdoor .stone.up{padding-right:0}
+.t-lightdoor .stone.up.a.long{font-size:17px;line-height:20px}
+.t-lightdoor .stone span,.t-lightdoor .key span,.t-lightdoor .step span{position:relative;z-index:1;transition:transform .22s;opacity:calc((var(--u) - .62)*3)}
+.t-lightdoor .dn{position:absolute;opacity:0;transition:opacity .24s;pointer-events:none}
+.t-lightdoor .is-down>.dn{opacity:1;transition-duration:.05s}
+/* 退回牆裡：光從左上來，牆洞的上緣與左緣把影子落在石面上 */
+.t-lightdoor .sunk{inset:0;background:#24334a1f;box-shadow:inset 0 11px 9px -5px #24334ad9,inset 9px 0 9px -5px #24334a99}
+.t-lightdoor .is-down>span{transform:scale(.975) translateY(1px);transition-duration:.05s}
+/* 按住時明暗反過來，遠看也知道按到了：亮的石塊陷回牆裡，牆洞的影子從左上蓋下來；暗的石塊有光打上來、字變成影子 */
+.t-lightdoor button:is(.stone,.key,.step)::after{content:"";position:absolute;inset:0;background:linear-gradient(168deg,#2c3d54b3,#2c3d5466 34%,#2c3d543d 68%,#2c3d5414);opacity:0;transition:opacity .22s;pointer-events:none}
+.t-lightdoor button.step::after{inset:var(--face)}
+.t-lightdoor button:is(.stone,.key,.step).is-down::after{opacity:1;transition-duration:.04s}
+.t-lightdoor .stone:is(.a,.c,.c2)::after{inset:2px;background:linear-gradient(90deg,#c9a58c,#efdcc0 5px,#f4eee0 11px);box-shadow:0 0 16px #f4e3c659}
+.t-lightdoor .stone:is(.a,.c,.c2).is-down span{color:var(--ink)}
+.t-lightdoor .back{position:absolute;right:0;top:0;width:58px;height:96px;font-size:18px;font-weight:480}
+.t-lightdoor .back span{position:absolute;right:22px;top:30px;writing-mode:vertical-rl;line-height:20px;letter-spacing:3px;opacity:calc((var(--u) - .5)*2)}
+/* 只有字的鍵（返回、設定、語言）：按住時光打在那一塊牆上，字變成影子；放開光就收走 */
+.t-lightdoor :where(.back,.gear,.tg,.langs button){position:relative;isolation:isolate}
+.t-lightdoor :where(.back,.gear,.tg,.langs button)::before{content:"";position:absolute;z-index:-1;inset:8px 6px;background:linear-gradient(90deg,#c9a58c,#efdcc0 5px,#f4eee0 11px);box-shadow:0 0 16px #f4e3c659;opacity:0;transition:opacity .22s}
+.t-lightdoor :is(.back,.gear,.tg,.langs button).is-down::before{opacity:1;transition-duration:.04s}
+.t-lightdoor :is(.back,.gear,.tg,.langs button).is-down,.t-lightdoor :is(.back,.langs button).is-down .lt{color:var(--ink)}
+.t-lightdoor .back::before{inset:14px 12px 14px 8px}
+
+/* ── 刻在牆上的時間 ── */
+.t-lightdoor .cv i{position:absolute;width:44px;height:104px;background-size:440px 416px;background-position:calc(var(--n)*-44px) calc(var(--r)*-104px)}
+.t-lightdoor .cv i:nth-child(1){left:18px;--r:0}.t-lightdoor .cv i:nth-child(2){left:61px;--r:1}
+.t-lightdoor .cv i:nth-child(3){left:123px;--r:2}.t-lightdoor .cv i:nth-child(4){left:166px;--r:3}
+.t-lightdoor .cv.digit i{top:254px;background-image:url(assets/digit.webp)}
+/* 光從刻痕裡透出來的數字：還沒到的時刻、冷卻倒數 */
+.t-lightdoor .num{position:absolute;left:.3px;width:272px;height:97px;font:265 113px/97px "Big Shoulders";color:#f4ebd6;text-shadow:-.7px -.5px 10px #fac794d9;transition:opacity .6s}
+.t-lightdoor .num i{position:absolute;top:0;width:72px;margin-left:-36px;text-align:center;font-style:normal}
+.t-lightdoor .num .dot{transform:translateY(-23px) scale(.75,.944);transform-origin:50% 92px}        /* 冒號縮成兩個方點，對齊數字的正中間 */
+.t-lightdoor .cv{transition:opacity .26s}
+.t-lightdoor.opening :is(.cv,.num,.flat){opacity:0}                       /* 門停好了，時間才亮起來 */
+
+/* ── 待機 ── */
+.t-lightdoor .date{position:absolute;left:24px;top:420px;font-size:18px;font-weight:420;letter-spacing:.5px;opacity:calc((var(--u) - .7)*3.4)}
+.t-lightdoor .idle-say{position:absolute;left:22px;top:40px;font-size:30px;font-weight:350;white-space:nowrap}
+.t-lightdoor .idle-note{position:absolute;left:24px;top:220px;font-size:16px;font-weight:430}
+.t-lightdoor .breath{opacity:0;animation:ld-breath 9s ease-in-out infinite}
+@keyframes ld-breath{0%,100%{opacity:0}50%{opacity:1}}
+
+/* ── 有人來：人站進光裡。鏡頭在最底下，上面蓋一層半透明的灰泥：最上緣是光，往下漸漸看得到人，再摻一點石板灰藍，人才會落在牆上而不是貼上去 ── */
+.t-lightdoor .me{position:absolute;left:118px;top:0;width:118px;height:324px;overflow:hidden;opacity:calc((var(--u) - .45)*2)}
+.t-lightdoor .me .ht-cam{left:-34px;right:-30px;transition:transform .42s}
+.t-lightdoor .me::after{content:"";position:absolute;inset:0;background:linear-gradient(#6f86a800 60px,#6f86a84f 170px,#6f86a885 260px),url(assets/main.webp) -118px 0/272px 480px;-webkit-mask:linear-gradient(#000 10px,#000000eb 36px,#000000ba 61px,#0000008a 86px,#00000075 112px 168px,#0000008f 200px,#000000ab 240px,#000000bf 320px);mask:linear-gradient(#000 10px,#000000eb 36px,#000000ba 61px,#0000008a 86px,#00000075 112px 168px,#0000008f 200px,#000000ab 240px,#000000bf 320px)}
+/* 光的左緣是柔的：遮罩跟著光柱收窄往右移 */
+.t-lightdoor :is(.me,.rise){-webkit-mask:linear-gradient(90deg,#0000 118px,#000 133px) calc(var(--slim)*36px - 118px) 0/236px 100% no-repeat;mask:linear-gradient(90deg,#0000 118px,#000 133px) calc(var(--slim)*36px - 118px) 0/236px 100% no-repeat;transition:-webkit-mask-position .42s,mask-position .42s}
+.t-lightdoor .rise{position:absolute;left:118px;top:0;width:118px;height:324px;overflow:hidden;opacity:calc((var(--u) - .9)*10)}
+.t-lightdoor .rise::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(#fff5e200,#fff5e2b0 55%,#fff5e200);transform:translateY(330px);animation:ld-rise 5.2s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes ld-rise{0%,18%{transform:translateY(330px)}82%,100%{transform:translateY(-210px)}}
+.t-lightdoor[data-screen=main-aligned] .rise::after{animation-duration:1.5s}
+/* 請人刷碼的時候光往下帶（看鏡頭的時候往上）：光掃到底，箭頭跟著往掃碼環點一下 */
+.t-lightdoor:is([data-screen=main-search],[data-screen=main-unrec]) .rise::after{animation-direction:reverse}
+/* 地上的標線：三列都對齊正中線；字剛好避開地磚的橫縫（y429），直縫（x136）從四個字的正中間過。那片光是斜的，字放在 y431 以下才夠寬 */
+.t-lightdoor .aim{position:absolute;left:0;top:401px;width:272px;opacity:calc((var(--u) - .7)*3.4);color:var(--ink)}
+.t-lightdoor .aim>*{position:absolute;left:50%;transform:translateX(-50%)}
+.t-lightdoor .aim .ht-i{font-size:25px}
+.t-lightdoor .aim span{top:31px;font-size:22px;line-height:24px;font-weight:500;white-space:nowrap}
+.t-lightdoor .aim .ht-i:last-child{top:54px;font-size:23px;animation:ld-drop 5.2s ease-in-out infinite}
+@keyframes ld-drop{0%,78%,100%{transform:translateX(-50%)}88%{transform:translate(-50%,3px)}}
+/* 光柱收窄：左邊要多放字的頁。人跟著站到光的正中間 */
+.t-lightdoor:is([data-screen=main-unrec],[data-screen=main-offline]),.t-lightdoor:lang(en):is([data-screen=main-aligned],[data-screen=reg-capture]){--slim:1}
+.t-lightdoor .narrow{opacity:var(--slim);transition:opacity .42s}
+.t-lightdoor .me .ht-cam{transform:translateX(calc(var(--slim)*19px))}
+.t-lightdoor .gear{position:absolute;left:0;top:0;width:56px;height:56px;padding:22px 0 4px 22px;font-size:19px;line-height:0}
+.t-lightdoor .gear::before{inset:17px 4px -1px 11px}
+.t-lightdoor .gear .ht-i{opacity:.72;transition:transform .22s}
+.t-lightdoor .gear.is-down .ht-i{opacity:1;transform:scale(.84);transition-duration:.04s}
+/* 語言入口：地板暗的兩側，跟「對準下方」同一排，中間那片光不動。按住時地上多亮一塊，斜的方向跟旁邊那片光一樣 */
+.t-lightdoor .tg{position:absolute;top:414px;width:76px;height:56px;font-size:15px;font-weight:430;line-height:56px;text-align:center;white-space:nowrap;color:var(--lit);text-shadow:0 0 4px #24334a;opacity:calc((var(--u) - .7)*3.4)}
+.t-lightdoor .tg.l{left:0}.t-lightdoor .tg.r{right:0}
+.t-lightdoor .tg::before{inset:10px 2px;transform:skewX(-47deg)}
+.t-lightdoor .tg.is-down{text-shadow:none}
+
+/* ── 放行 ── */
+.t-lightdoor .pf{position:absolute;left:62px;width:172px;top:58px;text-align:center;opacity:calc((var(--u) - .5)*2.4)}
+.t-lightdoor .pf h1{writing-mode:vertical-rl;font-size:120px;line-height:122px;font-weight:250;margin:0 auto 12px}
+.t-lightdoor .pf .n{font-size:24px;line-height:28px;font-weight:480;margin-bottom:4px}
+.t-lightdoor .pf p{font-size:20px;line-height:26px;font-weight:430}
+.t-lightdoor .pq{position:absolute;left:44px;top:17px;opacity:calc((var(--u) - .5)*2.4)}
+.t-lightdoor .pq h1{font-size:96px;line-height:108px;font-weight:260;margin-left:-4px;letter-spacing:-1px}
+.t-lightdoor .pq.four h1{font-size:80px;line-height:86px}
+.t-lightdoor .pq .n{font-size:24px;line-height:28px;font-weight:480}
+.t-lightdoor .pq p{font-size:20px;line-height:26px;font-weight:430}
+
+/* ── 不放行 ── */
+.t-lightdoor .stone.r{font-size:22px}
+.t-lightdoor .hd.two h1{font-size:46px;line-height:50px}
+.t-lightdoor .hd.two p{line-height:24px;margin-top:9px}
+/* 門關死的頁，字寫在門板上 */
+.t-lightdoor .hd.in{left:48px;top:34px}
+.t-lightdoor .hd.in h1{font-size:44px;line-height:49px}
+.t-lightdoor .hd.in p{margin-top:8px}
+
+/* ── 台階 ── */
+.t-lightdoor .mt{position:absolute;left:28px;top:36px;font-size:44px;line-height:52px;font-weight:350;opacity:calc((var(--u) - .2)*2)}
+.t-lightdoor .mt.n2{top:15px;font-size:42px;line-height:46px}
+.t-lightdoor[data-screen=usb_confirm] .mt{top:20px;font-size:38px;line-height:44px}
+.t-lightdoor .step{position:absolute;left:0;width:272px;text-align:left;padding-left:30px;font-size:24px;font-weight:430;letter-spacing:.5px;display:flex;align-items:center}
+.t-lightdoor .step p,.t-lightdoor .step b{position:relative;z-index:1;opacity:calc((var(--u) - .62)*3)}
+.t-lightdoor .step.slim{font-size:22px;letter-spacing:0}                 /* 第四級最短，六個字也不踩進影子 */
+.t-lightdoor .step.say p{font-size:18px;line-height:23px;font-weight:480;letter-spacing:0}
+.t-lightdoor .step.say b{position:absolute;right:22px;width:22px;text-align:center;font:300 46px/46px "Big Shoulders"}
+.t-lightdoor .step:is(.val,.pick){flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.t-lightdoor .step.val{font-size:20px}
+.t-lightdoor .step.val b{font-size:32px;line-height:44px;font-weight:400}
+.t-lightdoor .step.val b.fig{font:330 76px/76px "Big Shoulders"}
+.t-lightdoor .step.pick p{font-size:17px;line-height:22px;font-weight:480}
+.t-lightdoor .step.pick b{font-size:28px;line-height:34px;font-weight:430}
+/* 光由上往下，一級一級照下來 */
+.t-lightdoor .fall{-webkit-mask:linear-gradient(#000 calc(var(--u)*118% - 18%),#0000 calc(var(--u)*118%));mask:linear-gradient(#000 calc(var(--u)*118% - 18%),#0000 calc(var(--u)*118%))}
+.t-lightdoor .push{opacity:0;transition:opacity .24s}
+.t-lightdoor:has(.s0.is-down) .p0,.t-lightdoor:has(.s1.is-down) .p1,.t-lightdoor:has(.s2.is-down) .p2{opacity:1;transition-duration:.05s}
+
+/* ── 密碼 ── */
+.t-lightdoor[data-fam=keypad] .hd{top:22px}
+.t-lightdoor[data-fam=keypad] .hd h1{font-size:44px;line-height:52px;margin-left:-1px}
+.t-lightdoor .doors{opacity:calc((var(--u) - .8)*5)}
+.t-lightdoor .doors i{position:absolute;top:82px;width:17px;height:42px;background-image:url(assets/pin_on.webp);background-size:272px 480px;clip-path:inset(0 0 0 100%);transition:clip-path .16s}
+.t-lightdoor .doors i.on{clip-path:inset(0);transition-duration:.2s}
+.t-lightdoor .key{width:70px;height:73px;font:430 42px/1 "Big Shoulders"}
+.t-lightdoor .key .dn{left:-5px;top:-5px;width:80px;height:86px}
+.t-lightdoor .key.zh{font:500 19px/1 "HT Sans TC","HT Sans JP",sans-serif}
+.t-lightdoor:not(.can-ok) .key.ok .dn{opacity:1}
+.t-lightdoor:not(.can-ok) .key.ok span{opacity:.42}
+
+/* ── 手機通行證 342×452 ── */
+.t-lightdoor.ht-pass .pc{width:342px;height:452px}
+.t-lightdoor.ht-pass p,.t-lightdoor.ht-pass h1{position:absolute}
+.t-lightdoor .pc-door{left:26px;top:24px;font-size:28px;line-height:32px;font-weight:480}
+.t-lightdoor.ht-pass:is([data-state=in],[data-state=preparing]) .pc-door{top:9px;font-size:22px;line-height:28px}
+/* 過期：時間還刻在牆上，光已經走了。上緣暗、右下緣帶一點反光，就是凹進去的字 */
+.t-lightdoor .pc-big{position:absolute;left:92px;top:150px;width:216px;text-align:center;font:250 118px/118px "Big Shoulders";color:transparent;background:linear-gradient(#111b2e 22%,#1f2d47 82%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 1.4px 0 #9db4d4b8)}
+/* 可以用的證：標題那一側的牆壓暗，亮字才夠清楚 */
+.t-lightdoor .pc-dim{position:absolute;left:0;top:0;width:92px;height:371px;background:linear-gradient(90deg,#24334a8c 52px,#24334a00 84px)}
+.t-lightdoor .pc-t{writing-mode:vertical-rl;left:22px;top:88px;font-size:46px;line-height:50px;font-weight:380}
+.t-lightdoor .pc-qr{position:absolute;left:92px;top:92px;width:232px;height:232px;background:#fff;border-radius:2px}
+.t-lightdoor .pc-qr svg{width:100%;height:100%;display:block}
+.t-lightdoor .pc-sub{left:92px;top:385px;font-size:22px;line-height:28px;font-weight:480}
+.t-lightdoor .pc-sub.long{font-size:17px}
+.t-lightdoor .pc-name{left:92px;top:414px;font-size:17px;line-height:22px;font-weight:430}
+
+/* ── 沒有網路：光斷成下半截，鏡頭那段暗掉，光往下帶到掃碼環 ── */
+.t-lightdoor .cut{opacity:0;transition:opacity .42s;pointer-events:none}
+.t-lightdoor[data-screen=main-offline] .cut{opacity:1}
+.t-lightdoor.opening[data-screen=main-offline] .cut{visibility:visible;transition:none;opacity:calc((var(--u) - .4)*2)}
+
+/* ── 出門：門在前面大開，字掛在門楣下，下面空著讓人走出去 ── */
+.t-lightdoor .px{position:absolute;left:80px;top:52px;opacity:calc((var(--u) - .55)*2.4)}
+.t-lightdoor .px h1{font-size:74px;line-height:82px;font-weight:260;margin-left:-3px;letter-spacing:-1px}
+.t-lightdoor .px.tri h1{font-size:50px;line-height:62px;font-weight:300}
+.t-lightdoor .px .n{font-size:24px;line-height:28px;font-weight:480}
+.t-lightdoor .px p{font-size:20px;line-height:25px;font-weight:430}
+/* 登記好了：四個字疊成一方印 */
+.t-lightdoor .pf.duo h1{font-size:76px;line-height:80px;letter-spacing:3px;font-weight:270;margin-bottom:16px}
+
+/* ── 密碼與號碼 ── */
+.t-lightdoor .pt{position:absolute;left:0;top:0;width:272px;height:124px;background:url(assets/pin_top.webp) 0 0/100% 100%}
+.t-lightdoor .hd.tight h1{font-size:40px;letter-spacing:-.5px}
+.t-lightdoor[data-screen=pin-error] .hd{top:15px}
+.t-lightdoor[data-screen=pin-error] .hd p{margin-top:4px}
+.t-lightdoor[data-fam=keypad] .hd.ask{top:20px}
+.t-lightdoor[data-fam=keypad] .hd.ask h1{font-size:24px;line-height:30px;font-weight:430;margin-left:0}
+.t-lightdoor .typed{position:absolute;left:21px;top:50px;height:70px;display:flex;align-items:center;gap:5px;opacity:calc((var(--u) - .5)*2)}
+.t-lightdoor .typed b{font:380 68px/70px "Big Shoulders";letter-spacing:1px}
+.t-lightdoor .typed i{width:3px;height:48px;background:linear-gradient(90deg,#c9a58c,#f4eee0 50%);animation:ld-caret 4s ease-in-out infinite}   /* 游標也是一道門縫 */
+@keyframes ld-caret{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── 過期：牆腳那片光在 8 秒裡慢慢收掉一半，畫面停多久就收多久 ── */
+.t-lightdoor .ebb{animation:ld-ebb 8s linear forwards}
+@keyframes ld-ebb{from{opacity:1}to{opacity:.5}}
+
+/* ── 冷卻：光隨時間往上長 ── */
+.t-lightdoor .grow{position:absolute;left:226px;top:40px;width:20px;height:278px;background:url(assets/reject.webp) -226px -40px/272px 480px;clip-path:inset(calc((1 - var(--p,.35))*100%) 0 0 0);transition:clip-path 1s linear}
+.t-lightdoor .unit{position:absolute;left:176px;top:180px;writing-mode:vertical-rl;font-size:18px;line-height:22px;font-weight:460;letter-spacing:1px;opacity:calc((var(--u) - .5)*2)}
+
+/* ── 等待：光從門腳沿著門框一段一段亮上去，亮滿停一下，再退回門腳 ── */
+.t-lightdoor .dimmed{opacity:.34}
+.t-lightdoor .seg{animation:ld-seg 7.6s ease-in-out infinite}
+@keyframes ld-seg{0%,8%{clip-path:inset(396px 0 0)}13%,21%{clip-path:inset(310px 0 0)}26%,34%{clip-path:inset(224px 0 0)}39%,47%{clip-path:inset(138px 0 0)}52%,60%{clip-path:inset(56px 0 0)}65%,88%{clip-path:inset(0)}100%{clip-path:inset(396px 0 0)}}
+
+/* ── 手機放下面：光從牆腳一路鋪到掃碼環 ── */
+.t-lightdoor .run{-webkit-mask:linear-gradient(#000 calc(var(--u)*130% - 30%),#0000 calc(var(--u)*130%));mask:linear-gradient(#000 calc(var(--u)*130% - 30%),#0000 calc(var(--u)*130%));animation:ld-run 4.8s ease-in-out infinite}
+@keyframes ld-run{0%,100%{opacity:1}50%{opacity:.74}}
+.t-lightdoor .hd.scan h1{font-size:46px;line-height:54px}
+
+/* ── 登記臉部 ── */
+.t-lightdoor .later{position:absolute;right:60px;bottom:172px;writing-mode:vertical-rl;font-size:17px;line-height:22px;font-weight:480;letter-spacing:1px;opacity:calc((var(--u) - .5)*2)}
+.t-lightdoor .later span{display:inline-block;writing-mode:horizontal-tb;width:22px;height:18px;line-height:20.4px;margin-bottom:4.8px;text-align:center;letter-spacing:0;transform:translateX(.5px) scaleX(.9)}     /* 秒數站著，兩個數字擠在直排的一格裡 */
+/* 光柱從下往上亮，亮到鏡頭就登記好了 */
+.t-lightdoor .yet{position:absolute;left:104px;top:-1px;width:133.5px;height:323px;background:url(assets/two.webp) -104px 0/272px 480px;clip-path:inset(0 0 calc(var(--pct,60)*1%) 0);transition:clip-path .12s linear;-webkit-mask:linear-gradient(90deg,#0000 0,#000 14px);mask:linear-gradient(90deg,#0000 0,#000 14px);opacity:calc((var(--u) - .6)*2.05)}
+.t-lightdoor .flat{position:absolute;left:118px;top:319px;width:154px;height:121px;background:url(assets/main_p.webp) -118px -319px/272px 480px;transition:opacity .4s}
+.t-lightdoor .pct{position:absolute;left:124px;top:324px;width:108px;text-align:center;font:400 42px/56px "Big Shoulders";opacity:calc((var(--u) - .5)*2)}
+
+/* ── 亮度：光柱多高就是多亮 ── */
+.t-lightdoor .level{--y:calc((100 - var(--bl,70))*4.24px);-webkit-mask:linear-gradient(90deg,#0000 100px,#000 118px 238px,#0000 246px) 0 0/272px 320px no-repeat,linear-gradient(#0000 calc(var(--y) - 3px),#000 calc(var(--y) + 5px));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 100px,#000 118px 238px,#0000 246px) 0 0/272px 320px no-repeat,linear-gradient(#0000 calc(var(--y) - 3px),#000 calc(var(--y) + 5px));mask-composite:intersect}
+.t-lightdoor .pct.up{left:121px;width:115px;top:258px;font-size:54px;line-height:58px}
+.t-lightdoor .lv{position:absolute;left:112px;width:160px;height:63.6px}
+.t-lightdoor .lv i{position:absolute;right:22px;top:0;width:8px;height:2px;background:#f4eee0;opacity:.62}      /* 刻度：每一段的上緣 */
+.t-lightdoor .lv.is-down i{opacity:1;width:12px}
+.t-lightdoor .lv::before{content:"";position:absolute;inset:0 34px 0 6px;background:linear-gradient(90deg,#93a0b300,#93a0b3 14px);opacity:0;transition:opacity .22s}     /* 按住那一格：亮的變暗一點、暗的變亮一點 */
+.t-lightdoor .lv.is-down::before{opacity:.6;transition-duration:.04s}
+.t-lightdoor .pct{pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .t-lightdoor :is(.breath,.seg,.run,.ebb,.typed i,.aim .ht-i),.t-lightdoor .rise::after{animation:none}
+  .t-lightdoor .rise{display:none}
+}
+
+/* ───────── 待機：真黑（#000），只有必要的亮。出口待機與暫停使用也是整天掛著，照同一條規則 ───────── */
+.t-lightdoor:is([data-screen^="idle"],[data-screen=exit-idle],[data-screen=ud-idle],[data-screen=ud-exit-idle],[data-screen=ud-idle-hotel]){background:#000}
+.t-lightdoor[data-screen^="idle"]:not(.opening) .cv{transition:opacity .4s .24s}            /* 門關好、牆全黑之後數字才亮，數字格的黑底不會露出來 */
+.t-lightdoor .langs{position:absolute;left:0;top:204.1px;display:flex;opacity:calc((var(--u) - .7)*3.4)}
+.t-lightdoor .langs button{height:51px;min-width:51px;padding:0 8px;font-size:16px;font-weight:430;white-space:nowrap}
+.t-lightdoor .langs button:first-child{padding-left:24px}
+.t-lightdoor .langs button::before{inset:8px 0}
+.t-lightdoor .langs button.is-down{opacity:1}                              /* 沒選到的語言平常是半透明的，按住時光塊要全亮 */
+.t-lightdoor .langs button:first-child::before{left:16px}
+.t-lightdoor .langs.low{top:405px}
+.t-lightdoor .out{position:absolute;left:22px;top:232px;opacity:calc((var(--u) - .7)*3.4)}
+.t-lightdoor .out h1{font-size:44px;line-height:50px;font-weight:350}
+.t-lightdoor .out p{font-size:20px;line-height:25px;font-weight:430;margin-top:11px}
+.t-lightdoor .hair{position:absolute;left:235px;top:44px;width:1.4px;height:352px;background:#8d7c68}                   /* 暫停使用：門關上，光收成一條線 */
+.t-lightdoor[data-screen^="idle"] .cv.digit i{background-image:url(assets/digit-black.webp)}
+.t-lightdoor[data-screen^="idle"] .cv.digit::after{content:"";position:absolute;left:112px;top:288px;width:4px;height:36px;background:linear-gradient(#e9d3b8 5px,#0000 5px 31px,#e9d3b8 31px)}
+.t-lightdoor .w.dark{animation:ld-dark .9s ease-out both}
+@keyframes ld-dark{from{opacity:.4}}
+
+/* ───────── 英文與日文：標題的字級與行距由 theme.js 的 big() 照框的大小算好，寫在元素上；這裡只管方向與折行 ───────── */
+.t-lightdoor:is(:lang(en),:lang(ja)) :is(.cp,.hd,.pf,.pq,.px,.step) p{white-space:normal;text-wrap:balance}
+.t-lightdoor .ib{display:inline-block}
+.t-lightdoor:lang(en) h1{letter-spacing:-.01em}
+/* 補字字型只有 300、400、500 三種粗細，日文的字重對齊這三級，補的字才不會一粗一細 */
+.t-lightdoor:lang(ja) h1{font-weight:400}
+.t-lightdoor:lang(ja) :is(.pf,.pq,.px) h1{font-weight:300}
+.t-lightdoor:lang(ja)[data-fam=keypad] .hd.ask h1{font-weight:400}
+.t-lightdoor:lang(ja) .hd p{font-size:19px}
+.t-lightdoor:lang(ja) :is(.cp,.hd,.pf,.pq,.px) p{font-weight:400;word-break:auto-phrase}
+.t-lightdoor:lang(ja) :is(.pf .n,.pq .n,.px .n,.step p,.step span,.unit,.later,.back,.stone){font-weight:500;word-break:auto-phrase}
+.t-lightdoor:lang(ja) .sp{letter-spacing:.4em}
+.t-lightdoor .qr{display:inline-block;writing-mode:horizontal-tb;font-style:normal;font-size:.76em;line-height:1.3;letter-spacing:-.02em}     /* 直排裡的 QR 站著，剛好一個字寬 */
+
+/* 門聯：英文一個字一行往下疊，說明放在標題腳下 */
+.t-lightdoor:lang(en) .cp,.t-lightdoor .cp.foot{flex-direction:column;align-items:flex-start;gap:12px}
+.t-lightdoor:lang(en) .cp{gap:15px}
+.t-lightdoor:lang(en) .cp :is(h1,p){writing-mode:horizontal-tb}
+.t-lightdoor:lang(en) .cp h1{width:max-content}
+.t-lightdoor:lang(en) .cp p{line-height:24px;letter-spacing:0}
+.t-lightdoor:lang(ja) .cp p{max-height:250px;line-height:26px}
+.t-lightdoor:lang(ja) .cp:not(.foot) .ib{display:block}                      /* 直排一句一欄，跟中文一樣靠下對齊 */
+.t-lightdoor:lang(ja) .cp:not(.foot) .sp{display:none}
+.t-lightdoor:lang(ja) .cp.foot h1{align-self:flex-end}
+.t-lightdoor:lang(ja) .cp.foot p{writing-mode:horizontal-tb;font-size:18px;line-height:24px;letter-spacing:0}
+/* 有人來：英文直接進到光柱收窄的頁時，收窄跟著光一起打開 */
+.t-lightdoor.opening:lang(en) .narrow{visibility:visible;transition:none;opacity:calc((var(--u) - .4)*2*var(--slim))}
+.t-lightdoor:lang(en) .aim span{font-size:17px}
+
+/* 返回與石塊 */
+.t-lightdoor:lang(en) .back{width:72px;height:64px}
+.t-lightdoor:lang(en) .back span{writing-mode:horizontal-tb;letter-spacing:0}
+.t-lightdoor:lang(en) .back::before{inset:14px 14px 10px 2px}
+.t-lightdoor:lang(en)[data-fam=menu] .back span{right:9px;font-size:17px}                       /* 台階的亮面到 x218，整個字放在右邊的暗處 */
+.t-lightdoor:lang(en)[data-fam=menu] .back::before{inset:14px 2px 10px 18px}
+.t-lightdoor:lang(en) .stone{letter-spacing:0;white-space:normal;line-height:20px}
+.t-lightdoor:lang(en) .stone.a span{max-width:74px}
+.t-lightdoor:lang(ja) .stone:is(.a,.b.long,.c){font-size:16px;letter-spacing:0;line-height:20px}
+.t-lightdoor:lang(ja) .stone.c{padding-right:18px}
+.t-lightdoor:is(:lang(en),:lang(ja)) .step.say p{max-width:166px}
+
+/* 放行 */
+.t-lightdoor:lang(en) .pf h1{writing-mode:horizontal-tb;margin-bottom:calc(.2em + 4px)}
+.t-lightdoor:lang(en) :is(.pq,.px) h1{margin-bottom:.2em}
+.t-lightdoor:lang(en) .pq h1{margin-left:0}
+.t-lightdoor:lang(en) .px h1{width:max-content;margin-left:-3px}
+.t-lightdoor:lang(ja) :is(.pq,.px) h1{margin-bottom:6px}
+.t-lightdoor:is(:lang(en),:lang(ja)) .px{left:57px;width:174px}
+.t-lightdoor:lang(ja) .pf.duo h1{text-align:start;letter-spacing:1px;margin-bottom:12px}
+.t-lightdoor:is(:lang(en),:lang(ja)) :is(.pf p:last-child,.px p:last-child){font-size:18px;line-height:24px}
+
+/* 冷卻：還要多久寫在數字下面 */
+.t-lightdoor:is(:lang(en),:lang(ja))[data-fam=cool] .hd{top:18px}
+.t-lightdoor:is(:lang(en),:lang(ja))[data-fam=cool] .hd p{line-height:23px;margin-top:8px}
+.t-lightdoor:is(:lang(en),:lang(ja)) .unit{writing-mode:horizontal-tb;left:24px;top:278px;letter-spacing:0}
+
+/* 日文「請看鏡頭」兩欄字佔滿左邊的牆，「登録中」橫著寫在上面 */
+.t-lightdoor:lang(ja)[data-screen=reg-capture] .cp{flex-direction:column;align-items:flex-start;gap:12px}
+.t-lightdoor:lang(ja)[data-screen=reg-capture] .cp p{order:-1;writing-mode:horizontal-tb;line-height:22px}
+
+/* 登記：剩幾秒直接寫大；英文的光柱收窄，還沒亮的那一截也只蓋收窄的部分 */
+.t-lightdoor:lang(en) .later{writing-mode:horizontal-tb;right:auto;left:160px;width:74px;text-align:center;font-size:15px;line-height:18px;letter-spacing:0;white-space:normal}
+.t-lightdoor:lang(en) .later span{display:block;width:auto;height:auto;margin:0;transform:none;font:400 44px/46px "Big Shoulders"}
+.t-lightdoor:lang(en) .yet{-webkit-mask:linear-gradient(90deg,#0000 47px,#000 51px);mask:linear-gradient(90deg,#0000 47px,#000 51px)}
+

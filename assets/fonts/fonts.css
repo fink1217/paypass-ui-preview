@@ -1,0 +1,47 @@
+/* 由 build_fonts.py 產生：授權見 LICENSES.txt */
+@font-face{font-family:"HT Sans TC";src:url("notosanstc.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"HT Sans JP";src:url("hsjp-l.woff2") format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"HT Sans JP";src:url("hsjp-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"HT Sans JP";src:url("hsjp-m.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"HT Sans JP";src:url("hsjp-b.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"HT Sans JP";src:url("hsjp-h.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"HT Serif TC";src:url("notoseriftc.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:block}
+@font-face{font-family:"GenSenRounded";src:url("gensenrounded-m.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"GenSenRounded";src:url("gensenrounded-b.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"GenSenRounded";src:url("gensenrounded-h.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"GenRyuMin";src:url("genryumin-l.woff2") format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"GenRyuMin";src:url("genryumin-m.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"GenRyuMin";src:url("genryumin-b.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"GenRyuMin";src:url("genryumin-h.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"GenWanMin";src:url("genwanmin-l.woff2") format("woff2");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"GenWanMin";src:url("genwanmin-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"GenWanMin";src:url("genwanmin-sb.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"LXGW WenKai TC";src:url("wenkai-m.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Cubic 11";src:url("cubic11.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Huninn";src:url("huninn.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Cactus Classical Serif";src:url("cactus.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Chocolate Classical Sans";src:url("choco.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Anton";src:url("anton.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Big Shoulders";src:url("bigshoulders.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Archivo";src:url("archivo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Archivo";src:url("archivo-i.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-700i.woff2") format("woff2");font-weight:700;font-style:italic;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-800i.woff2") format("woff2");font-weight:800;font-style:italic;font-display:block}
+@font-face{font-family:"Barlow Condensed";src:url("barlowc-900i.woff2") format("woff2");font-weight:900;font-style:italic;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url("instrumentserif.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url("instrumentsans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"Fraunces";src:url("fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Space Grotesk";src:url("spacegrotesk.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("jetbrainsmono.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:block}
+@font-face{font-family:"DM Mono";src:url("dmmono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"DM Mono";src:url("dmmono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Doto";src:url("doto.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Outfit";src:url("outfit.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Hanken Grotesk";src:url("hanken.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Geist";src:url("geist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Bricolage Grotesque";src:url("bricolage.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:block}

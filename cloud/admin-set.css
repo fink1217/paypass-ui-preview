@@ -1,0 +1,288 @@
+/* 後台：門口長什麼樣、通行碼、進出紀錄。骨架與元件在 admin.css，這裡只寫這三頁自己的 */
+
+/* ═════ 門口長什麼樣：左邊是牆和一台真的門機 ═════ */
+.hc-admin .q-theme {background:none}
+.hc-admin .q-theme .ans {display:grid;grid-template:"a a" 89px "h l" 76px "d d" 1fr/auto 1fr;gap:0 21px;isolation:isolate;z-index:3;color:var(--ink);transition:color .4s}
+/* 牆上先寫這一套的名字，用它自己門口的字；下面掛門機 */
+.hc-admin .q-theme .ans>h1 {grid-area:h;margin:0;font-size:72px;line-height:76px;white-space:nowrap}
+.hc-admin .q-theme .ans>h1 .n-dots {font-size:77px}
+.hc-admin .q-theme .ans>.lead {grid-area:l;align-self:center;margin:0;font-size:15px;line-height:24px;font-weight:500}
+.hc-admin:not(.is-mobile) .q-theme.s-choose .ans>.lead {display:none}
+.hc-admin .q-theme.dark .ans {color:#fffaf0}
+.hc-admin .q-theme .ahead {grid-area:a;margin-bottom:0!important}
+.hc-admin .q-theme.dark .where:hover {color:#fff}
+.hc-admin .q-theme .brand {transition:filter .4s}
+.hc-admin .q-theme.dark .brand {filter:invert(1);mix-blend-mode:screen}
+.hc-admin .q-theme .walls {position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hc-admin .q-theme .walls .wall {position:absolute;inset:0}
+.hc-admin .q-theme .hang {grid-area:d;justify-self:center;margin-top:13px}
+.hc-admin .q-theme .unit {position:relative;margin:auto}
+.hc-admin .q-theme .unit>img {position:absolute;max-width:none;pointer-events:none}
+.hc-admin .q-theme .scr {position:absolute;background:#000}
+.hc-admin .q-theme .fly {position:absolute;inset:0;transform-origin:0 0;background:#000}
+.hc-admin .q-theme .ring {position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;transition:box-shadow .25s}
+.hc-admin .q-theme .ring[data-light=blue] {box-shadow:inset 0 0 0 var(--rw) #5b97ff,0 0 calc(var(--rw)*2.2) #3f7dffb0,inset 0 0 calc(var(--rw)*2.6) #2f6bff99}
+.hc-admin .q-theme .ring[data-light=green] {box-shadow:inset 0 0 0 var(--rw) #48e08a,0 0 calc(var(--rw)*2.6) #27c96fbf,inset 0 0 calc(var(--rw)*2.6) #1fc46799}
+
+/* 每套主題的牆：用它自己算好的底圖 */
+.hc-admin .w-dots {background:radial-gradient(circle,#34363b 0 3.6px,#1d1e21 4.8px,transparent 5.4px) 50% 0/14px 14px #141517}
+.hc-admin .w-haze {background:url(../themes/haze/assets/dawn.webp) 50% 100%/cover #dfe8ee}
+.hc-admin .w-ticket {background:url(../themes/ticket/assets/ground.webp) 50% 40%/cover #e63c0c}
+.hc-admin .w-lantern {background:url(../themes/lantern/assets/wall-lit.webp) 50% 0/cover #0d1420}
+.hc-admin .w-jelly {background:radial-gradient(120% 70% at 86% 104%,#7d26ff,#7d26ff00),radial-gradient(110% 60% at 6% 0,#c2237f,#c2237f00),#8a0f60}
+.hc-admin .w-dusk {background:url(../themes/dusk/assets/sky-dusk.webp) 50% 100%/cover #22436b}
+.hc-admin .w-lightdoor {background:url(../themes/lightdoor/assets/main.webp) 50% 60%/cover #3b4d69}
+.hc-admin .w-court {background:url(../themes/court/assets/pu.webp) 0 0/408px auto #1a47c4;background-blend-mode:multiply}
+
+/* 主題的名字，用它門口的字 */
+.hc-admin .nm {display:inline-block;font-weight:780;line-height:1.05;letter-spacing:-.03em}
+.hc-admin .n-dots {font-family:"Cubic 11";font-weight:400;letter-spacing:0}
+.hc-admin .n-haze {font-weight:260;letter-spacing:0}
+.hc-admin .n-ticket {font-weight:900;letter-spacing:-.05em}
+.hc-admin .n-lantern {font-family:"GenWanMin","HT Serif TC",serif;font-weight:600;letter-spacing:.02em}
+.hc-admin .n-jelly {font-family:"GenSenRounded","HT Sans TC";font-weight:900;letter-spacing:-.03em}
+.hc-admin .n-dusk {font-family:"Chocolate Classical Sans","HT Sans TC";font-weight:400;letter-spacing:0}
+.hc-admin .n-lightdoor {font-weight:200;letter-spacing:.02em}
+.hc-admin .n-court {font-weight:900;letter-spacing:-.05em;transform:skewX(-9deg);transform-origin:0 100%}
+
+/* 上方：分頁、哪一扇門、什麼地方 */
+.hc-admin .lookbar {display:flex;align-items:center;justify-content:space-between;gap:21px;margin-bottom:13px}
+.hc-admin .lookbar .views {margin:0 0 0 -13px}
+.hc-admin .lookbar .views button {font-size:18px;padding:0 13px}
+.hc-admin .lookbar .views .on:after {left:13px;right:13px}
+.hc-admin .which {display:flex;gap:13px}
+.hc-admin .which .pick select {font-size:17px;font-weight:700}
+/* 按下去之前先講清楚：換哪幾扇、什麼時候算數、能不能換回來 */
+.hc-admin .lookfoot {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 21px;min-height:55px;margin-top:13px}
+.hc-admin .using {display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.5;font-weight:600}
+.hc-admin .using.ok {color:var(--pine)}
+.hc-admin .mini-door {display:block;flex:none;position:relative;overflow:hidden;background:#000;pointer-events:none;box-shadow:0 0 0 3px #0b0c0e,0 13px 21px -8px #14221b80;transition:transform .3s var(--ease),box-shadow .3s}
+
+/* 選主題：一格一套，選到的那格和左邊的牆是同一種顏色 */
+.hc-admin .lks {display:grid;grid-template-columns:1fr 1fr;gap:0 21px;border-top:1px solid var(--ink)}
+.hc-admin .lk {position:relative;isolation:isolate;justify-content:flex-start;align-items:center;gap:17px;min-height:161px;padding:0 0 0 8px;border-bottom:1px solid var(--line);text-align:left;transition:color .3s}
+.hc-admin .lk>.wall {position:absolute;inset:-1px 0;z-index:-1;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .48s var(--ease),opacity .1s .4s}
+.hc-admin .lk.on>.wall {opacity:1;clip-path:inset(0);transition:clip-path .48s var(--ease),opacity .01s}
+.hc-admin .lk>.w-dusk {background-size:100% 380px;background-position:50% 12%}
+.hc-admin .seg24>.w-dusk {background-size:100% 190px;background-position:50% 42%}
+.hc-admin .lk>.w-lightdoor,.hc-admin .seg24>.w-lightdoor {background-position:0 30%;background-size:2000px auto}
+/* 光門那面牆上緣加一道屋簷的影子，商標與場所名才讀得到 */
+.hc-admin .q-theme .walls .w-lightdoor {background-image:linear-gradient(#22304ae0 0 144px,#22304a00 220px),url(../themes/lightdoor/assets/main.webp);background-position:0 0,50% 60%;background-size:100% 100%,cover}
+.hc-admin.is-mobile .q-theme .walls .w-lightdoor {background-image:linear-gradient(#22304ae0 0 92px,#22304a00 152px),url(../themes/lightdoor/assets/main.webp);background-position:0 0,0 60%;background-size:100% 100%,476px auto}
+.hc-admin .lk>.w-haze {background-position:50% 30%}
+.hc-admin .lk>.w-ticket,.hc-admin .seg24>.w-ticket {background-size:100% 760px;background-position:50% 0}
+.hc-admin .lk-t {display:grid;gap:11px;font-size:15px;line-height:1.6;font-weight:500;color:var(--ash);transition:color .3s}
+.hc-admin .lk-n {display:flex;align-items:baseline;gap:13px}
+.hc-admin .lk-n i {display:none;align-items:center;gap:3px;font-style:normal;font-weight:650;color:var(--pine)}
+.hc-admin .lk-n em {font-style:normal}
+.hc-admin .lk.used .lk-n i {display:flex}
+.hc-admin .lk.on .lk-n i {color:inherit}
+/* 最長那句分成兩行要 20 個字寬；收一點點字距，八句都在標點換行 */
+.hc .adm .lk-s {margin:0;font-size:15px;line-height:1.6;letter-spacing:-.01em}
+.hc-admin .lk .nm {font-size:40px;color:var(--ink);transition:color .3s}
+.hc-admin .lk .n-dots {font-size:44px}
+.hc-admin .lk.on.dk :is(.lk-t,.nm) {color:#fffaf0}
+.hc-admin .lk.on:not(.dk) .lk-t {color:var(--ink)}
+.hc-admin .lk:not(.on):hover {background:var(--wash)}
+.hc-admin :is(.lk,.sc,.wh):hover .mini-door {transform:translateY(-5px)}
+.hc-admin .lk:active {transform:none}
+.hc-admin .lk:active .mini-door {transform:scale(.96)}
+
+/* 選場所：小場景就是選項 */
+.hc-admin .pls {display:grid;grid-template-columns:1fr 1fr;gap:8px 34px}
+.hc-admin .pl {justify-content:flex-start;gap:16px;min-height:89px;padding-right:13px;text-align:left;font-size:16px;font-weight:500;color:var(--ash);background:#ece7de00;transition:background-color .2s}
+.hc-admin .pl img {width:111px;height:83px;object-fit:cover;flex:none;mix-blend-mode:multiply}
+.hc-admin .pl b {display:block;font-size:26px;line-height:1.3;letter-spacing:-.03em;font-weight:780;color:var(--ink)}
+.hc-admin .pl:hover {background:#ece7de}
+.hc-admin .pl.on {background:#ece7de;box-shadow:inset 0 -5px var(--pine)}
+.hc-admin .pl:active {transform:none}
+.hc-admin .q-theme .place-facts {margin-top:13px}
+
+/* 各種畫面：同一套的八個時刻 */
+.hc-admin .scrs {display:grid;grid-template-columns:repeat(4,158px);justify-content:space-between;gap:16px 0;padding-top:3px}
+.hc-admin .sc {display:grid;justify-items:start;gap:11px;font-size:16px;font-weight:600}
+.hc-admin .sc.on {font-weight:780}
+.hc-admin .sc.on .mini-door {box-shadow:0 0 0 3px #0b0c0e,0 0 0 6px #fbfcf8,0 0 0 9px var(--ink)}
+.hc-admin .sc:active {transform:none}
+
+/* 手機通行碼：門口同一套，拿起來就能刷 */
+.hc-admin .pass-view {display:grid;grid-template-columns:326px 1fr;gap:0 55px;align-items:start;padding-top:8px}
+.hc-admin .pass-fly {position:relative;z-index:2;width:326px;height:685px;padding:9px;border-radius:43px;background:#101413;box-shadow:inset 0 0 0 2px #3b433f,0 34px 55px -21px #14221b99}
+.hc-admin .q-theme.scanning .body {z-index:4;overflow:visible}
+.hc-admin .q-theme.scanning .main {overflow:visible}
+.hc-admin .q-theme.scanning .dock {z-index:5}
+.hc-admin .q-theme.scanning [data-act=scan] {opacity:.55}
+.hc-admin .pass-one {position:relative;width:390px;height:844px;transform:scale(.79);transform-origin:0 0;border-radius:44px;overflow:hidden;background:#f6f7f2;pointer-events:none}
+.hc-admin .pass-one>div {position:absolute;inset:0}
+.hc-admin .pass-say {margin:5px 0 26px;font-size:21px;line-height:1.5;font-weight:650;letter-spacing:-.02em}
+.hc-admin .pss {display:grid;grid-template-columns:repeat(3,133px);justify-content:space-between;gap:21px 0;margin-bottom:34px}
+.hc-admin .ps {display:grid;justify-items:start;gap:11px;font-size:16px;font-weight:600}
+.hc-admin .ps-card {display:block;width:133px;height:176px;border-radius:10px;overflow:hidden;box-shadow:0 8px 13px -5px #14221b66,0 0 0 1px #14221b1f;transition:transform .3s var(--ease)}
+.hc-admin .ps-card>span {display:block;width:342px;height:452px;transform:scale(.39);transform-origin:0 0}
+.hc-admin .ps:hover .ps-card {transform:translateY(-5px)}
+.hc-admin .ps.on {font-weight:780}
+.hc-admin .ps.on .ps-card {box-shadow:0 0 0 3px #fbfcf8,0 0 0 6px var(--ink)}
+.hc-admin .ps:active {transform:none}
+
+/* 晚上換一套：一天 24 小時的帶子，每一段就是那套的牆 */
+.hc-admin .q-theme .night {display:flex;align-items:baseline;gap:13px;margin-top:8px;font-size:55px;letter-spacing:-.05em}
+.hc-admin .q-theme .night .num {font-size:89px;line-height:1;font-weight:640;letter-spacing:-.06em}
+.hc-admin .lead2 {margin-top:8px;font-size:18px}
+.hc-admin .lead2 span {font:500 18px var(--mono)}
+.hc-admin .lead2 .nm {font-size:20px;margin-left:3px}
+.hc-admin .day24 {position:relative;isolation:isolate;height:168px;margin:13px 0 16px;touch-action:none;cursor:pointer}
+.hc-admin .nums24 {position:absolute;left:0;right:0;bottom:0;height:21px;font:500 15px/21px var(--mono);color:var(--ash)}
+.hc-admin .nums24 span {position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hc-admin .nums24 span:first-child {transform:none}.hc-admin .nums24 span:last-child {transform:translateX(-100%)}
+.hc-admin .rail24 {position:absolute;left:0;right:0;top:42px;height:81px;overflow:hidden}
+.hc-admin .seg24 {position:absolute;top:0;bottom:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;color:var(--ink);font-size:34px}
+.hc-admin .seg24.dk {color:#fffaf0}
+.hc-admin .seg24>.wall {position:absolute;inset:0;z-index:-1}
+.hc-admin .grip24 {position:absolute;top:34px;width:52px;height:97px;min-height:0;margin-left:-26px;cursor:ew-resize;z-index:3}
+.hc-admin .grip24:before {content:"";width:16px;height:97px;border-radius:5px;background:var(--ink);box-shadow:0 0 0 2px #fbfcf8,0 5px 8px #1a242655}
+.hc-admin .grip24:after {content:"";position:absolute;height:21px;width:3px;border-inline:1px solid #fff}
+.hc-admin .peek24 {position:absolute;top:0;width:52px;height:123px;min-height:0;margin-left:-26px;z-index:2;cursor:ew-resize}
+.hc-admin .peek24:before {content:"";position:absolute;left:25px;top:31px;bottom:0;width:2px;background:var(--ink);box-shadow:0 0 0 1px #ffffff8c}
+.hc-admin .peek24 b {position:absolute;top:0;left:26px;transform:translateX(-50%);padding:3px 11px;border-radius:3px;background:var(--ink);color:#fff;font:500 17px/24px var(--mono);white-space:nowrap}
+.hc-admin .peek24.r b {transform:translateX(-86%)}
+.hc-admin :is(.peek24,.grip24):active {transform:none}
+.hc-admin .now24 {position:absolute;top:42px;height:81px;width:2px;margin-left:-1px;background:var(--orange);pointer-events:none;text-decoration:none;z-index:1}
+.hc-admin .now24 b {position:absolute;bottom:100%;left:1px;transform:translateX(-50%);padding:2px 8px;border-radius:3px;background:var(--orange);color:#171b16;font:600 15px/20px "HT Sans TC";white-space:nowrap}
+.hc-admin .when {display:grid;grid-template-columns:55px 1fr;align-items:center;gap:0 13px;padding:11px 0 8px;border-top:1px solid var(--line)}
+.hc-admin .when>span {font-size:18px;font-weight:760}
+.hc-admin .when-row {display:flex;justify-content:space-between}
+.hc-admin .wh {display:grid;justify-items:center;gap:5px;font-size:15px;font-weight:600}
+.hc-admin .wh.on {font-weight:780}
+.hc-admin .wh.on .mini-door {box-shadow:0 0 0 2px #0b0c0e,0 0 0 5px #fbfcf8,0 0 0 8px var(--ink)}
+.hc-admin .wh:active {transform:none}
+
+
+/* ═════ 三件事分開記：沒有紀錄的那段是空的虛線 ═════ */
+.hc-admin .tb-track>i.none {height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#8d978f 0 5px,transparent 5px 10px)}
+.hc-admin .tb-end .none {font-weight:600;color:var(--ash)}
+.hc-admin .tb-end time {font:500 17px var(--mono)}
+.hc-admin .tb-end .ok {color:var(--pine)}
+.hc-admin .tb-track>i.soon {background:none;box-shadow:inset 0 0 0 2px var(--pine)}
+/* 「（姓名）」開頭的那一行，左緣跟上下對齊 */
+.hc-admin :is(.q-codes,.q-records) :is(.eye,.rv,.tb-lab) {text-spacing-trim:trim-start}
+.hc-admin :is(.q-codes,.q-records) .warn {margin-top:21px;font-weight:500}
+.hc-admin :is(.q-codes,.q-records) .warn .ht-i {flex:none}
+.hc .adm .warn .lead {margin:0;font-size:inherit;line-height:1.45}
+
+/* 發碼：門、時間都在左邊選完，右邊是他會收到的那張 */
+.hc-admin .ask-door {margin-top:auto}
+.hc-admin .ask-door p {font-size:16px;font-weight:600;margin-bottom:8px}
+.hc-admin .picks4 {display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hc-admin .picks4 button {min-height:63px;border:1px solid #19231f73;border-radius:5px;font:640 26px var(--num);letter-spacing:-.03em}
+.hc-admin .picks4 button:hover {border-color:var(--ink);background:#ffffff73}
+.hc-admin .picks4 .on,.hc-admin .picks4 .on:hover {background:var(--ink);border-color:var(--ink);color:#fff}
+.hc-admin .ask-door .picks4+p {margin-top:21px}
+.hc-admin .picks4.two {grid-template-columns:1fr 1fr}
+.hc-admin .picks4.two button {min-height:48px;font:650 17px/1.3 "HT Sans TC",sans-serif;letter-spacing:0}
+.hc-admin .q-codes .ans .range {margin-top:26px}
+/* 門名放不下換成兩行時，上下離格線留空 */
+.hc-admin .q-codes .facts .rv>span {padding:8px 0;line-height:1.5}
+.hc-admin .will {display:grid;place-items:center;padding:34px 0;border-top:1px solid var(--ink)}
+.hc-admin .pc {display:block;border-radius:26px;overflow:hidden}
+.hc-admin .will-card {width:342px;height:452px;border-radius:26px;background:#dfe3dc;box-shadow:0 34px 55px -21px #14221b99,0 2px 5px #14221b1f}
+.hc-admin .will.send {grid-template-columns:342px 1fr;gap:0 55px;place-items:start stretch}
+.hc-admin .will.send .facts {border-top:0;margin-top:-11px}
+.hc-admin .will-cols {grid-template-columns:1fr 246px}
+.hc-admin .will-cols .will {height:347px;padding:21px 0 0;place-items:start}
+.hc-admin .will-cols .will-card {transform:scale(.72);transform-origin:0 0}
+.hc-admin .q-codes .keys .bar {width:21px;height:13px;transform:none;border:0}
+.hc-admin .q-codes .keys .soon {background:none;box-shadow:inset 0 0 0 2px var(--pine)}
+.hc-admin .q-codes .keys .past {background:#765e50}
+
+/* 進出紀錄：三件事三個記號，實心＝有紀錄，空心＝沒有 */
+.hc-admin .lg {display:grid;grid-template-columns:118px 1fr 1fr 342px;align-items:center;width:100%;min-height:58px;border-bottom:1px solid var(--line);text-align:left;font-size:17px;font-weight:550}
+.hc-admin .lg time {font:500 17px var(--mono)}
+.hc-admin .lg em {font-style:normal;color:var(--ash);font-weight:500}
+.hc-admin .lg.th {min-height:42px;border-color:var(--ink);font-size:15px;font-weight:500;color:var(--ash)}
+.hc-admin .lg:is(button):hover {background:var(--wash);box-shadow:-13px 0 var(--wash),13px 0 var(--wash)}
+.hc-admin .lg:is(button):active {transform:none}
+.hc-admin :is(.tri,.tri3) {display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+.hc-admin .tri i {position:relative;width:14px;height:14px;margin-left:5px;transform:rotate(45deg);background:var(--pine)}
+.hc-admin .tri i.no {background:none;box-shadow:inset 0 0 0 1.5px #a2aba3}
+.hc-admin .lg .todo {font-weight:700}
+
+/* 沒能進門：原因最大，旁邊就是修法 */
+.hc-admin .dn {border-top:1px solid var(--ink)}
+.hc-admin .dn-r {display:grid;grid-template-columns:118px 1fr 233px;align-items:center;gap:0;min-height:97px;border-bottom:1px solid var(--line)}
+.hc-admin .dn-r time {font:500 17px var(--mono)}
+.hc-admin .dn-w {flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:76px;text-align:left;font-size:16px;font-weight:500;color:var(--ash)}
+.hc-admin .dn-w b {font-size:24px;line-height:1.25;letter-spacing:-.03em;font-weight:780;color:var(--ink)}
+.hc-admin .dn-w:hover b {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* ═════ 手機 ═════ */
+/* 門口長什麼樣：門機靠右，名字直接寫在牆上；八套排成一列往旁邊滑 */
+.hc-admin.is-mobile .q-theme .ans {grid-template:"a a" 76px "h d" 1fr "l d" auto/1fr auto;gap:0 21px;min-height:0;padding:0 24px 8px;overflow:clip visible}
+.hc-admin.is-mobile .q-theme.nofoot .ans {padding-bottom:13px}
+.hc-admin.is-mobile .q-theme .ans>h1 {align-self:end;font-size:45px;line-height:48px}
+.hc-admin.is-mobile .q-theme .ans>h1 .n-dots {font-size:44px}
+.hc-admin.is-mobile .q-theme .ans>.lead {margin:13px 0}
+.hc-admin.is-mobile .q-theme .hang {margin:0 -3px 0 0}
+.hc-admin.is-mobile .q-theme .main {display:flex;flex-direction:column;padding-top:3px}
+.hc-admin.is-mobile .lookbar {display:contents}
+.hc-admin.is-mobile .lookbar .views {margin:0 -24px 3px;padding:0 16px;flex:none}
+.hc-admin.is-mobile .lookbar .views button {font-size:17px;padding:0 8px}
+.hc-admin.is-mobile .lookbar .views .on:after {left:8px;right:8px}
+.hc-admin.is-mobile .which {order:9;justify-content:space-between;margin-top:13px;border-block:1px solid var(--line)}
+.hc-admin.is-mobile .which .pick select {min-height:55px;padding-left:0}
+.hc-admin.is-mobile .lookfoot {order:8;display:block;min-height:0;margin:8px -24px 0;padding:0 24px 8px;background:var(--paper)}
+/* 換了樣子，那句話和按鈕就停在選單上面，捲到哪都按得到 */
+.hc-admin.is-mobile .lookfoot:not(:has(button)) {margin-top:11px}
+.hc-admin.is-mobile .q-theme:not(.s-schedule) .lookfoot:has(button) {position:sticky;bottom:96px;z-index:3}
+.hc-admin.is-mobile .using {margin-bottom:5px;font-size:15px;line-height:24px}
+.hc-admin.is-mobile .lks {display:flex;gap:13px;margin:0 -24px;padding:8px 24px 0;border:0;overflow:auto hidden;scrollbar-width:none}
+.hc-admin.is-mobile .lk {flex:none;display:grid;justify-items:center;align-content:start;gap:11px;min-height:0;padding:3px;border:0;background:none!important}
+.hc-admin.is-mobile :is(.lk>.wall,.lk-s,.lk-n em) {display:none}
+.hc-admin.is-mobile .lk-n {align-items:center;gap:3px}
+.hc-admin.is-mobile .lk .nm {font-size:20px;color:var(--ink)!important}
+.hc-admin.is-mobile .lk .n-dots {font-size:22px}
+.hc-admin.is-mobile .lk.on .lk-n i {color:var(--pine)}
+.hc-admin.is-mobile .pass-say {display:none}
+.hc-admin.is-mobile .lk.on .mini-door {box-shadow:0 0 0 2px #0b0c0e,0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
+.hc-admin.is-mobile .pls {gap:13px}
+.hc-admin.is-mobile .pl {flex-direction:column;align-items:flex-start;gap:8px;padding:0 0 11px;font-size:0}
+.hc-admin.is-mobile .pl img {width:100%;height:115px}
+.hc-admin.is-mobile .pl b {font-size:21px;padding-left:8px}
+.hc-admin.is-mobile .q-theme .w-dusk {background-size:100% 900px;background-position:50% 0}
+.hc-admin.is-mobile .q-theme .walls .w-ticket {background-size:100% 1100px;background-position:50% 0}
+.hc-admin.is-mobile .q-theme .walls .w-haze {background-position:50% 62%}
+.hc-admin.is-mobile .scrs {grid-template-columns:repeat(4,78px);gap:16px 0;padding-top:8px}
+.hc-admin.is-mobile .sc {font-size:15px;gap:8px;white-space:nowrap}
+.hc-admin.is-mobile .peek24 b {padding:3px 5px;font-size:15px;letter-spacing:-.3px}
+.hc-admin.is-mobile .pass-view {display:block}
+.hc-admin.is-mobile .pass-fly {width:342px;height:452px;padding:0;background:none;box-shadow:none}
+.hc-admin.is-mobile .pass-fly>div {width:342px;height:452px;transform:none;border-radius:26px;box-shadow:0 21px 34px -17px #14221b66}
+.hc-admin.is-mobile .pss {display:flex;gap:13px;margin:0 -24px 13px;padding:26px 24px 8px;overflow:auto hidden;scrollbar-width:none}
+.hc-admin.is-mobile .ps {flex:none}
+.hc-admin.is-mobile .q-theme .night {order:-1;flex-wrap:wrap;gap:0 8px;margin:13px 0 0;font-size:34px}
+.hc-admin.is-mobile .q-theme .night .num {font-size:72px}
+.hc-admin.is-mobile .lead2 {order:-1;font-size:17px}
+.hc-admin.is-mobile .q-theme .views {order:-2}
+.hc-admin.is-mobile .seg24 {font-size:21px}
+.hc-admin.is-mobile .when {display:block;padding:13px 0 8px}
+.hc-admin.is-mobile .when-row {gap:13px;margin:0 -24px;padding:13px 24px 3px;overflow:auto hidden;scrollbar-width:none}
+.hc-admin.is-mobile .wh {flex:none}
+
+/* 通行碼、進出紀錄 */
+.hc-admin.is-mobile .will {padding:21px 0 0}
+.hc-admin.is-mobile .will.send {grid-template-columns:1fr;gap:21px 0}
+.hc-admin.is-mobile .will.send .facts {margin:0}
+.hc-admin.is-mobile .will-cols {grid-template-columns:1fr}
+.hc-admin.is-mobile .will-cols .will {height:auto;padding:21px 0 0}
+.hc-admin.is-mobile .will-cols .will-card {transform:none}
+.hc-admin.is-mobile .ask-door {margin-top:21px}
+.hc-admin.is-mobile .q-codes .keys {flex-wrap:wrap;gap:8px 17px}
+.hc-admin.is-mobile .lg {grid-template-columns:63px 1fr 63px 97px;min-height:58px;font-size:16px}
+.hc-admin.is-mobile .lg em {display:none}
+.hc-admin.is-mobile .lg>em {display:block}
+.hc-admin.is-mobile .lg.th {min-height:71px;align-items:end;padding-bottom:8px}
+.hc-admin.is-mobile .tri3 span {writing-mode:vertical-rl;font-size:15px;line-height:20px;justify-self:start;margin-left:2px}
+.hc-admin.is-mobile .dn-r {grid-template-columns:63px 1fr;padding:13px 0}
+.hc-admin.is-mobile .dn-r .secondary {grid-column:1/-1;margin-top:8px}
+.hc-admin.is-mobile .dn-w {min-height:55px}
+.hc-admin.is-mobile .dn-w b {font-size:21px}
+.hc-admin.is-mobile .big.three .tb-track>b>em {font-size:15px}

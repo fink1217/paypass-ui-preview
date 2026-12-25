@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>虎通 PAYPASS｜門機、手機、後台新設計</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="kit/door.css"><link rel="stylesheet" href="cloud/base.css"><link rel="stylesheet" href="cloud/phone.css"><link rel="stylesheet" href="cloud/admin.css"><link rel="stylesheet" href="cloud/admin-place.css"><link rel="stylesheet" href="cloud/admin-book.css"><link rel="stylesheet" href="cloud/admin-set.css"><link rel="stylesheet" href="cloud/admin-sys.css"><link rel="stylesheet" href="app/app.css">
+</head>
+<body class="a">
+<header class="a-top">
+  <a class="a-logo" href="#/home" aria-label="回首頁"><img src="assets/brand/hutong-wordmark-ink.svg" alt="虎通"><img src="assets/brand/paypass-ink.svg" alt="PAYPASS"></a>
+  <nav><a href="#/walk">走一遍</a><a href="#/theme">門口主題</a><a href="#/phone">手機</a><a href="#/admin">後台</a><a href="#/flow">流程圖</a><a href="#/notes">待確認與規則</a></nav>
+</header>
+<main id="view"></main>
+<script src="kit/contexts.js"></script><script src="kit/icons.js"></script><script src="kit/qr.js"></script><script src="kit/door.js"></script><script src="kit/words.js"></script><script src="kit/pass.js"></script><script src="kit/stories.js"></script>
+<script src="cloud/base.js"></script><script src="cloud/phone.js"></script><script src="cloud/phone-visit.js"></script><script src="cloud/phone-book.js"></script><script src="cloud/phone-me.js"></script><script src="cloud/admin.js"></script><script src="cloud/admin-place.js"></script><script src="cloud/admin-book.js"></script><script src="cloud/admin-set.js"></script><script src="cloud/admin-sys.js"></script>
+<script src="app/stage.js"></script>
+<script>
+/* 八套主題依序載入；還沒做好的那套會自動略過 */
+HT.themeOrder = ['dots', 'haze', 'ticket', 'lantern', 'jelly', 'dusk', 'lightdoor', 'court'];
+(function (left) {
+  const done = () => { if (!--left) { const s = document.createElement('script'); s.src = 'app/app.js'; s.onload = () => A.start(); document.body.append(s); } };
+  HT.themeOrder.forEach((t) => {
+    const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `themes/${t}/theme.css` });
+    const s = Object.assign(document.createElement('script'), { src: `themes/${t}/theme.js` });
+    s.onload = s.onerror = done; document.head.append(l, s);
+  });
+})(HT.themeOrder.length);
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/*
+ * 後台：預約、訂單、活動、工班、工時。骨架與時刻表在 admin.css，這裡只寫這五頁多出來的東西。
+ * 時段的新種類：free 還空著｜hit 撞在一起（貫穿整列）｜half 退一半｜dim 不動的那筆｜p1 p2 包場的段落｜over 多用的｜run 還在算｜text 只放字、沒有底色
+ */
+.hc-admin :is(.q-bookings,.q-orders,.q-event,.q-crew,.q-hours) {
+  & .tb-track>i:not(.gap,.hit)>em,& .tb-axis {word-spacing:-.28em}
+  & .tb-track>i.free {background:#e2ecda}
+  & .tb-track>i.free>em {color:var(--pine)}
+  & .tb-track>i.half {background:#5c7a6b}
+  & .tb-track>i.dim {background:#cfd6cd}
+  & .tb-track>i.p1 {background:#5f7568}
+  & .tb-track>i.p2 {background:#3b6f5e}
+  & .tb-track>i.over {background:var(--rust)}
+  & .tb-track>i.run {background:var(--celadon);box-shadow:inset -3px 0 var(--orange)}
+  & .tb-track>i.run>em {color:var(--ink)}
+  & .tb-track>i.text {background:none;box-shadow:none}
+  & .tb-track>i.hit {top:0;height:100%;margin:0;z-index:1;background:repeating-linear-gradient(-55deg,#a53113 0 5px,#e9b49c 5px 10px);animation:none}
+  & .tb-track>i.hit>em {inset:auto auto -14px 50%;transform:translateX(-50%);z-index:3;padding:3px 9px;border-radius:3px;background:var(--rust);font:700 16px/22px "HT Sans TC"}
+  & .tb-row:has(.hit) {z-index:auto}
+  & .tb-row:has(.hit>em) {z-index:2}
+  & .tb.tall {--h:110px;--bar:63px}
+  & .tb.thin {--h:42px;--bar:26px}
+  /* 說明在標點後面換行，不把一個詞拆成兩行、也不留兩三個字在最後一行 */
+  & .lead {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+  & .tb-end em {display:block;font-style:normal;font-size:15px;color:var(--ash)}
+  & .tb-end b {font-weight:740}
+  & .tb-row.pick {background:#e6edf5;box-shadow:-13px 0 #e6edf5,13px 0 #e6edf5}
+  & .mh .pick {flex:none}
+  & .keys :is(.busy,.free,.past,.hit,.plus,.over,.run) {width:21px;height:13px;transform:none;border:0;background:var(--pine)}
+  & .keys .free {background:#d3e1c8}
+  & .keys .past {background:#765e50}
+  & .keys .plus {background:var(--ink)}
+  & .keys .over {background:var(--rust)}
+  & .keys .run {background:var(--celadon);box-shadow:inset -3px 0 var(--orange)}
+  & .keys .hit {background:repeating-linear-gradient(-55deg,#a53113 0 4px,#e9b49c 4px 7px)}
+  & .form {display:grid;gap:13px;margin-top:auto}
+  & .form .fld {border-bottom:2px solid var(--ink)}
+  & .form .fld span {font-size:16px;color:var(--ink)}
+  & .form .fld input {font-size:24px;outline:0}
+  & .form .fld:focus-within {border-color:var(--slate)}
+  & .picks.tri {grid-template-columns:repeat(3,1fr)}
+
+  /* 一格就是一個人 */
+  & .crowd {border-top:1px solid var(--ink)}
+  & .crowd>div {display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:start;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+  & .crowd p {display:grid;gap:3px;font-size:16px;font-weight:600}
+  & .crowd b {font-size:45px;line-height:.9;font-weight:640;letter-spacing:-.05em}
+  & .crowd>div>div {display:flex;flex-wrap:wrap;gap:10px}
+  & .crowd i {width:29px;height:29px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+  & .crowd .staff i {background:var(--ink)}
+  & .crowd .in i {background:var(--pine);border-color:var(--pine)}
+  & .crowd .free i {border:2px dashed #8a988e;background:none}
+  & .crowd em {font-style:normal;font-size:17px;font-weight:700;color:var(--rust);line-height:29px}
+}
+.hc .sheet .gapy {height:21px}
+.hc .sheet p.gapy {height:auto;padding:13px 0 21px;color:var(--ash)}
+
+/* ───── 預約 ───── */
+.hc-admin .q-bookings .tb-lab.n em {margin-left:8px}
+.hc-admin .q-bookings .primary:disabled {background:#8d9389;cursor:not-allowed}
+.hc-admin .q-bookings .spots {display:grid;grid-template-columns:repeat(3,1fr);gap:0 21px;padding-top:8px}
+.hc-admin .q-bookings .spots button {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;text-align:left;padding-bottom:13px}
+.hc-admin .q-bookings .spots .scene {grid-column:1/-1;width:100%;height:178px;margin:0;object-fit:cover;-webkit-mask:none;mask:none;filter:none;mix-blend-mode:normal;transition:transform .36s var(--ease)}
+.hc-admin .q-bookings .spots button:hover .scene {transform:translateY(-5px)}
+.hc-admin .q-bookings .spots b {font-size:21px;font-weight:760;letter-spacing:-.03em}
+.hc-admin .q-bookings .spots span {font-size:16px;font-weight:550;color:var(--ash)}
+
+/* ───── 訂單：三站路線 ───── */
+.hc-admin .q-orders .trip {
+  --from:80px;
+  --word:110px;
+  & .tb-track {background:none;border:0}
+  & .tb-axis div>span {font:650 16px/19px "HT Sans TC";color:var(--ink)}
+  & .tb-track>i.thru {height:26px;margin-top:-13px;background:linear-gradient(var(--pine),var(--pine)) var(--from) 50%/calc(100% - var(--from) - 16px) 3px no-repeat}
+  & .tb-track>i.later {height:26px;margin-top:-13px;background:repeating-linear-gradient(90deg,#a9b2aa 0 3px,transparent 3px 9px) 16px 50%/calc(100% - 32px) 2px no-repeat}
+  & .tb-track>i.word {background-position:var(--word) 50%;background-size:calc(100% - var(--word) - 16px) 2px}
+  & .tb-track>i.gap {height:26px;margin-top:-13px;background:repeating-linear-gradient(90deg,var(--rust) 0 5px,transparent 5px 9px) var(--from) 50%/calc(100% - var(--from) - 16px) 2px no-repeat}
+  & .tb-track>i.gap>em {bottom:16px;right:21px;font-size:16px}
+  & .tb-track>i.ended {background-image:repeating-linear-gradient(90deg,#8d978f 0 5px,transparent 5px 9px)}
+  & .tb-track>i.ended>em {color:var(--ash)}
+  & .tb-track>b>em {font:500 17px/26px var(--mono)}
+  & .tb-track>b.yet:before {background:#fbfcf8;border-color:#8a988e}
+  & .tb-track>b.yet>em {font:700 16px/26px "HT Sans TC";color:var(--slate)}
+}
+.hc-admin .q-orders .solo1 {--h:97px;--l:89px!important;--e:0px!important}
+.hc-admin .q-orders .solo1 .tb-track>b:before {left:-11px;top:-11px;width:22px;height:22px}
+
+/* ───── 活動：每一條線是一個人 ───── */
+.hc-admin .q-event .tb-track>b.tick:before {left:-1.5px;top:-31px;width:3px;height:63px;transform:none;border:0;box-shadow:none;background:var(--pine)}
+.hc-admin .q-event.s-arrived .crowd {border-top:0}
+
+/* ───── 工班 ───── */
+.hc-admin .q-crew .tb-track>i.seg {height:5px;margin-top:-2.5px}
+.hc-admin .q-crew .tb-track>i.away {height:0;margin-top:-1px;border-top:2px dotted #8a988e;background:none}
+.hc-admin .q-crew .tb-track>b.man:before {left:-7px;top:-7px;width:14px;height:14px;transform:none;border-radius:50%;box-shadow:none}
+.hc-admin .q-crew .tb-track>b.off:before {background:#fff;border-color:var(--rust)}
+.hc-admin .q-crew .tb-row.grp {min-height:47px;border-color:#8a988e}
+.hc-admin .q-crew .tb-row.grp .tb-lab b {font-size:20px;font-weight:780}
+.hc-admin .q-crew .squads {border-top:1px solid var(--ink)}
+.hc-admin .q-crew .squads button {display:grid;grid-template-columns:var(--col) 150px 1fr auto 34px;justify-items:start;width:100%;min-height:89px;border-bottom:1px solid var(--line);text-align:left;font-size:17px;font-weight:550}
+.hc-admin .q-crew .squads button:hover {background:var(--wash);box-shadow:-13px 0 var(--wash),13px 0 var(--wash)}
+.hc-admin .q-crew .squads button:active {transform:none}
+.hc-admin .q-crew .squads strong {font-size:34px;font-weight:760;letter-spacing:-.04em}
+.hc-admin .q-crew .squads .ht-i {justify-self:end;width:18px;height:18px;color:var(--ash)}
+.hc-admin .q-crew .dots {display:flex;gap:10px}
+.hc-admin .q-crew .dots i {width:29px;height:29px;border-radius:50%;border:2px solid var(--rust);background:#fff}
+.hc-admin .q-crew .dots .in {background:var(--pine);border-color:var(--pine)}
+.hc-admin .q-crew .keys :is(.here,.not) {width:15px;height:15px;border-radius:50%;transform:none}
+.hc-admin .q-crew .keys .not {background:#fff;border-color:var(--rust)}
+.hc-admin .q-crew .opts {border-top:1px solid var(--ink)}
+.hc-admin .q-crew .opts>div {display:grid;grid-template-columns:var(--col) 1fr;align-items:center;min-height:68px;border-bottom:1px solid var(--line)}
+.hc-admin .q-crew .opts span {font-size:16px;color:var(--ash)}
+.hc-admin .q-crew .opts>div>div {display:flex;gap:8px}
+.hc-admin .q-crew .opts button {min-height:48px;padding:0 18px;border:1px solid #8a988e;border-radius:5px;font-size:17px;white-space:nowrap}
+.hc-admin .q-crew .opts button:hover {border-color:var(--ink);background:var(--wash)}
+.hc-admin .q-crew .opts .on,.hc-admin .q-crew .opts .on:hover {background:var(--ink);border-color:var(--ink);color:#fff}
+.hc-admin .q-crew .stop {display:inline-flex;min-height:48px;padding:0 0 0 13px;font-size:16px;font-weight:650;color:var(--rust)}
+.hc-admin .q-crew .stop:hover {text-decoration:underline;text-underline-offset:5px}
+
+/* ───── 工時 ───── */
+.hc-admin .q-hours .days .tb-track {background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 20%)}
+.hc-admin .q-hours .days .tb-end {font:640 20px var(--num)}
+/* 少了紀錄的那一天：空格加紅框，字不壓在斜線上 */
+.hc-admin .q-hours .days .tb-track>i.lost,.hc-admin .q-hours .keys .lost {background:#fbfcf8;box-shadow:inset 0 0 0 1.5px var(--rust)}
+.hc-admin .q-hours .keys .lost {width:21px;height:13px;transform:none;border:0}
+.hc-admin .q-hours .days .tb-track>i.lost>em {color:var(--rust);font-weight:700}
+.hc-admin .q-hours .match .tb-rows:after {content:"";position:absolute;left:calc(var(--l) + (100% - var(--l) - var(--e))*.127);top:0;height:66.6%;width:2px;margin-left:-1px;background:var(--pine);z-index:1}
+.hc-admin .q-hours .sums {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.hc-admin .q-hours .sums div {padding:16px 0;font-size:17px;font-weight:650}
+.hc-admin .q-hours .sums b {display:block;font-size:45px;line-height:1.1;font-weight:640;letter-spacing:-.05em}
+.hc-admin .q-hours .sums span {display:block;font-size:16px;font-weight:500;color:var(--ash)}
+
+/* ───── 手機：名稱寫在帶子上面，帶子用滿整個寬度 ───── */
+.hc-admin.is-mobile :is(.q-bookings,.q-orders,.q-event,.q-crew,.q-hours) {
+  & .tb:is(.wide,.trip) {--l:0px!important;--e:0px!important;--bar:34px}
+  & .tb:is(.wide,.trip) .tb-axis>span {display:none}
+  & .tb:is(.wide,.trip) .tb-axis {grid-template-columns:1fr}
+  & .tb:is(.wide,.trip) .tb-row {grid-template-columns:1fr auto;min-height:0;padding:10px 0 13px;gap:5px 8px}
+  & .tb:is(.wide,.trip) .tb-lab {flex-direction:row;align-items:baseline;gap:8px;grid-area:1/1}
+  & .tb:is(.wide,.trip) .tb-lab em {margin:0}
+  & .tb:is(.wide,.trip) .tb-end {grid-area:1/2;white-space:nowrap}
+  & .tb:is(.wide,.trip) .tb-track {grid-area:2/1/3/3;height:42px}
+  & .tb.tall {--bar:47px}
+  & .tb.tall .tb-track {height:63px}
+  & .tb-end em {display:inline;margin-left:5px}
+  & .tb-track>i.hit>em {bottom:-10px;font-size:15px}
+  & .tb-track>i:not(.gap,.other,.hit)>em {place-items:center;padding-left:0}
+  /* 名稱和右欄的字墊一塊底，現在線從後面過 */
+  & .tb:is(.wide,.trip) :is(.tb-lab,.tb-end) {position:relative;z-index:2;background:var(--under,var(--paper))}
+  & .tb:is(.wide,.trip) .tb-lab {justify-self:start;padding-right:5px}
+  & .tb:is(.wide,.trip) .tb-end {padding-left:5px}
+  & .tb-row.bad {--under:#f5ecde}
+  & .tb-row.pick {--under:#e6edf5}
+  & .ans .range {margin-top:21px}
+  & .tb.thin {--l:89px;--e:76px;--h:47px}
+  & .tb.thin .tb-lab em {font-size:15px;line-height:17px;margin:0}
+  & .tb.thin .tb-track>b:before {left:-5px;top:-5px;width:10px;height:10px;box-shadow:0 0 0 1.5px #fbfcf8}
+  & .keys {flex-wrap:wrap;gap:8px 17px}
+  & .keys span {white-space:nowrap}
+  & .crowd>div {grid-template-columns:76px 1fr}
+  & .crowd b {font-size:34px}
+  & .crowd p {font-size:15px}
+  & .crowd>div>div {gap:6px}
+  & .crowd i {width:20px;height:20px;border-width:1.5px}
+  & .crowd .free i {border-width:1.5px}
+  & .crowd em {font-size:16px;line-height:34px}
+  & .form {margin-top:21px;gap:5px}
+}
+.hc-admin.is-mobile .q-orders .trip {
+  --from:16px;
+  --word:16px;
+  & .tb-track {height:55px}
+  & .tb-track>:is(i,b) {top:17px}
+  & .tb-track>b>em,& .tb-track>b.yet>em {left:0;top:9px;transform:translateX(-50%);font-size:15px;line-height:22px}
+  & .tb-track>i.gap>em {left:0;right:0;bottom:17px;text-align:center;font-size:15px}
+}
+.hc-admin.is-mobile .q-bookings .spots {gap:0 10px}
+.hc-admin.is-mobile .q-bookings .spots .scene {height:82px}
+.hc-admin.is-mobile .q-bookings .spots button {grid-template-columns:1fr;gap:1px}
+.hc-admin.is-mobile .q-bookings .spots b {font-size:18px;margin-top:5px}
+.hc-admin.is-mobile .q-crew .squads button {grid-template-columns:76px 1fr auto;grid-template-rows:auto auto;gap:5px 0;min-height:97px;padding:13px 0}
+.hc-admin.is-mobile .q-crew .squads strong {grid-row:1/3;font-size:29px}
+.hc-admin.is-mobile .q-crew .tb-track>b.man:before {left:-4px;top:-4px;width:8px;height:8px;border-width:1.5px}
+.hc-admin.is-mobile .q-crew .squads .dots {grid-area:2/2/3/4;gap:7px}
+.hc-admin.is-mobile .q-crew .squads .dots i {width:20px;height:20px}
+.hc-admin.is-mobile .q-crew .squads .ht-i {display:none}
+.hc-admin.is-mobile .q-crew .opts>div {grid-template-columns:1fr;gap:5px;padding:10px 0 13px}
+.hc-admin.is-mobile .q-crew .opts button {flex:1;padding:0 8px;font-size:16px}
+.hc-admin.is-mobile .q-hours .sums {grid-template-columns:repeat(3,1fr)}
+/* 手機一天只有四十幾像素：數字寫在帶子上面，每天幾小時都看得到 */
+.hc-admin.is-mobile .q-hours .tb.days {--l:76px;--e:47px}
+.hc-admin.is-mobile .q-hours .days .tb-track>i {height:8px;margin-top:7px}
+.hc-admin.is-mobile .q-hours .days .tb-track>i>em {inset:auto auto 11px 0;display:block;padding:0;transform:none;background:none;font-size:15px;line-height:19px;color:var(--ink)}
+.hc-admin.is-mobile .q-hours .days .tb-track>i.lost>em {color:var(--rust);font-weight:700}
+.hc-admin.is-mobile .q-hours .days .tb-end {font-size:17px}

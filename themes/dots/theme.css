@@ -1,0 +1,357 @@
+.t-dots {
+  background: #1a1b1d url("assets/case.webp") center / 272px 480px;
+  color: #f6f4ee;
+  font: 700 20px/1.25 "HT Sans TC", "HT Sans JP", sans-serif;
+}
+.t-dots p, .t-dots small { font-weight: inherit; }
+.t-dots .dt-rim {
+  position: relative;
+  width: 256px;
+  margin: 8px;
+  padding: 4px;
+  border-image: url("assets/rim.webp") 36 fill / 12px;
+}
+.t-dots .dt-field {
+  position: relative;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #090a0b center -12px / 272px 480px;
+  box-shadow: inset 0 2px 4px 1px rgb(0 0 0 / 70%);
+}
+.t-dots .dt-p24 { background-image: url("assets/lens-24.webp"); }
+.t-dots .dt-p13 { background-image: url("assets/lens-13.webp"); }
+.t-dots .dt-p18 { background-image: url("assets/lens-18.webp"); }
+.t-dots .dt-p10, .t-dots .dt-p11 { background-size: 272px 160px; }
+.t-dots .dt-p10 { background-image: url("assets/lens-10.webp"); }
+.t-dots .dt-p11 { background-image: url("assets/lens-11.webp"); }
+.t-dots canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.t-dots :is(.dt-see canvas, .dt-beam, canvas[data-layer="text"]) { mix-blend-mode: normal; }
+.t-dots canvas[data-layer="text"] { z-index: 1; }   /* 燈珠字在玻璃前面，上面沒有半透明的東西 */
+/* 燈窗前的玻璃：左上方柔光箱的倒影，每扇窗接的是同一片光。 */
+.t-dots .dt-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/glass.webp") center -12px / 272px 480px no-repeat;
+  pointer-events: none;
+}
+
+/* ───────── 鏡頭：畫面在燈板後面，從每一顆燈珠的孔透出來；真鏡頭不能調色，明暗只靠孔的大小 ───────── */
+.t-dots .dt-cam {
+  position: absolute;
+  left: 0;
+  top: -68px;
+  width: 248px;
+  height: 442px;
+  mask-image: linear-gradient(#0003 68px, #000 122px, #000 252px, #0005 282px, #0003 100%),
+    radial-gradient(ellipse 104px 146px at 50% 178px, #000 55%, #0005 100%);
+  mask-composite: intersect;
+}
+
+.t-dots .dt-grille {
+  position: absolute;
+  inset: 0;
+  background: url("assets/grille.webp") 0 0 / 248px 374px no-repeat;
+  transition: opacity 320ms ease-out;
+}
+.t-dots .dt-open { background-image: url("assets/grille-open.webp"); opacity: 0; }
+.t-dots:is([data-screen="main-aligned"], [data-screen="reg-capture"]) .dt-grille { opacity: 0; }
+.t-dots:is([data-screen="main-aligned"], [data-screen="reg-capture"]) .dt-open { opacity: 1; }
+
+/* ───────── 按鍵：每種寬度各有一顆完整的鍵帽，一比一，不拉長、不拼接 ───────── */
+.t-dots .dt-key {
+  position: relative;
+  color: #f8f7f3;
+  font: inherit;
+  min-width: 0;
+  height: 64px;
+  border-radius: 9px;
+  background: #060607;
+}
+.t-dots .dt-stone { color: #17181a; }
+.t-dots .dt-signal { color: #1d0d04; }
+.t-dots .dt-signal.dt-w228 { --cap: url("assets/signal-228x64.webp"); }
+.t-dots .dt-signal.dt-w132 { --cap: url("assets/signal-132x64.webp"); }
+.t-dots .dt-signal.dt-w88 { --cap: url("assets/signal-88x64.webp"); }
+.t-dots .dt-signal.dt-w229 { --cap: url("assets/signal-228x53.webp"); }
+.t-dots .dt-carbon.dt-w228 { --cap: url("assets/carbon-228x64.webp"); }
+.t-dots .dt-carbon.dt-w132 { --cap: url("assets/carbon-132x64.webp"); }
+.t-dots .dt-carbon.dt-w110 { --cap: url("assets/carbon-110x64.webp"); }
+.t-dots .dt-carbon.dt-w88 { --cap: url("assets/carbon-88x64.webp"); }
+.t-dots .dt-carbon.dt-w71 { --cap: url("assets/carbon-71x53.webp"); }
+.t-dots .dt-stone.dt-w71 { --cap: url("assets/stone-71x53.webp"); }
+.t-dots .dt-stone.dt-w40 { --cap: url("assets/stone-40x53.webp"); }
+.t-dots:not(.can-ok) .dt-confirm { --cap: url("assets/carbon-228x53.webp"); color: #a9a9a6; }
+.t-dots .dt-w228, .t-dots .dt-w229 { width: 228px; }
+.t-dots .dt-w132 { width: 132px; }
+.t-dots .dt-w110 { width: 110px; }
+.t-dots .dt-w88 { width: 88px; }
+.t-dots .dt-w71 { width: 71px; }
+.t-dots .dt-w40 { width: 40px; }
+.t-dots :is(.dt-w229, .dt-w71, .dt-w40) { height: 53px; }
+.t-dots .dt-key > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: absolute;
+  inset: 0;
+  padding-bottom: 5px;
+  background: var(--cap) center / 100% 100% no-repeat;
+  transition: transform 130ms ease-out;
+}
+.t-dots .dt-key b {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.t-dots .dt-key .ht-i { width: 23px; height: 23px; flex: none; }
+.t-dots .dt-key.dt-flat > span {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 13px;
+  padding-inline: 21px;
+}
+.t-dots .dt-flat b, .t-dots .dt-w71 b { font-size: 20px; }
+.t-dots .dt-flat .ht-i { width: 25px; height: 25px; }
+.t-dots .dt-key.dt-flat:is(.dt-w110, .dt-w132) > span { justify-content: center; gap: 8px; padding-inline: 0; }
+/* 圖示釘在中文的位置：字的框照中文字數留，換語言時字貼著圖示排，圖示不跑。 */
+.t-dots :is(.dt-flat.dt-w110, .dt-flat.dt-w132, .dt-confirm) b { width: calc(var(--room) * 20px); text-align: left; }
+.t-dots .dt-confirm b { text-align: right; }
+.t-dots .dt-key.dt-flat:is(.dt-w110, .dt-w132) .ht-i { width: 21px; height: 21px; }
+.t-dots .dt-key small { font-size: 16px; margin-left: auto; font-weight: 500; }
+/* 按下去：鍵帽往下沉、暗一階，鍵槽四周亮起一圈燈，手指蓋著也看得到。 */
+.t-dots .dt-key { overflow: hidden; transition: box-shadow 130ms ease-out; }
+.t-dots :is(.dt-key, .dt-level > i):is(.is-down, :active, .is-down > i, :active > i) { background: #ffb52a; box-shadow: 0 0 0 2px #ffb52a, 0 0 13px 3px #ff8606; transition-duration: 45ms; }
+.t-dots :is(.is-down, :active, .on) > .dt-key > span,
+.t-dots .dt-key:is(.is-down, :active) > span {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 64px rgb(0 0 0 / 14%);
+  transition-duration: 45ms;
+}
+.t-dots .dt-controls, .t-dots .dt-options, .t-dots .dt-pad {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+}
+.t-dots .dt-controls { bottom: 22px; }
+.t-dots .dt-options { top: 153px; flex-direction: column; }
+/* 五格亮度：按得到的範圍五等分到螢幕兩邊；目前那一格的鍵帽按著不起來。 */
+.t-dots .dt-levels { position: absolute; left: 0; right: 0; top: 304px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.t-dots .dt-level { height: 79px; padding: 13px 0; }
+.t-dots .dt-level > i { display: block; margin: 0 auto; font-style: normal; }
+.t-dots .dt-level.on b { color: #a83a06; }
+.t-dots .dt-gear {
+  position: absolute;
+  width: 51px;
+  height: 51px;
+  top: 8px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  color: #d9d7cf;
+}
+.t-dots .dt-gear .ht-i {
+  width: 31px;
+  height: 31px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #0b0c0dd9;
+}
+.t-dots .dt-gear::after { content: ""; position: absolute; inset: -8px -7px -5px -5px; }   /* 按得到的範圍一直到螢幕角落 */
+.t-dots .dt-gear.is-down .ht-i { color: #1d0d04; background: #ffb52a; box-shadow: 0 0 0 5px #ffb52a, 0 0 15px 7px #ff8606; }
+
+/* 有人來了：鍵在燈窗正下方，最底下一句往掃碼環帶。 */
+.t-dots[data-fam="main"] .dt-controls { top: 341px; bottom: auto; }
+.t-dots .dt-cue {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 412px;
+  text-align: center;
+  line-height: 24px;
+}
+.t-dots .dt-cue p { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.t-dots .dt-cue p .ht-i { width: 23px; height: 23px; flex: none; }
+.t-dots .dt-cue .dt-beam { position: static; width: 91px; height: 34.667px; margin: 0 auto; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+/* 語言入口：箭頭燈的左右兩側，四種狀態都在同一個位置。 */
+.t-dots .dt-sides { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; }
+.t-dots .dt-sides button { display: block; width: 90px; height: 56px; font: 500 16px/56px "HT Sans TC", "HT Sans JP", sans-serif; color: #c3c1b9; }
+.t-dots .dt-sides button::after { content: none; }
+.t-dots .dt-sides button::before { inset: 8px 7px; }
+
+/* ───────── 燈窗裡的白字：一層 20，數值才放大 ───────── */
+.t-dots :is(.dt-say, .dt-reason, .dt-record, .dt-unit, .dt-readout) {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  z-index: 1;
+  text-align: center;
+  text-shadow: 0 1px 4px #000;
+}
+.t-dots .dt-say { top: 260px; }
+.t-dots .dt-say small { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; color: #c3c1b9; }
+.t-dots[data-screen="reg-capture"] .dt-say { top: 318px; }
+.t-dots[data-screen="reg-capture"] .dt-say b { margin-left: 13px; font: 700 31px/1 "Space Grotesk", sans-serif; vertical-align: -3px; }
+.t-dots[data-screen="reg-choice"] .dt-say { top: 260px; }
+.t-dots .dt-reason { top: 124px; line-height: 1.2; }   /* 兩行也留在 y187 以上，不被手機擋住 */
+.t-dots .dt-reason strong { font: 700 36px/1 "Space Grotesk", sans-serif; letter-spacing: -.02em; margin-right: 8px; vertical-align: -4px; }
+.t-dots .dt-record { top: 250px; }
+.t-dots .dt-record b { display: block; font-size: 28px; line-height: 1.2; }
+.t-dots .dt-record b small { font-size: 20px; margin-left: 5px; }
+.t-dots .dt-record p { font-weight: 500; color: #dedcd4; }
+.t-dots .dt-langs { margin-top: 21px; font-size: 16px; }
+/* 語言鍵看起來只是字，按得到的範圍往外撐到 51 以上，彼此不重疊。 */
+.t-dots [data-act="lang"] {
+  position: relative;
+  display: inline;
+  padding: 0;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  white-space: nowrap;
+}
+.t-dots [data-act="lang"]::after { content: ""; position: absolute; inset: -14px -9px; }
+.t-dots .dt-langs [data-act="lang"]::after { inset: -17px -8px; }
+.t-dots .dt-langs [data-act="lang"]:first-child::after { left: -13px; }
+/* 按下去：字的背後亮起一塊燈。 */
+.t-dots [data-act="lang"].is-down { isolation: isolate; color: #1d0d04; text-shadow: none; }
+.t-dots [data-act="lang"]::before { position: absolute; inset: -6px -8px; z-index: -1; border-radius: 9px; background: #ffb52a; box-shadow: 0 0 13px 2px #ff8606; }
+.t-dots [data-act="lang"].is-down::before { content: ""; }
+.t-dots .dt-term { white-space: nowrap; }
+.t-dots .dt-unit { top: 246px; }
+.t-dots .dt-readout { top: 87px; }
+.t-dots .dt-below {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 319px;
+  height: 75px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ───────── 鍵盤 ───────── */
+.t-dots .dt-pad { bottom: 22px; flex-wrap: wrap; gap: 8px 7.5px; }
+.t-dots .dt-num b { font: 700 31px/1 "Space Grotesk", sans-serif !important; }
+.t-dots .dt-w40.dt-num b { font-size: 18px !important; letter-spacing: -.03em; }
+.t-dots .dt-confirm > span { flex-direction: row-reverse; gap: 13px; }
+.t-dots .dt-confirm b { font-size: 20px; }
+
+/* ───────── 沒有通行碼、套用設定 ───────── */
+.t-dots .dt-steps {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  z-index: 1;
+  list-style: none;
+  display: grid;
+  gap: 13px;
+  text-shadow: 0 1px 4px #000;
+}
+.t-dots .dt-steps li { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; }
+.t-dots .dt-steps li > span { text-wrap: balance; }
+.t-dots .dt-steps li > b { font: 700 31px/1 "Space Grotesk", sans-serif; color: #ffae34; }
+.t-dots .dt-rows { position: absolute; left: 14px; right: 14px; top: 156px; z-index: 1; display: grid; gap: 13px; }
+.t-dots .dt-rows div { display: flex; justify-content: space-between; align-items: baseline; }
+.t-dots .dt-rows span { font-weight: 500; color: #c3c1b9; }
+.t-dots .dt-rows b { font-size: 25px; }
+
+/* ───────── 手機通行證 342×452 ───────── */
+.t-dots.ht-pass { background: #1a1b1d; }
+.t-dots .dt-card { position: absolute; inset: 0; background: url("assets/card.webp") 0 0 / 342px 452px; }
+.t-dots .dt-card .dt-rim { width: 326px; }
+.t-dots .dt-card .dt-field { background: #090a0b url("assets/lens-card.webp") 0 0 / 318px 428px; }
+.t-dots .dt-card .dt-field::after { background-size: 342px 480px; }
+.t-dots .dt-card img { display: block; width: 318px; mix-blend-mode: screen; }
+.t-dots .dt-card .dt-field p { position: absolute; left: 13px; right: 13px; text-align: center; text-shadow: 0 1px 4px #000; }
+.t-dots .dt-scan .dt-rim { height: 116.4px; }
+.t-dots .dt-scan .dt-field p { top: 71px; }
+.t-dots .dt-shape .dt-rim { height: 372px; }
+.t-dots .dt-shape .dt-field p { top: 72px; }
+.t-dots .dt-two .dt-field p { top: 128px; }
+.t-dots .dt-code {
+  position: absolute;
+  left: 47px;
+  top: 135px;
+  width: 248px;
+  height: 248px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+.t-dots .dt-code svg { display: block; width: 100%; height: 100%; }
+.t-dots .dt-card footer {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.t-dots .dt-card footer b { font-size: 24px; }
+.t-dots .dt-card footer span { font-weight: 500; color: #c3c1b9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-dots .dt-key, .t-dots .dt-key > span, .t-dots .dt-grille { transition: none; }
+}
+
+/* ───────── 暫停使用與出口待機：整天都掛著，跟待機一樣只亮必要的 ───────── */
+.t-dots:is([data-fam="closed"], [data-screen="exit-idle"]) { background: #000; }
+.t-dots:is([data-fam="closed"], [data-screen="exit-idle"]) .dt-rim { border-image: none; }
+.t-dots:is([data-fam="closed"], [data-screen="exit-idle"]) .dt-field { background: #000; box-shadow: none; }
+.t-dots:is([data-fam="closed"], [data-screen="exit-idle"], [data-screen^="idle"]) .dt-field::after { display: none; }
+.t-dots[data-screen^="idle"] { color: #faf9f6; }
+.t-dots .dt-idle-note {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 30px;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #000;
+  letter-spacing: -.055em;
+}
+
+/* ───────── 英文、日文：燈板、圖形、鍵寬都用中文那一份，標題的燈在程式裡自己換燈距，這裡只調小字 ───────── */
+.t-dots:is(:lang(en), :lang(ja)) .dt-cue p { justify-content: flex-start; padding-left: 58.5px; }
+/* 英文用公路標誌那種窄字，跟燈珠字同樣瘦長，一行放得下一句。 */
+.t-dots:lang(en) { font: 600 23px/1.1 "Barlow Condensed", "HT Sans TC", "HT Sans JP", sans-serif; text-wrap: balance; }
+.t-dots:lang(en) :is(.dt-reason, .dt-below) { line-height: 1.1; }
+.t-dots:lang(en) .dt-key b { font-size: 21px; font-weight: 600; line-height: 20.4px; }
+.t-dots:lang(en) :is(.dt-w228, .dt-w71, .dt-confirm) b { font-size: 24px; }
+.t-dots:lang(en) .dt-cue p { font-size: 21px; }
+.t-dots:lang(en) .dt-record b { font-size: 30px; font-weight: 700; }
+.t-dots:lang(en) .dt-say small { font-size: 20px; }
+.t-dots:lang(en)[data-screen="reject-time"] .dt-reason { font-size: 22px; white-space: nowrap; }
+.t-dots:lang(en) .dt-reason strong { font-size: 31px; margin-right: 0; }
+/* 日文用日文字形，在詞與詞之間換行。 */
+.t-dots:lang(ja) { font-family: "HT Sans JP", "HT Sans TC", sans-serif; word-break: auto-phrase; text-wrap: balance; }
+.t-dots:lang(ja) .dt-steps { font-size: 18px; line-height: 1.22; gap: 11px; margin-top: -7px; }
+
+.t-dots:is(:lang(en), :lang(ja)) .dt-record b small { display: block; margin-left: 0; font-weight: 600; }
+.t-dots:is(:lang(en), :lang(ja)) .dt-langs { font: 700 16px/1.25 "HT Sans TC", "HT Sans JP", sans-serif; }
+
+.t-dots:lang(ja) .dt-reason { left: 3px; right: 3px; }
+.t-dots:lang(ja)[data-screen="reg-choice"] .dt-w88 b { font-size: 16px; line-height: 20.4px; letter-spacing: -.06em; }
+.t-dots:is(:lang(en), :lang(ja))[data-screen="main-offline"] .dt-reason { top: 121px; }   /* 說明都是兩行，離下面的手機遠一點 */
+
+/* ───────── 待機：真黑（#000），只有必要的亮 ───────── */
+.t-dots[data-screen^="idle"] { background: #000; }
+.t-dots[data-screen^="idle"] .dt-rim { border-image: none; }
+.t-dots[data-screen^="idle"] .dt-field { background: #000; box-shadow: none; }

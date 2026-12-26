@@ -1,0 +1,224 @@
+/* 虎通 PayPass 官網。色票、圓角、按鈕照 web/DESIGN.md(深藍、平面、線條圖示);不載入外部字型或資源。 */
+:root {
+  --primary: #2a4a70; --primary-dark: #1f3957; --primary-soft: #dfe7f1;
+  --bg: #f6f7f8; --surface: #fff; --surface-2: #eceef1;
+  --ink: #1b1d21; --muted: #59616c; --line: #dcdfe4; --field-line: #8a93a0;
+  --success: #1a6e2d; --success-soft: #e3f2e6; --warn: #7a4900; --warn-soft: #fbf0dc; --danger: #a93226; --danger-soft: #fae9e6;
+  --head: 65px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 16px); }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 17px/1.75 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-wrap: anywhere; }
+img, svg, video { max-width: 100%; display: block; }
+img, video { height: auto; }
+a { color: var(--primary); text-underline-offset: .2em; }
+a:hover { color: var(--primary-dark); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+h1, h2, h3, p, ul, ol, figure, table { margin: 0; }
+h1, h2, h3 { line-height: 1.3; font-weight: 700; text-wrap: balance; }
+p, li span, td { text-wrap: pretty; }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.2; letter-spacing: -.01em; }
+h2 { font-size: clamp(25px, 3vw, 34px); }
+h3 { font-size: 19px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; line-height: 1.65; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 10; background: var(--surface); padding: 12px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+.icon { width: 24px; height: 24px; flex: none; color: var(--primary); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 按鈕 */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--primary-dark); color: #fff; }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn-2 { background: var(--surface); color: var(--ink); border-color: var(--field-line); }
+.btn-2:hover { background: var(--surface-2); color: var(--ink); }
+.btn-s { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+.link { display: inline-block; padding-block: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* 頁首:手機只留「洽詢」與「選單」 */
+.site-head { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; gap: 8px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; color: var(--ink); text-decoration: none; font-weight: 700; }
+.brand img { width: 56px; height: 28px; }
+.nav { display: flex; align-items: center; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); text-decoration: none; font-size: 16px; border-radius: 8px; }
+.nav a:hover { background: var(--surface-2); }
+.nav a[aria-current] { color: var(--primary); font-weight: 700; }
+.menu { position: relative; display: none; }
+.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--surface-2); }
+.menu .nav { position: absolute; right: 0; top: calc(100% + 11px); width: min(300px, 100vw - 40px); flex-direction: column; align-items: stretch; padding: 8px; background: var(--surface); border: 1px solid var(--field-line); border-radius: 12px; }
+
+/* 首屏 */
+.hero { background: var(--bg); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 48px; align-items: center; padding-block: 72px; }
+.hero .lead { margin-top: 20px; font-size: 18px; max-width: 30em; }
+.stage { margin-top: 14px; color: var(--muted); }
+.doorway { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; column-gap: 24px; }
+.hero-shot { display: grid; grid-template-columns: minmax(0, 1fr) 31%; gap: 12px 16px; align-items: start; }
+.hero-shot p { grid-column: 1 / -1; }
+.nb { white-space: nowrap; }
+
+/* 畫面 */
+.shot img { width: 100%; border: 1px solid var(--field-line); border-radius: 12px; background: var(--bg); }
+.shot figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* 段落 */
+.sec { padding-block: 80px; }
+.sec.alt { background: var(--bg); border-block: 1px solid var(--line); }
+.sec.alt + .sec.alt { border-top: 0; }
+.sec-head { max-width: 40em; margin-bottom: 36px; }
+.sec-head p { margin-top: 12px; color: var(--muted); }
+.page-head { padding-block: 56px 48px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.page-head h1 { font-size: clamp(30px, 4vw, 42px); }
+.page-head p { margin-top: 14px; max-width: 38em; }
+
+/* 現在的麻煩 → 換成這樣 */
+.swap { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.swap li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 48px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.swap .was { color: var(--muted); }
+.swap .now strong { display: block; text-wrap: balance; font-size: 19px; line-height: 1.45; }
+
+/* 有圖示的條列 */
+.rows { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+.rows li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 16px; padding: 22px 0; border-top: 1px solid var(--line); align-content: start; }
+.rows li > .icon { margin-top: 1px; }
+.rows li > div > * + * { margin-top: 6px; }
+.rows .limit { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.box { margin-top: 36px; padding: 24px; background: var(--warn-soft); border-radius: 12px; }
+.box h3 { color: var(--warn); }
+.box ul { margin-top: 10px; padding-left: 1.2em; }
+.box li + li { margin-top: 6px; }
+
+.need { margin-top: 36px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.need ul { margin-top: 10px; padding-left: 1.2em; }
+.need li + li { margin-top: 6px; }
+
+/* 真的有先後順序才用數字 */
+.steps { list-style: none; counter-reset: s; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; }
+.steps strong { display: block; font-size: 19px; line-height: 1.4; }
+.steps span, .steps em { display: block; margin-top: 6px; font-style: normal; }
+.steps em { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.steps.col { grid-template-columns: minmax(0, 44em); gap: 0; }
+.steps.col li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.steps.col li::before { grid-row: 1 / span 3; }
+.steps.col li > * { grid-column: 2; }
+
+/* 表格:手機每列直排 */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; color: var(--muted); padding-bottom: 12px; font-size: 15px; }
+th, td { padding: 18px 24px 18px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+th { width: 13em; font-weight: 700; }
+tr:last-child > * { border-bottom: 1px solid var(--line); }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 99px; font-size: 14px; line-height: 1.7; font-weight: 700; background: var(--surface-2); color: var(--muted); }
+.tag.ok { background: var(--success-soft); color: var(--success); }
+.tag.wip { background: var(--warn-soft); color: var(--warn); }
+
+/* 圖文一組 */
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; align-items: center; }
+.pair + .pair { margin-top: 64px; }
+.pair p { margin-top: 10px; }
+.pair.phones { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.pair h2, .group h2 { font-size: 24px; }
+.gap { margin-top: 40px; }
+/* 常見問題 */
+.faq { max-width: 48em; border-bottom: 1px solid var(--line); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { padding: 16px 0; min-height: 44px; font-weight: 700; cursor: pointer; }
+.faq p { padding-bottom: 20px; }
+
+/* 洽詢表單 */
+.ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.ask h2 + p { margin-top: 12px; }
+.privacy { margin-top: 24px; }
+.privacy h3 { font-size: 16px; }
+.privacy p { margin-top: 4px; color: var(--muted); }
+.lead { min-width: 0; }
+form.order { display: grid; gap: 20px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; font-size: 16px; }
+.hint { color: var(--muted); font-size: 15px; line-height: 1.5; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--field-line); border-radius: 8px; background-color: var(--surface); color: var(--ink); font: inherit; line-height: 1.5; }
+/* Safari 的原生選單不理會 min-height,自己畫箭頭 */
+select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2359616c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center; }
+textarea { resize: vertical; }
+[aria-invalid="true"] { border: 2px solid var(--danger); }
+.err { color: var(--danger); font-size: 15px; font-weight: 700; line-height: 1.5; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; }
+.check input { width: 22px; height: 22px; min-height: 0; accent-color: var(--primary); }
+.more summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.more > div { display: grid; gap: 20px; padding-top: 12px; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+form.order .btn { width: 100%; }
+.result { padding: 20px 24px; border-radius: 12px; }
+.result.is-ok { background: var(--success-soft); }
+.result.is-ok h3 { color: var(--success); }
+.result.is-err { background: var(--danger-soft); color: var(--danger); font-weight: 700; margin-top: 16px; }
+.result p { margin-top: 8px; }
+.result:focus { outline: none; }
+[hidden] { display: none !important; }
+
+/* 機身畫面、品牌 */
+.gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 20px; margin-top: 16px; }
+.gallery img { width: 100%; border-radius: 12px; }
+.gallery strong { display: block; margin-top: 12px; }
+.gallery span { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.group + .group { margin-top: 48px; }
+.logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.logos > div { display: grid; place-items: center; min-height: 220px; padding: 24px; background: #241917; border-radius: 12px; }
+.logos img { max-height: 150px; }
+.sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.sw > div { min-height: 120px; padding: 16px; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.5; font-size: 15px; }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.vids video { width: 100%; aspect-ratio: 528 / 960; background: #241917; border-radius: 12px; }
+
+.site-foot { padding-block: 40px; background: var(--bg); border-top: 1px solid var(--line); font-size: 15px; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; }
+.foot-links { display: flex; flex-wrap: wrap; column-gap: 20px; max-width: 560px; }
+.site-foot a { display: inline-block; padding-block: 9px; color: var(--ink); }
+
+@media (max-width: 960px) {
+  .site-head .wrap > .nav { display: none; }
+  .menu { display: block; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+  .hero-shot { max-width: 640px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 961px) { .site-head .wrap > .btn { margin-left: 8px; } }
+@media (max-width: 700px) {
+  body { font-size: 16.5px; }
+  .hero .wrap { padding-block: 32px 40px; }
+  .hero .lead { margin-top: 14px; font-size: 17px; }
+  .hero .actions .btn { flex: 1 1 140px; }
+  .hero .doorway { margin-top: 20px; }
+  .hero-shot { grid-template-columns: minmax(0, 1fr); }
+  .hero-shot .qr { display: none; } /* 下面「實際畫面」就有 */
+  .sec { padding-block: 56px; }
+  .page-head { padding-block: 36px 32px; }
+  .sec-head { margin-bottom: 24px; }
+  .swap li, .rows, .pair, .pair.phones, .ask, .steps { grid-template-columns: minmax(0, 1fr); }
+  .swap li { padding: 20px 0; }
+  .steps { gap: 24px; }
+  .steps:not(.col) li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; }
+  .steps:not(.col) li::before { grid-row: 1 / span 3; }
+  .steps:not(.col) li > * { grid-column: 2; }
+  .pair + .pair { margin-top: 48px; }
+  .duo { gap: 12px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  form.order { padding: 20px 16px; }
+  tr { display: block; padding: 18px 0; border-top: 1px solid var(--line); }
+  tr:last-child { border-bottom: 1px solid var(--line); }
+  th, td, tr:last-child > * { display: block; width: auto; padding: 0; border: 0; }
+  td { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }

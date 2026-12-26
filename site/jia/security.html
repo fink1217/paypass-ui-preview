@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>安全說明｜虎通 PayPass</title>
+<meta name="description" content="虎通 PayPass 怎麼確認誰能進門、怎麼保護資料，以及目前還沒做到的事。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="虎通 PayPass">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://fink1217.github.io/paypass-ui-preview/site/jia/security.html">
+<meta property="og:title" content="安全說明｜虎通 PayPass">
+<meta property="og:description" content="虎通 PayPass 怎麼確認誰能進門、怎麼保護資料，以及目前還沒做到的事。">
+<meta property="og:image" content="https://fink1217.github.io/paypass-ui-preview/site/jia/assets/og.9b338fe7.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/brand/hutong-icon-dark.ee203dda.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.b860e46c.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="虎通 PayPass 首頁"><img src="assets/wordmark-ink.0c77cc39.svg" alt="" width="56" height="28"><span>PayPass</span></a>
+    <nav class="nav" aria-label="主選單"><a href="index.html">首頁</a><a href="backoffice.html">後台</a><a href="guide.html">使用方式</a><a href="device.html">門口機器</a><a href="security.html" aria-current="page">安全</a><a href="https://menjin.404table.com/login">登入後台</a></nav>
+    <a class="btn btn-s" href="buy.html#form">洽詢</a>
+    <details class="menu"><summary>選單</summary><nav class="nav" aria-label="手機選單"><a href="index.html">首頁</a><a href="backoffice.html">後台</a><a href="guide.html">使用方式</a><a href="device.html">門口機器</a><a href="security.html" aria-current="page">安全</a><a href="https://menjin.404table.com/login">登入後台</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>安全說明</h1><p>這頁說明我們怎麼判斷誰能進門、留下哪些紀錄、怎麼保護資料，也寫了還沒做到的部分。</p></div></section>
+<section class="sec" aria-labelledby="one-h"><div class="wrap"><div class="sec-head"><h2 id="one-h">掃一次 QR，中間發生什麼事</h2></div>
+<ol class="steps">
+<li><strong>門讀到 QR</strong><span>通行 QR 送到系統檢查；離線通行碼由門自己檢查。</span></li>
+<li><strong>檢查資格</strong><span>這個人的權限有沒有效、時段對不對、次數用完了沒。</span></li>
+<li><strong>通過才開鎖</strong><span>沒通過，門口的螢幕會顯示原因。</span></li>
+<li><strong>留下紀錄</strong><span>開了門的，後台看得到時間、哪扇門；用自己的 QR，也看得到是誰。通行 QR 沒通過也會記；離線通行碼沒通過，目前只記在門機上。</span></li>
+</ol></div></section>
+<section class="sec alt" aria-labelledby="six-h"><div class="wrap"><div class="sec-head"><h2 id="six-h">我們怎麼設計的</h2></div>
+<ul class="rows">
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#lock"/></svg><div><h3>重要操作要再驗證一次</h3><p>遠端開門、刪除人員、修改成員的門權限，要重新確認身分才會執行。剛驗證過的 10 分鐘內不會重複問。</p></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#shield"/></svg><div><h3>客戶資料互相隔離</h3><p>每家客戶只看得到自己的資料；進出的人只看得到自己的紀錄。</p></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#records"/></svg><div><h3>操作紀錄</h3><p>管理者改權限、從後台開門，會記下是誰、什麼時候。通行 QR 被系統擋下也會留下紀錄；認不出是誰的碼，只記時間、門和原因。離線通行碼和師傅的 QR 被門擋下，目前只記在門機上，後台看不到。</p></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#qr"/></svg><div><h3>LINE 裡的通行 QR 很快失效</h3><p>預設 60 秒失效，只能用一次；有出口機時，入口、出口各一次。撤銷後就不能再開門。</p></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#door"/></svg><div><h3>LINE 按鈕開門：斷線重試不會開兩次</h3><p>手機斷線後再送一次同一個開門要求，系統只會執行一遍。這項還在驗證。後台的遠端開門沒有這個保護，再送一次就是再開一次。</p></div></li>
+<li><svg class="icon" aria-hidden="true"><use href="assets/icons.fdb7d291.svg#users"/></svg><div><h3>敏感資料加密保存</h3><p>LINE 官方帳號的金鑰、登記用的自拍照，加密後才存進資料庫。網頁後台和 LINE 裡的頁面用 HTTPS 連線。</p></div></li>
+</ul></div></section>
+<section class="sec" aria-labelledby="not-h"><div class="wrap"><div class="sec-head"><h2 id="not-h">還沒做到，或你要先知道的事</h2></div>
+<table><tbody>
+<tr><th scope="row">刷臉</th><td>選配，需要本人同意，也可以刪除。還在我們自己的門上驗證，還沒有刷臉開門成功的紀錄。</td></tr>
+<tr><th scope="row">離線通行碼</th><td>斷網也能用，代價是停掉之後，要等門同步名單才會失效，門有連線時通常在幾分鐘內。如果停電後重開機又沒有網路，有期限的離線碼要等門連上網才能用。</td></tr>
+<tr><th scope="row">機器上的共用密碼</th><td>知道密碼的人都能開門，停掉他的權限也擋不住，紀錄裡也分不出是誰。知道密碼的人離開時要換密碼，更換由我們處理，後台不能改。要能查到人，請讓每個人用自己的 QR。</td></tr>
+<tr><th scope="row">刪除個人資料</th><td>人臉可以自己刪：進出的人在 LINE 的「我的」按「只刪除人臉」，再確認一次，伺服器上的人臉照片就立刻刪除；門上的人臉資料要等門連上線才會自動刪除，每日備份裡的舊資料要等備份到期才清掉。開門權限不變。其他個人資料要經管理單位：送出申請，由你的管理者確認後才刪除；刪除後進出紀錄會保留，但不再顯示他的名字。</td></tr>
+<tr><th scope="row">資安事件通報</th><td>多久內通知、由誰通知，還沒有寫成書面流程。</td></tr>
+</tbody></table></div></section>
+<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>想知道適不適合你的場地？</h2><p>告訴我們場地類型和幾扇門，我們回覆做法與報價。</p></div><a class="btn" href="buy.html#form">洽詢</a></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <strong>虎通 PayPass</strong><br>
+      聯絡：<a href="buy.html#form">填洽詢表單</a>
+      <p class="muted">畫面截圖都是示範資料。</p>
+    </div>
+    <div class="foot-links"><a href="index.html">首頁</a><a href="backoffice.html">後台</a><a href="guide.html">使用方式</a><a href="device.html">門口機器</a><a href="security.html" aria-current="page">安全</a><a href="buy.html">洽詢與報價</a><a href="brand.html">品牌</a><a href="https://menjin.404table.com/login">登入後台</a><a href="https://menjin.404table.com/liff/?page=register">我是要進門的人，請用手機開 <span lang="en">(I need to get in: open on your phone)</span></a></div>
+  </div>
+</footer>
+</body>
+</html>

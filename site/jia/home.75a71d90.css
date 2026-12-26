@@ -1,6 +1,6 @@
 /* 甲案：門機不動，世界在換。所有尺寸用兩個單位：
    --u＝文字與欄位的單位；--k＝門機單位（機身高 45k），圖形、場景、手機跟著門機一起縮放 */
-@font-face{font-family:"Noto TC";src:url("assets/home/notosanstc.23e6db94.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto TC";src:url("assets/home/notosanstc.ce4fb0f8.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Geist;src:url("assets/home/geist.f6e9c531.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#19231f;--paper:#f6f7f2;--orange:#ff572d}
 /* 每種生意一套顏色：hd＝頁首字；bad/good/wait＝規矩那屏的三種底與字；a＝後台那屏；b＝適合你嗎那屏；c＝門口那屏的底；sg＝招牌 */

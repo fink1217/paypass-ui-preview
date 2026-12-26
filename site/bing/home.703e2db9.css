@@ -1,6 +1,6 @@
 /* 虎通 PAYPASS 官網首頁 丙案：吵 → 靜
    整頁是一條線：字越往下越輕越小（900 → 500），訊息泡泡越來越少（一堆 → 5 → 4 → 0），橘色越來越少，最後關燈。 */
-@font-face{font-family:"NotoTC";src:url("assets/home/notosanstc.70dcd5f8.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"NotoTC";src:url("assets/home/notosanstc.842b75a4.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"GeistNum";src:url("assets/home/geist.f6e9c531.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-3A}
 
 :root{

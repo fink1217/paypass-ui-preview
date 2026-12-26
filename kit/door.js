@@ -19,6 +19,7 @@
     'idle': { fam: 'idle', cn: '待機', rest: true },
     'idle-offline': { fam: 'idle', cn: '待機・沒有網路' },
     'idle-hotel': { fam: 'idle', cn: '待機・可換語言', rest: true },
+    'lang': { fam: 'menu', cn: '選語言' },
     'main-search': { fam: 'main', cn: '有人來了' },
     'main-aligned': { fam: 'main', cn: '正在辨識' },
     'main-unrec': { fam: 'main', cn: '沒認出來' },
@@ -108,6 +109,7 @@
    * @param {string} id 畫面代號  @param {object} x 情境  @param {object} s 目前狀態值
    */
   HT.copy = function (id, x, s) {
+    if (id === 'lang') s = { ...s, lang: 'English' };
     const T = (lines, sub, more) => ({ title: [].concat(lines).join(''), lines: [].concat(lines), sub: fill(sub, s), ...(more || {}) });
     const back = { act: 'back', label: '返回', kind: 'back' };
     const giver = '請聯絡' + (x.giver || x.helper);
@@ -143,6 +145,7 @@
       'reject-late': () => T(['時間', '已經過了'], x.walkIn ? '請打開 LINE 重新預約' : giver, { actions: [callBtn] }),
       'reject-face': () => T(['這扇門', '還沒開通'], '請聯絡' + x.helper, { actions: [callBtn] }),
       'reject-gen': () => T(['現在', '不能進門'], s.reason || '還有費用沒付，請打開 LINE', { actions: [callBtn] }),
+      'lang': () => T('Language', '', { items: langs.map((l) => ({ act: 'lang', label: l })), actions: [back] }),
       'help': () => T('需要協助', '', { items: x.menu.map((a) => act(a, x)), actions: [back] }),
       'visitor': () => T(label('visitor', x), '', {
         steps: x.walkIn
@@ -191,7 +194,7 @@
   HT.timeouts = {
     'main-unrec': [9000, 'main-search'], 'pass-face': [5000, 'home'], 'pass-qr': [5000, 'home'], 'pass-visitor': [5000, 'home'],
     'reg-pass': [4000, 'home'], 'exit-pass': [5000, 'home'], 'exit-overtime': [5000, 'home'], 'lk-down': [15000, 'home'],
-    'help': [30000, 'home'], 'visitor': [30000, 'home'], 'pin': [20000, 'home'], 'pin-error': [20000, 'home'], 'pin-unit': [20000, 'home'],
+    'help': [30000, 'home'], 'lang': [15000, 'main-search'], 'visitor': [30000, 'home'], 'pin': [20000, 'home'], 'pin-error': [20000, 'home'], 'pin-unit': [20000, 'home'],
     'bell-room': [20000, 'home'], 'admin-verify': [20000, 'home'], 'bell-sent': [30000, 'home'], 'call-sent': [60000, 'call-noanswer'],
     'call-noanswer': [60000, 'home'], 'call-unknown': [60000, 'home'], 'call-accepted': [60000, 'home'], 'reg-choice': [20000, 'home'],
     'reg-capture': [30000, 'home'], 'pin-cooldown': [45000, 'home'], 'lk-locked': [60000, 'home'], 'ud-na': [30000, 'home'],
@@ -235,8 +238,8 @@
       return { hh: p(d.getHours()), mm: p(d.getMinutes()), time: p(d.getHours()) + ':' + p(d.getMinutes()), month: d.getMonth() + 1, day: d.getDate(), date: d.getMonth() + 1 + '/' + d.getDate(), weekday: '週' + '日一二三四五六'[d.getDay()], hour: d.getHours(), min: d.getMinutes() };
     }
     view(id) {
-      const t = this.time();
-      return { id, fam: HT.screens[id].fam, ctx: this.ctx, t, s: this.s, c: HT.copy(id, this.ctx, { ...this.s, time: t.time }), px: this.o.scale * (window.devicePixelRatio || 1), cam: () => HT.camHTML(this.ctx.cam), icon: HT.icon, qr: HT.qr, esc, door: this };
+      const t = this.time(), s = id === 'lang' ? { ...this.s, lang: 'English' } : this.s;
+      return { id, fam: HT.screens[id].fam, ctx: this.ctx, t, s, c: HT.copy(id, this.ctx, { ...s, time: t.time }), px: this.o.scale * (window.devicePixelRatio || 1), cam: () => HT.camHTML(this.ctx.cam), icon: HT.icon, qr: HT.qr, esc, door: this };
     }
     /** 換到某個畫面。main-* 之間換是同一頁，主題可用 update 原地變化 */
     go(id, vars, opt) {
@@ -259,7 +262,7 @@
         const st = document.createElement('div');
         st.className = `ht-stage t-${T.id}${swap ? ' ht-still' : ''}${this.o.layer ? ' lay-' + this.o.layer : ''}`;
         st.dataset.screen = id; st.dataset.fam = v.fam; st.dataset.ctx = this.ctx.id; st.dataset.tongue = this.s.lang || '';
-        st.lang = HT.words[this.s.lang]?.page[id] ? HT.words[this.s.lang].tag : 'zh-Hant';
+        st.lang = id === 'lang' ? 'en' : HT.words[this.s.lang]?.page[id] ? HT.words[this.s.lang].tag : 'zh-Hant';
         st.style.cssText = 'position:absolute;inset:0;width:272px;height:480px;overflow:hidden';
         st.innerHTML = T.render(v);
         this.box.appendChild(st);
@@ -346,6 +349,8 @@
       if (a === 'back') { let p = this.trail.pop(); while (p && /^(scanning|lk-wait|pin-error|pin|bell-|call-)/.test(p)) p = this.trail.pop(); return this.go(p || this.home, {}, { back: true }); }
       if (a === 'bl-set') { this.s.bl = +b.dataset.val; return this.sync(); }
       if (a === 'net') { this.s.net = NET[1]; this.poke(); this.sync(); clearTimeout(this.probe); this.probe = setTimeout(() => { this.s.net = ''; this.sync(); }, 1000); return; }
+      if (a === 'tongue') return this.go('lang');
+      if (a === 'lang' && id === 'lang') return this.go(this.trail.pop() || 'main-search', { lang: c.items.find((i) => b.textContent.includes(i.label)).label }, { back: true, lang: true });
       if (a === 'lang') return this.go(/^idle/.test(id) ? 'main-search' : id, { lang: b.textContent.trim() }, { back: true, lang: true });
       const map = { home: 'home', help: 'help', visitor: 'visitor', call: 'call-sent', gear: 'admin-verify', bl: 'brightness', save: 'admin-settings', reg: 'reg-capture', skip: 'home', cancel: 'home', retry: 'lk-wait', bell: this.ctx.unit ? 'bell-room' : 'bell-sent', pin: this.ctx.unit ? 'pin-unit' : 'pin', 'usb-t': 'usb_pick_s', 'usb-s': 'usb_confirm', 'usb-ok': 'usb_wait', 'usb-retry': 'usb_pick_t' };
       if (map[a]) this.go(map[a]);

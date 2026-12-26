@@ -47,6 +47,7 @@
         'reject-late': { lines: ['Your time', 'has ended'], sub: 'Please ask {giver}' },
         'reject-face': { lines: ['Not set up', 'for this door'], sub: 'Please ask {ask}' },
         'reject-gen': { lines: ['Can\'t', 'enter yet'], sub: 'Please pay on LINE' },
+        'lang': { lines: ['Language'] },
         'help': { lines: ['Need help?'] },
         'visitor': { lines: ['I\'m a visitor'], steps: ['Ask your host to send you a pass on LINE', 'When it arrives, scan it below'] },
         'pin': { lines: ['Enter PIN'], ok: 'OK', clear: 'Clear' },

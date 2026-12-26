@@ -260,3 +260,7 @@
 .t-lantern:lang(ja) .g-two-b.long>span{width:auto;white-space:nowrap}
 /* 繩子不跟著晃：共用的晃動裡有「往上移一半」，會把繩子拉掉半截 */
 .t-lantern .la-cord.sway { animation: none; }
+
+/* 語言入口：一顆地球 */
+.t-lantern .la-langs.duo button.one{width:64px;height:56px;padding:4px 0 0}.t-lantern .la-langs.duo .ht-i{width:23px;height:23px}
+.t-lantern:lang(en) .low .scan .ht-i:first-child{display:block}

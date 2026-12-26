@@ -29,7 +29,7 @@
     openq: { seq: 'openq', n: 16, ms: 820 },         // 低頭看：亮區 x40–250、y0–200（字用 sha，全部在 y<187）；下半是鋪到腳邊的光
     crack: { seq: 'open', n: 16, ms: 520, to: .2 },  // 門開了四分之一：亮區 x187–236；左邊 x<175 是暗區。接著播 open 就是門繼續打開
     reject: SHUT, rj_late: SHUT, rj_shut: SHUT, rj_next: SHUT, rj_dash: SHUT, rj_none: SHUT,   // 上方 y<200 全暗（字用 lit）；石塊 r 被照亮。rj_shut 的門框內是 x38–234、y26 以下
-    help: { seq: 'help', n: 14, ms: 760 },           // 三級台階，亮區 x20–200（字用 sha）；右邊 x>218 是暗的，放返回與編號
+    help: { seq: 'help', n: 14, ms: 760 }, lang: { seq: 'help', n: 14, ms: 760 },           // 三級台階，亮區 x20–200（字用 sha）；右邊 x>218 是暗的，放返回與編號
     steps2: { ms: 620 }, steps4: { ms: 620 },        // 兩級（上緣 y136、280）與四級（上緣 y112、190、268、346），最下面都到 y424
     pin: { seq: 'pin', n: 14, ms: 720 },             // 上方 y<120 暗（字用 lit）＋八道小門（pin_top 蓋掉小門）；下方十二塊石頭全亮（字用 sha）
     two: { ms: 460 }, half: { ms: 620 }, jam: { ms: 460 },   // 牆全暗，只有石塊 B 在光裡、A 在暗處；字用 lit，y<316
@@ -136,7 +136,7 @@
   const langs = (v, c) => (v.c.langs ? `<div class="langs ${c || ''}">${v.c.langs.map((x) => `<button data-act="lang">${lit(e(x))}</button>`).join('')}</div>` : '');
 
   /** 主畫面的語言入口：另外兩種語言，放在地板暗的兩側，中間那片光留給「對準下方」 */
-  const tongues = (v) => (v.c.tongues || []).map((x, i) => `<button class="tg ${i ? 'r' : 'l'}" data-act="lang" lang="${x.tag}">${e(x.label)}</button>`).join('');
+  const tongues = (v) => (v.c.tongues ? `<button class="tg l one" data-act="tongue" aria-label="Language">${v.icon('globe', 'light')}</button>` : '');
 
   /** 日文的說明太長、旁邊放不下時：標題直排靠著光，說明橫排放在標題腳下 */
   const FOOT = { left: 22, right: 149, w: 196, foot: 1 };

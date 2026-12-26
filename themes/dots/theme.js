@@ -509,7 +509,7 @@
   const esc = HT.esc;
   const tongues = langs => langs.map(name => `<button type="button" data-act="lang">${esc(name)}</button>`).join('　');
   // 主畫面的語言入口：箭頭燈左右各一個，只列另外兩種；沒有外語的場所就沒有。
-  const sides = c => (c.tongues ? `<div class="dt-sides">${c.tongues.map(({ label, tag }) => `<button type="button" data-act="lang" lang="${tag}">${esc(label)}</button>`).join('')}</div>` : '');
+  const sides = c => (c.tongues ? `<button class="dt-gear dt-globe" data-act="tongue" aria-label="Language">${icon('globe')}</button>` : '');
 
   /* ───────── 按鍵：每一種寬度都是一顆完整算好的鍵帽，一比一放上去；room 是中文有幾個字，圖示照它留位置，換語言不會跑 ───────── */
   function cap(a, finish, size, mark = '', cls = '', room = a.label.length) {

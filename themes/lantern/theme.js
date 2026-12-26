@@ -43,7 +43,7 @@
   const keys = (v) => { const l = v.c.actions || []; if (!l.length) return ''; if (l.length === 1) return plank(l[0], l[0].kind === 'primary' ? 'one' : 'dark'); return plank(l[0], 'two-a') + plank(l[1], 'two-b'); };
   const langs = (v) => (v.c.langs ? `<div class="la-langs">${v.c.langs.map((l) => `<button data-act="lang">${esc(l)}</button>`).join('')}</div>` : '');
   /** 主畫面的語言入口：跟「對準下方」同一排，左右各一個，四張都在同一個位置 */
-  const tongues = (v) => (v.c.tongues ? `<div class="la-langs duo">${v.c.tongues.map((l) => `<button data-act="lang" lang="${l.tag}">${esc(l.label)}</button>`).join('')}</div>` : '');
+  const tongues = (v) => (v.c.tongues ? `<div class="la-langs duo"><button class="one" data-act="tongue" aria-label="Language">${v.icon('globe', 'regular')}</button></div>` : '');
   const gear = (v) => (v.c.gear ? `<button class="la-gear" data-act="gear" aria-label="設定">${v.icon('gear-six', 'regular')}</button>` : '');
   const ink = (v) => { const [a, b] = lines(v); return `<h1 class="ink"><span>${up(a)}</span>${b ? `<span>${up(b)}</span>` : ''}</h1>`; };
   /** 說明在上、「對準下方」在下；有語言入口時下面那排一定留著，說明才不會跟它擠在同一排 */
@@ -77,10 +77,10 @@
     },
     menu(v) {
       const { items, steps, rows } = v.c, top = wall('menu') + lamp('big', 400, -92) + `<h1 class="belly">${esc(v.c.title)}</h1>`;
-      if (v.id === 'help' && tongue(v) !== 'en') return top + items.map((a, i) => plank(a, 'v' + i)).join('') + keys(v);
+      if (/^(help|lang)$/.test(v.id) && tongue(v) !== 'en') return top + items.map((a, i) => plank(a, 'v' + i)).join('') + keys(v);
       if (steps) return top + `<ol class="la-steps">${steps.map((s, i) => `<li><b>${tongue(v) === 'en' ? i + 1 : '一二三四'[i]}</b>${nb(s)}</li>`).join('')}</ol><i class="la-down">${v.icon('arrow-down', 'light')}</i>` + keys(v);
       if (rows) return top + `<dl class="la-rows">${rows.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` + keys(v);
-      return top + `<div class="la-list${v.id === 'help' ? ' rope' : ''}">${items.map((a) => `<button class="la-tag g-one" data-act="${esc(a.act)}"><i></i><span>${a.icon ? v.icon(a.icon, 'regular') : ''}${esc(a.label)}</span>${a.value ? `<em>${esc(a.value)}</em>` : ''}</button>`).join('')}</div>` + keys(v);
+      return top + `<div class="la-list${/^(help|lang)$/.test(v.id) ? ' rope' : ''}">${items.map((a) => `<button class="la-tag g-one" data-act="${esc(a.act)}"><i></i><span>${a.icon ? v.icon(a.icon, 'regular') : ''}${esc(a.label)}</span>${a.value ? `<em>${esc(a.value)}</em>` : ''}</button>`).join('')}</div>` + keys(v);
     },
     keypad(v) {
       const c = v.c;

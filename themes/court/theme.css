@@ -493,3 +493,9 @@
 
 /* 語言列讓開左下角的跑道線，線才不會穿過「中文」 */
 .t-court[data-screen="idle-hotel"] .ct-langs { left: 47px }
+
+/* 語言入口：一顆地球 */
+/* 左邊一組是刷碼：字在上、碼的圖示在下；右邊只留地球 */
+.t-court .ct-foot.low .ht-i{left:38px;top:35px;font-size:29px}
+.t-court .ct-tongues{height:60px;justify-content:flex-end}
+.t-court .ct-tongues button.one{font-size:27px;display:grid;place-items:center;width:104px}

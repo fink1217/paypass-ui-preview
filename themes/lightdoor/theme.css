@@ -333,3 +333,9 @@
 .t-lightdoor:lang(en) .later span{display:block;width:auto;height:auto;margin:0;transform:none;font:400 44px/46px "Big Shoulders"}
 .t-lightdoor:lang(en) .yet{-webkit-mask:linear-gradient(90deg,#0000 47px,#000 51px);mask:linear-gradient(90deg,#0000 47px,#000 51px)}
 
+
+/* 語言入口：一顆地球 */
+.t-lightdoor .tg.one{width:62px;font-size:23px;line-height:0;display:grid;place-items:center;padding-left:6px}
+.t-lightdoor .tg.one::before{inset:7px 3px 7px 9px;transform:none}
+/* 地板接縫剛好切過「準」字：用兩側的光色蓋掉這一小段 */
+.t-lightdoor .aim::before{content:"";position:absolute;left:134.4px;top:1px;width:3.4px;height:78px;background:linear-gradient(#d7ceb9e0,#d9d2bf 14%,#dbd2c2 40%,#ddd6c5 70%,#ded6c6)}

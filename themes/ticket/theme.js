@@ -93,7 +93,7 @@
   }
 
   /* 換語言：「對準下方」左右各一個，四種狀態都在同一個位置，換狀態時不重畫。 */
-  const tongues = list => list ? `<div class="tk-tongues">${list.map(l => `<button type="button" data-act="lang" lang="${l.tag}">${text(l.label)}</button>`).join('')}</div>` : '';
+  const tongues = list => list ? `<button class="tk-globe" data-act="tongue" aria-label="Language">${icon('globe')}</button>` : '';
 
   function hint({ id, c }) {
     if (id === 'reg-scan') return icon('arrow-down');

@@ -120,7 +120,7 @@
   const mainHead = (v) => { const four = v.c.lines.length > 1 && long(v.c.sub); return `${say(v.c.lines, four ? 33 : 48, v.c.gear ? 192 : 228)}${inLow(v) === v.c.sub ? '' : sub(v.c.sub, four ? 'sm' : '')}`; };
   const mainLow = (v) => (inLow(v) ? `<p class="aim"><span>${E(inLow(v))}</span>${v.c.pct == null ? HT.icon('arrow-down', 'bold') : `<b><i data-show="pct">${v.c.pct}</i>%</b>`}</p>` : '');
   /** 語言入口：人一走近就離開待機，外國人要在這裡才換得到。寫在「對準下方」左右兩側，四種狀態同一個位置（update 不會動到） */
-  const tongues = (v) => (v.c.tongues ? `<div class="tgs">${v.c.tongues.map((l) => `<button class="tg" data-act="lang" lang="${l.tag}"><span>${E(l.label)}</span></button>`).join('')}</div>` : '');
+  const tongues = (v) => (v.c.tongues ? `<button class="gear globe" data-act="tongue" aria-label="Language">${HT.icon('globe', 'bold')}</button>` : '');
   const main = (v) => `<div class="sc f-grape s-main" data-st="${v.id}"><div class="cam">${v.cam()}</div><i class="veil"></i><div class="hd">${mainHead(v)}</div>${gear(v)}${body('main')}${v.c.actions.length > 1 ? pair(v.c.actions, v) : `<div class="bts">${water(v.c.actions[0], 'short')}</div>`}<div class="lo">${mainLow(v)}</div>${tongues(v)}</div>`;
 
   /** 刷臉放行：果凍撐成一道門，「請進」站在門裡的光裡。中文、日文一字一行，英文一個詞一行；整塊的中心固定在 y 267 */

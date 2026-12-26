@@ -52,7 +52,7 @@
   };
   const langs = (v) => (v.c.langs ? `<div class="du-langs">${v.c.langs.map((l) => `<button data-act="lang">${esc(l)}</button>`).join('')}</div>` : '');
   /** 主畫面的語言入口：跟「對準下方」同一排、靠右，四張都在同一個位置 */
-  const tongues = (v) => (v.c.tongues ? `<div class="du-tongues">${v.c.tongues.map((t) => `<button data-act="lang" lang="${t.tag}"><span>${esc(t.label)}</span></button>`).join('')}</div>` : '');
+  const tongues = (v) => (v.c.tongues ? `<div class="du-tongues"><button class="one" data-act="tongue" aria-label="Language">${v.icon('globe', 'regular')}</button></div>` : '');
   const gear = (v) => (v.c.gear ? `<button class="du-gear" data-act="gear" aria-label="設定">${v.icon('gear-six', 'regular')}</button>` : '');
 
   const guide = (v) => {
@@ -81,7 +81,7 @@
     },
     menu(v) {
       const { items, steps, rows } = v.c;
-      if (v.id === 'help') return wall('help') + title(v, 'head') + items.map((a, i) => `<button class="du-niche n${i}" data-act="${esc(a.act)}"><i></i><span>${esc(a.label)}</span></button>`).join('') + keys(v);
+      if (/^(help|lang)$/.test(v.id)) return wall(v.id) + title(v, 'head') + items.map((a, i) => `<button class="du-niche n${i}" data-act="${esc(a.act)}"><i></i><span>${esc(a.label)}</span></button>`).join('') + keys(v);
       const body = steps ? `<ol class="du-steps">${steps.map((s, i) => `<li><b>${i + 1}</b>${say(s)}</li>`).join('')}</ol><i class="du-down">${v.icon('arrow-down', 'light')}</i>`
         : rows ? `<dl class="du-rows">${rows.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>`
           : `<div class="du-list">${items.map((a) => `<button class="du-key wood" data-act="${esc(a.act)}">${a.icon ? v.icon(a.icon, 'regular') : ''}<span>${esc(a.label)}</span>${a.value ? `<em>${esc(a.value)}</em>` : ''}</button>`).join('')}</div>`;

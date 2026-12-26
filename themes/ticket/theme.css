@@ -745,3 +745,9 @@
 .t-ticket .tk-idle .tk-date { inset: 374px 0 auto; justify-content: center; gap: 8px; font-size: 19px; }
 .t-ticket .tk-idle .tk-lang { inset: 378px 0 auto; font-size: 15px; text-align: center; color: #f9f3df; }
 .t-ticket .tk-idle .tk-offline { inset: 367px 40px auto; font-size: 18px; line-height: 1.32; }   /* 兩行都留在票內，不壓到齒孔 */
+
+/* 語言入口：一顆地球 */
+.t-ticket .tk-globe{position:absolute;right:16px;top:408px;width:56px;height:52px;display:grid;place-items:center;font-size:25px;color:var(--ink);z-index:2}.t-ticket .tk-globe.is-down{background:var(--ink);color:#f7f0dc}
+.t-ticket[data-fam="main"]:lang(en) .tk-hint{white-space:nowrap}.t-ticket[data-screen="main-search"]:lang(en) .tk-hint span{width:auto}
+.t-ticket[data-fam="main"]:lang(en) .tk-hint svg + span{width:auto;white-space:nowrap}
+.t-ticket[data-screen="main-aligned"] .tk-hint{white-space:nowrap}

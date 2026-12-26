@@ -302,3 +302,6 @@
 .t-jelly:is(:lang(en),:lang(ja)) .bare{align-self:flex-start;min-width:0;margin-left:calc(50% - 51px);padding:0 17px}   /* 圖示不動，字往右長；「知道了」多一個字，圖示在更左邊 */
 .t-jelly:is(:lang(en),:lang(ja)) .bare[data-act=home]{margin-left:calc(50% - 61px)}
 .t-jelly:is(:lang(en),:lang(ja)) .say:has(+.gone){height:41.8px;margin-top:-3.04px;padding:0;display:flex;align-items:flex-end}   /* 劃掉時間的那條線不跟著標題大小跑 */
+
+/* 語言入口：一顆地球 */
+.t-jelly .gear.globe{right:auto;left:5px;top:auto;bottom:4px}

@@ -133,7 +133,7 @@ window.HT = window.HT || {};
             step('14:25', '櫃台', '看房間好了沒，好了就能提早入住', 'idle-hotel #rooms:list', { why: '還沒好，就等到 15:00 再來。' })
           ]),
           fork('english', '看不懂中文', 1, 3, [
-            step('15:38', '房客', '在門機按 English，畫面換成英文', 'main-search @pass:ok', { vars: { lang: 'English' }, why: '走進去以後，門機會換回中文。' }),
+            step('15:38', '房客', '在門機點地球，選 English', 'main-search @pass:ok', { vars: { lang: 'English' }, why: '走進去以後，門機會換回中文。' }),
             step('15:38', '房客', '照著刷通行碼，門開了', 'pass-qr @pass:ok', { vars: { lang: 'English' } })
           ]),
           fork('extend', '想再住一晚', 4, 4, [

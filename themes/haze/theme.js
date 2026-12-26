@@ -13,7 +13,7 @@
     'reject-time': 'narrow', 'reject-late': 'narrow',
     'reject-qr': 'shutter', 'reject-used': 'shutter',
     'reject-revoked': 'shutter', 'reject-unknown': 'shutter',
-    'usb_done': 'open', 'usb_fail': 'jamb', help: 'signal',
+    'usb_done': 'open', 'usb_fail': 'jamb', help: 'signal', lang: 'signal',
     'admin-settings': 'signal', brightness: 'signal', 'reg-choice': 'signal',
     'pin-error': 'shutter', 'ud-na': 'narrow'
   };
@@ -106,8 +106,7 @@
 
   // 旅宿主畫面的語言入口：箭頭左右各一個，貼齊版心兩緣。放在指示外面，四種狀態換字時不重畫、不移動。
   function tongues(v) {
-    return v.c.tongues ? `<div class="hz-tongues">${v.c.tongues.map(({ label, tag }) =>
-      `<button data-act="lang" lang="${tag}"><span>${esc(label)}</span></button>`).join('')}</div>` : '';
+    return v.c.tongues ? `<button class="hz-gear hz-globe" data-act="tongue" aria-label="Language">${v.icon('globe')}</button>` : '';
   }
 
   function main(v) {

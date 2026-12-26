@@ -437,11 +437,11 @@
   display: grid;
   gap: 13px;
 }
-.t-haze[data-screen="help"] .hz-options {
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
-.t-haze[data-screen="help"] .hz-options .hz-key {
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key {
   height: 234px;
   flex-direction: column;
   justify-content: flex-start;
@@ -450,20 +450,20 @@
   border-radius: 34px;
   background: linear-gradient(90deg, #d5e5ee91, #fff8 9%, #ffffff42 27%, #dae6f137 78%, #fff9);
 }
-.t-haze[data-screen="help"] .hz-options .hz-key::after {
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key::after {
   border-radius: 32px;
   background: linear-gradient(90deg, #fff6, #fff1 18%, #f5f9ffa3 50%, #ffffff26 84%, #fff9);
   box-shadow: inset 4px 2px 4px #3e5a772b, inset -3px -6px 2px #fff9, inset 7px -9px 1px #ffffff8c;
 }
-.t-haze[data-screen="help"] .hz-options .hz-key span {
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key span {
   writing-mode: vertical-rl;
   letter-spacing: .095em;
   font-weight: 560;
   font-size: 20px;
 }
-.t-haze[data-screen="help"] .hz-options .hz-key .ht-i { font-size: 34px; }
-.t-haze[data-screen="help"] .hz-options .hz-key:nth-child(2) { margin-top: 13px; }
-.t-haze[data-screen="help"] .hz-options .hz-key:first-child { margin-top: 21px; }
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key .ht-i { font-size: 34px; }
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(2) { margin-top: 13px; }
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:first-child { margin-top: 21px; }
 .t-haze[data-screen="admin-settings"] .hz-key:not(.hz-back) {
   height: 104px;
   padding: 0 13px 5px;
@@ -744,16 +744,16 @@
 .t-haze:lang(en)[data-screen="reject-unknown"] .hz-reason .hz-row:first-child { font: inherit; letter-spacing: inherit; margin: 0; }
 .t-haze:is(:lang(en), :lang(ja))[data-screen="reject-wrongdoor"] .hz-detail { font-size: 25px; margin-top: 13px; }
 /* 日文的協助：標題字小，佔的高度照中文，三片玻璃才在同一個位置 */
-.t-haze:lang(ja)[data-screen="help"] .hz-title { height: calc(54px * 1.09); }
-.t-haze:lang(ja)[data-screen="help"] .hz-options span { text-orientation: upright; }   /* QR 要站著 */
+.t-haze:lang(ja):is([data-screen=help],[data-screen=lang]) .hz-title { height: calc(54px * 1.09); }
+.t-haze:lang(ja):is([data-screen=help],[data-screen=lang]) .hz-options span { text-orientation: upright; }   /* QR 要站著 */
 /* 英文的協助：三片直玻璃放倒成三階，字橫著讀，整條都能按 */
-.t-haze:lang(en)[data-screen="help"] .hz-options { grid-template-columns: 1fr; gap: 9px; margin-top: 24px; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key { height: 78px; flex-direction: row; padding: 0 0 5px 21px; border-radius: 26px; margin: 0; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key::after { border-radius: 24px; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key:nth-child(1) { margin-right: 26px; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key:nth-child(2) { margin-right: 13px; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key span { writing-mode: horizontal-tb; letter-spacing: 0; font-size: 22px; }
-.t-haze:lang(en)[data-screen="help"] .hz-options .hz-key .ht-i { font-size: 30px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options { grid-template-columns: 1fr; gap: 9px; margin-top: 24px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key { height: 78px; flex-direction: row; padding: 0 0 5px 21px; border-radius: 26px; margin: 0; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key::after { border-radius: 24px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(1) { margin-right: 26px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(2) { margin-right: 13px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key span { writing-mode: horizontal-tb; letter-spacing: 0; font-size: 22px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key .ht-i { font-size: 30px; }
 .t-haze:is(:lang(en), :lang(ja))[data-screen="reg-scan"] .hz-title { font-size: 46px; }
 .t-haze:is(:lang(en), :lang(ja))[data-screen="reg-scan"] .hz-detail { margin-top: 8px; }
 
@@ -775,3 +775,6 @@
 /* 暫停使用只留一道光：橫的是關上；出口還能出去，光改成直的門縫 */
 .t-haze:is([data-screen^="ud-idle"],[data-screen="ud-exit-idle"])::after { content: ""; position: absolute; left: 0; right: 0; top: 310px; height: 5px; background: linear-gradient(90deg, #6f8da8 0, #ffd9ad 34%, #ff9d5c 66%, #6f8da8 100%); }
 .t-haze[data-screen="ud-exit-idle"]::after { left: auto; right: 34px; top: 210px; bottom: 0; width: 5px; height: auto; background: linear-gradient(#6f8da8 0, #ffd9ad 40%, #ff9d5c 100%); }
+
+/* 語言入口：一顆地球 */
+.t-haze button.hz-gear.hz-globe{right:auto;left:-13px}

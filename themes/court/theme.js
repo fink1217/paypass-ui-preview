@@ -125,7 +125,7 @@
     const hint = v.id === 'main-aligned' ? '' : v.c.note || v.c.sub;
     return (hint && `<p>${v.c.tongues ? esc(hint) : half(hint)}</p>`) + icon('qr-code');
   }
-  const tongues = (v) => (v.c.tongues ? `<div class="ct-tongues">${v.c.tongues.map((l) => `<button data-act="lang" lang="${esc(l.tag)}"><span>${esc(l.label)}</span></button>`).join('')}</div>` : '');
+  const tongues = (v) => (v.c.tongues ? `<div class="ct-tongues"><button class="one" data-act="tongue" aria-label="Language">${icon('globe')}</button></div>` : '');
   const below = (v) => `<div class="ct-foot ${v.c.tongues ? 'low' : ''}">${foot(v)}</div>` + tongues(v);
   const side = (v, a) => `<button class="ct-row ct-${a.kind} ${foreign(v) ? 'fit' : ''}" data-act="${esc(a.act)}"><span>${half(a.label)}</span></button>`;
   const mirror = (v) => `<div class="ct-cam">${v.cam()}</div><i class="ct-veil"></i><i class="ct-slab"></i>`;

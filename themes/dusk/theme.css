@@ -308,3 +308,12 @@
 .t-dusk:is([data-screen="exit-idle"],[data-screen="ud-idle"],[data-screen="ud-exit-idle"],[data-screen="ud-idle-hotel"]) .du-view .du-lt{background-image:url(assets/lt-black.webp)}
 /* 暫停使用：門口的燈只剩一點；出口還能出去，所以門照亮 */
 .t-dusk[data-screen^="ud-idle"] .du-view .du-lt{filter:brightness(.34)}
+
+/* 語言入口：一顆地球 */
+.t-dusk .du-tongues button.one{width:60px;padding:0;display:grid;place-items:center;font-size:23px}
+.t-dusk .du-tongues button.one .ht-i{width:23px;height:23px}
+.t-dusk .du-tongues button.one:before{inset:4px 5px}
+.t-dusk .du-d .wl-lang{background-image:url(assets/lang-d.webp)}
+.t-dusk .du-l .wl-lang{background-image:url(assets/lang-l.webp)}
+.t-dusk .id-lang h1.head{font-size:46px}
+.t-dusk .id-lang .du-niche.n2{padding-bottom:0!important}

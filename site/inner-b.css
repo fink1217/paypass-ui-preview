@@ -22,9 +22,16 @@
 .faces:has(label:nth-of-type(1) :checked) .lcd img:nth-child(1), .faces:has(label:nth-of-type(2) :checked) .lcd img:nth-child(2), .faces:has(label:nth-of-type(3) :checked) .lcd img:nth-child(3), .faces:has(label:nth-of-type(4) :checked) .lcd img:nth-child(4),
 .faces:has(label:nth-of-type(5) :checked) .lcd img:nth-child(5), .faces:has(label:nth-of-type(6) :checked) .lcd img:nth-child(6), .faces:has(label:nth-of-type(7) :checked) .lcd img:nth-child(7), .faces:has(label:nth-of-type(8) :checked) .lcd img:nth-child(8) { opacity: 1; }
 
+/* 選了哪個場地，「自己按按看」就帶到那一套 */
+.faces .go, .faces a.only-m { display: none; }
+.faces:has(label:nth-of-type(1) :checked) .go:nth-of-type(1), .faces:has(label:nth-of-type(2) :checked) .go:nth-of-type(2), .faces:has(label:nth-of-type(3) :checked) .go:nth-of-type(3), .faces:has(label:nth-of-type(4) :checked) .go:nth-of-type(4), .faces:has(label:nth-of-type(5) :checked) .go:nth-of-type(5), .faces:has(label:nth-of-type(6) :checked) .go:nth-of-type(6), .faces:has(label:nth-of-type(7) :checked) .go:nth-of-type(7), .faces:has(label:nth-of-type(8) :checked) .go:nth-of-type(8) { display: inline-block; }
+
 /* 螢幕上會寫的四句話 */
 .says { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px clamp(24px, 4vw, 64px); max-width: 1080px; }
 .says img { width: 100%; height: auto; border-radius: 6px; } .says p { margin-top: 16px; }
+
+/* 先跟你說清楚：同一塊分三組 */
+#not-yet h3 { margin: 56px 0 16px; font-size: var(--m); font-weight: 500; } #not-yet .say + h3 { margin-top: 48px; }
 
 /* 品牌 */
 .tiger img { height: min(68svh, 640px); }
@@ -38,7 +45,7 @@ main .inks p { color: var(--ink); } main .inks span { display: block; font-size:
 .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); gap: clamp(24px, 4vw, 64px); } .reels video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; background: #241917; border-radius: 6px; } .reels figcaption { margin-top: 12px; }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; margin-top: 32px; } .get .link { color: var(--ink); }
 
-@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
   .part.one > .say + * { margin-top: 32px; }
   .open .pic img { width: 100%; max-width: 560px; max-height: none; }
   .faces fieldset { margin-top: 16px; gap: 0 24px; justify-content: space-between; }
@@ -52,5 +59,11 @@ main .inks p { color: var(--ink); } main .inks span { display: block; font-size:
   .reels { gap: 12px; } .reels figcaption { margin-top: 8px; }
   #admin ~ .part .pic.tile { height: 72vw; max-height: 560px; padding-top: 28px; } #admin ~ .part .pic.tile .phone { width: min(56vw, 300px); }
   .whole { padding-top: 0 !important; } .whole img { width: min(111vw, 752px); }
-  #rules .facts div { grid-template-columns: 105px minmax(0, 1fr); gap: 0 14px; padding: 18px 0; }
+  #rules .terms div { grid-template-columns: 105px minmax(0, 1fr); gap: 0 14px; padding: 18px 0; }
+}
+
+/* 電腦版：四張畫面排滿整排；開頭那台大、挑畫面那台小 */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .tell .says { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3.4vw, 56px); } .says img { max-width: 320px; }
+  .sw img[src*="device-open"] { max-height: min(94svh, 940px); } .faces .unit { width: clamp(240px, 29vw, 420px); margin-left: auto; margin-right: auto; } /* 開頭那台大、挑畫面那台小，不要兩段一樣 */
 }

@@ -1,17 +1,19 @@
-/* 自己按按看：一面白牆、一台會動的門禁機、一支手機。
+/* 自己按按看：整頁就一屏。一面白牆、一台會動的門禁機、一支手機。
    尺寸只有一個源頭：電腦是機身高 --h，手機是螢幕寬 --w，其他位置都照機身圖（1080×1800）的比例算。 */
 .try { position: relative; height: max(100svh, 600px); max-height: 1300px; margin-top: -88px; overflow: clip; --h: min(76svh, 100svh - 226px, 940px); --u: calc(var(--h) / .755); }
 header { z-index: 5; }
 .stage { position: absolute; inset: 0; }
 .say { position: absolute; z-index: 1; left: var(--pad); top: 50%; transform: translateY(-50%); }
-.say h1 { font-size: clamp(44px, 4.4vw, 80px); }
-.say .link { display: block; margin-top: 32px; text-align: left; } .say .note { margin-top: 40px; max-width: 18em; }
+.say h1 { font-size: clamp(44px, 4.4vw, 80px); } .say { max-width: calc(50% - var(--pad) - var(--h) * .237 - 78px); }
 
 .unit { position: absolute; left: 50%; top: calc(72px - var(--u) * .1228); height: var(--u); aspect-ratio: 3/5; transform: translateX(-50%); }
 .unit img { width: 100%; height: 100%; }
 .unit .lcd { position: absolute; left: 32%; top: 31.3%; width: 36%; height: 38.12%; overflow: hidden; background: #000; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.lcd .live { position: absolute; inset: 0; } .lcd .cover { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .22s; } .lcd .cover.on { opacity: 1; }
-html:not(.js) .lcd .cover { opacity: 1; }
+/* 螢幕裡全是拍好的圖：左一張、現在這張、右一張、備用一張排成一條；透明的按鍵另外一層疊在上面。這裡沒有任何文字 */
+.lcd .cover { position: absolute; inset: 0; width: 100%; height: 100%; } .js .lcd .cover { display: none; }
+.reel, .keys { position: absolute; inset: 0; } .reel { will-change: transform; } .keys { z-index: 3; pointer-events: none; }
+.unit .pane { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; visibility: hidden; } .pane.in { visibility: visible; } .pane.over { z-index: 2; }
+.keys button { position: absolute; padding: 0; border: 0; background: #80808000; pointer-events: auto; cursor: pointer; transition: background-color .12s; -webkit-tap-highlight-color: transparent; touch-action: pan-y; } .keys button.down { background: #80808052; transition-duration: 0s; } .keys button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: 0 0 0 2px #1a1b1a; }
 .lcd:focus-visible { outline-color: #fff; outline-offset: 2px; border-radius: 0; }
 /* 掃碼燈圈：實機是固定的藍色 LED，不換色。芯偏白、邊藍，外圍一層淡淡的光 */
 .ring { position: absolute; left: 50%; top: 76.11%; width: 13.6%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
@@ -19,16 +21,15 @@ html:not(.js) .lcd .cover { opacity: 1; }
 .ring::before { inset: 0; background: radial-gradient(closest-side, #0a7bff00 85.4%, #0a7bff 87%, #4f9dff 90.6%, #acd0ff 93%, #4f9dff 95.4%, #0a7bff 98.6%, #0a7bff00 100%); }
 .ring::after { inset: -30%; background: radial-gradient(closest-side, #0a7bff00 36%, #0a7bff2e 53%, #0a7bff70 58%, #0a7bff66 63%, #0a7bff26 74%, #0a7bff00 100%); }
 
-/* 八個色點：看起來 20px，按得到的範圍 44px */
-.try fieldset { border: 0; }
+/* 八種場地：看得到的是字，按得到的範圍高 44px */
+.try fieldset { border: 0; min-width: 0; }
 .looks { position: absolute; left: 50%; top: calc(72px + var(--h) + 34px); display: flex; transform: translateX(-50%); }
-.looks label { position: relative; width: 44px; height: 44px; cursor: pointer; } .looks input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.looks label::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #1a1b1a2e; }
-.looks label::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid #0000; transition: border-color .18s; }
-.looks label:hover::after { border-color: #b9bbb7; } .looks label:has(:checked)::after { border-color: var(--ink); }
-.looks label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -1px; border-radius: 8px; }
-.dot-haze { --c: #acc4d8; } .dot-lightdoor { --c: #d9b8a2; } .dot-lantern { --c: #c58d4b; } .dot-dots { --c: #ffb02e; } .dot-ticket { --c: #ff4b0f; } .dot-jelly { --c: #7d26ff; } .dot-court { --c: #1a45c4; } .dot-dusk { --c: #22436b; }
-main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 82px); text-align: center; font-size: var(--s); color: var(--sub); } .now b { font-weight: 500; color: var(--ink); margin-right: 1em; }
+.looks label { position: relative; flex: none; padding: 0 10px; min-width: 44px; line-height: 44px; font-size: var(--s); text-align: center; color: var(--sub); white-space: nowrap; cursor: pointer; } .looks input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.looks b { font-weight: 400; text-underline-offset: 8px; } .looks label:hover, .looks label:has(:checked) { color: var(--ink); } .looks :checked ~ b { text-decoration: underline; text-decoration-thickness: 1.5px; } .looks label:has(:focus-visible) { outline: 3px solid var(--ink); border-radius: 4px; }
+main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 82px); display: flex; justify-content: center; align-items: baseline; gap: 1em; font-size: var(--s); line-height: 26px; color: var(--ink); white-space: nowrap; } .now i { font-style: normal; font-size: 14px; color: var(--sub); }
+/* 上一個、下一個：一條細線折一下，按得到的範圍 44px */
+.step { position: absolute; z-index: 1; top: calc(72px + var(--h) * .5); left: calc(50% + var(--dir) * (var(--h) * .237 + 48px) - 22px); width: 44px; height: 44px; --dir: 1; color: #767a76; transition: color .18s; } .step.back { --dir: -1; } .step:hover { color: var(--ink); }
+.step::before { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translate(calc(-50% - var(--dir) * 3px), -50%) rotate(calc(135deg - var(--dir) * 90deg)); }
 
 /* 手機：拖過去、點一下、按 Enter 都會刷 */
 .hand { position: absolute; z-index: 2; left: 79%; top: calc(50% + 12px); transform: translate(-50%, -50%); display: grid; justify-items: center; --p: clamp(168px, min(16.4vw, 28svh), 300px); }
@@ -38,62 +39,32 @@ main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 8
 .cases { display: flex; margin-top: 20px; }
 .cases label { position: relative; padding: 0 10px; min-width: 44px; line-height: 44px; font-size: var(--s); color: var(--sub); white-space: nowrap; cursor: pointer; } .cases input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .cases span { text-underline-offset: 8px; } .cases label:hover, .cases label:has(:checked) { color: var(--ink); } .cases :checked + span { text-decoration: underline; text-decoration-thickness: 1.5px; } .cases label:has(:focus-visible) { outline: 3px solid var(--ink); border-radius: 4px; }
-.quick, .say .close { display: none; }
-.fly { position: fixed; z-index: 6; transform-origin: 0 0; pointer-events: none; }
 /* 膠囊按鈕：半徑＝高的一半；看得見的筆畫（不是字框）到兩端圓心一樣遠、上下置中。--a、--z 是頭尾兩個字自帶的空隙，--y 是筆畫要往上移多少（src/pill.py 量實際畫面校過） */
 main .btn { --t: 56px; --d: 12px; --a: .0288em; --z: .0651em; --y: .5px; min-width: 0; margin-inline: auto; height: var(--t); padding: 0 calc(var(--t) / 2 + var(--d) - var(--z)) 0 calc(var(--t) / 2 + var(--d) - var(--a)); border-radius: calc(var(--t) / 2); line-height: var(--t); white-space: nowrap; }
 main .btn span { display: block; position: relative; top: calc(-1 * var(--y)); }
-main .swipe { --t: 48px; --a: .0249em; --z: .03em; --y: 1px; margin: 0; }
-html:not(.js) :is(.looks, .hand, .quick, .more-all) { visibility: hidden; }
+html:not(.js) :is(.looks, .hand, .step) { visibility: hidden; }
 
-/* 全部畫面：大小一致，下面只有名字 */
-.all { padding: 96px var(--pad) 40px; border-top: 1px solid var(--line); scroll-margin-top: 0; } .all h2 { font-size: var(--l); } .all h2:focus { outline: 0; }
-/* 左邊一欄只放這組叫什麼，右邊五張一排 */
-.all { display: grid; grid-template-columns: minmax(120px, 2fr) minmax(0, 10fr); gap: 112px 48px; } .all h2 { grid-column: 1 / -1; margin-bottom: -40px; }
-.all h3 { font-size: var(--m); line-height: 1.5; font-weight: 500; } .all h3 small { display: block; margin-top: 4px; font-size: var(--s); font-weight: 400; color: var(--sub); }
-.all ul, .still { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 56px clamp(24px, 3.6vw, 64px); }
-.all li button { display: block; width: 100%; text-align: left; } .all img, .still img { width: 100%; height: auto; aspect-ratio: 17/30; background: var(--tile); }
-.all li span, .still p { display: block; margin-top: 14px; font-size: var(--s); line-height: 1.5; color: var(--sub); } .all li button:hover span { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
-.still { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 沒有 JS：八套各一張 */
+.still { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px clamp(24px, 3.6vw, 64px); } .still img { width: 100%; height: auto; aspect-ratio: 17/30; } .still p { margin-top: 14px; font-size: var(--s); color: var(--sub); }
 
 /* 平板橫放：機器退到頁首下面，不碰選單 */
-@media (max-width: 1240px) { .try { --h: min(70svh, 100svh - 250px); } .unit { top: calc(96px - var(--u) * .1228); } .looks { top: calc(96px + var(--h) + 34px); } main .now { top: calc(96px + var(--h) + 82px); } .say p { max-width: 11em; } .hand { left: 82%; } .all ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1240px) { .try { --h: min(70svh, 100svh - 250px); } .unit { top: calc(96px - var(--u) * .1228); } .looks { top: calc(96px + var(--h) + 34px); } main .now { top: calc(96px + var(--h) + 82px); } .step { top: calc(96px + var(--h) * .5); } .say p { max-width: 11em; } .hand { left: 82%; } }
 
-/* 直式：機器放大到左右剛好出畫面，下緣留著，讓它自己跟白底接起來；選色、刷一下在它下面。
-   --w 螢幕寬、--top 螢幕上緣、--end 從螢幕上緣到機器露出的最下面是幾個 --w（2.615＝機身下緣，2.273＝燈圈下緣） */
+/* 直式：一台機器，下面兩行（現在是哪個畫面、換場地），剛好一屏。
+   --w 螢幕寬、--head 頁首高、--end 從螢幕上緣到機器露出的最下面是幾個 --w（2.615＝機身下緣）、--foot 下面兩行一共多高（screens.js 量了告訴這裡，字放大時機器讓位）；機身上緣在螢幕上緣往上 .88 個 --w */
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
-  .try { height: auto; max-height: none; margin-top: -64px; display: flex; flex-direction: column-reverse; }
-  .stage { position: relative; inset: auto; height: max(100svh, 560px); max-height: 1180px; overflow: clip; --end: 2.615; --w: clamp(214px, (min(100svh, 1180px) - 208px) / 3.5, 60vw); --top: calc(80px + var(--w) * .88); --cut: calc(var(--top) + var(--w) * var(--end) + 10px); }
+  .try { height: max(100svh, 480px); max-height: none; margin-top: calc(-1 * var(--head)); }
+  body { --head: 88px; --foot: 104px; --end: 2.615; --w: min((100svh - var(--head) - var(--foot) - 20px) / (.88 + var(--end)), 60vw); --top: calc(var(--head) + var(--w) * .88); }
   .unit { top: calc(var(--top) - var(--w) * 1.449); width: calc(var(--w) / .36); height: auto; }
-  .looks { z-index: 1; top: calc(var(--cut) + 3px); }
-  main .now { z-index: 1; left: 24px; right: auto; top: calc(var(--cut) + 49px); font-size: var(--m); line-height: 26px; text-align: left; }
-  .quick { position: absolute; z-index: 1; left: 24px; right: 24px; top: calc(var(--cut) + 49px); height: 60px; display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none; } .quick > * { pointer-events: auto; }
-  .quick select { appearance: none; -webkit-appearance: none; height: 44px; margin-bottom: -6px; padding: 0 24px 0 0; border: 0; border-radius: 0; font: 400 var(--s)/44px inherit; font-family: inherit; color: var(--sub); background: linear-gradient(45deg, #0000 50%, var(--sub) 50%) calc(100% - 7px) 52% / 5px 5px no-repeat, linear-gradient(-45deg, #0000 50%, var(--sub) 50%) calc(100% - 2px) 52% / 5px 5px no-repeat; }
-  main .last .btn { --z: .03em; }
-  .quick .btn { font-size: var(--m); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  /* 手機平常收在畫面下面，按「刷一下」才升上來 */
-  .hand { left: 50%; top: 100%; transform: translate(-50%, 24px); --p: calc(var(--w) * .8); } .cases { display: none; }
-  .say .far { display: none; } .say .close { display: block; }
-  .say { position: static; transform: none; padding: 88px 24px 96px; } .say h1 { font-size: var(--l); } .say p { max-width: none; } .say .link { margin-top: 24px; } .say .note { margin-top: 32px; max-width: none; }
-  .all { display: block; padding: 64px 24px 24px; } .all h2 { margin: 0; } .all h3 { margin: 72px 0 24px; } .all h2 + h3 { margin-top: 40px; } .all h3 small { display: inline; margin-left: 1em; }
-  .all ul, .still { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .under { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 12px; display: flex; flex-direction: column; }
+  main .now { position: static; order: 0; justify-content: space-between; gap: 0 16px; font-size: 24px; line-height: 34px; } .now i { font-size: 13px; }
+  .looks { position: static; order: 1; transform: none; margin: 4px calc(-1 * var(--pad)) 0; padding: 0 calc(var(--pad) - 10px); overflow-x: auto; scrollbar-width: none; } .looks::-webkit-scrollbar { display: none; } .looks label { font-size: 16px; }
+  /* 手機只看機器；拖手機過去刷是電腦版才有。標題、箭頭留給讀螢幕的人 */
+  .hand { display: none; }
+  .try .say, .step { position: absolute; left: 0; top: 0; bottom: auto; max-width: none; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); transform: none; }
+  .still { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
 }
-@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 1/1) { .all ul, .still { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (hover: none) { main .btn:hover { background: var(--ink); } }
-/* 手機：機器的上半在頁首後面，頁首改白字；整頁不露捲軸 */
 @media (max-width: 599px) {
-  header, header .logo { color: #fff; } .menu nav { color: var(--ink); }
-  .stage { --w: clamp(214px, (min(100svh, 1180px) - 194px) / 2.615, 75vw); --top: 64px; }
-  .stage::before { content: ""; position: absolute; z-index: 1; left: calc(50% - var(--w) * .7); width: calc(var(--w) * 1.4); top: 0; height: 20px; background: #171819; } /* 鏡頭只露一點點邊，蓋掉 */
-  html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
+  body { --head: 64px; } .try { margin-top: 0; background: none; }   /* 牆的紋理在 phone.css */
 }
-/* 手機很矮的時候（瀏覽器上下列都在）：機器裁到燈圈，「刷一下」才留在第一屏 */
-@media (max-width: 599px) and (max-height: 752px) {
-  .stage { --end: 2.273; --w: clamp(180px, (100svh - 200px) / 2.273, 70vw); }
-  .stage::after { content: ""; position: absolute; left: 0; right: 0; top: var(--cut); bottom: 0; background: var(--wall); }
-}
-
-/* 底下不放東西：這頁只有一台機器 */
-.all, .more-all { display: none !important; }
-/* 直式畫面只有一屏：標題留給報讀器，說明不排在機器下面 */
-@media (max-width: 899px), (max-aspect-ratio: 1/1) { .try .say { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

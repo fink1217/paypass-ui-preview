@@ -8,8 +8,8 @@
   const START = SEG.reduce((a, n) => [...a, a.at(-1) + n], [0]);
   /* 捲到第幾個螢幕高（左）→ 走到第幾個停點（右）；同一個停點連寫兩次就是停在那裡 */
   const ROAD = [[.04, 0], [.58, 1], [.7, 1], [1.16, 2], [1.52, 2], [1.88, 3], [2.4, 3], [2.89, 4], [2.97, 4]];
-  /* 每段字：開始出現、完全出現、開始淡、完全淡掉。手指滑一下約 0.6 到 0.8 個螢幕，兩種滑法每一下都要停在有字的地方 */
-  const WORDS = [['.hero', -2, -1, .1, .34], ['.pay', .37, .55, .8, .94], ['.rule', .98, 1.14, 1.58, 1.73], ['.look', 1.77, 1.93, 2.43, 2.57], ['.last', 2.59, 2.75, 9, 10]];
+  /* 每段字從哪裡開始（單位：個螢幕） */
+  const WORDS = [['.hero', 0], ['.pay', .36], ['.rule', .88], ['.look', 1.7], ['.last', 2.52]];   // 捲過這條線，字就自己換好；手指停在哪裡都有一段字。數字要跟 style.css 的 --stay 累加相同
   /* 每個停點的取景：畫面高至少是寬的幾倍、左右靠哪邊、上下靠哪邊 */
   const VIEW = [[2.05, .5, .75], [2.05, .5, .75], [1.667, .5, 0], [2.05, .5, .5], [2.05, 0, 1], [2.05, 0, 1]];
   const root = document.documentElement, $ = (s) => document.querySelector(s), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), clamp = (v) => Math.min(1, Math.max(0, v));
@@ -22,7 +22,7 @@
     if (location.protocol.startsWith('http')) { const r = await fetch(url(i)); if (!r.ok) throw Error(r.status); return r.blob(); }
     const im = new Image(); im.src = url(i); await im.decode(); return im;
   };
-  const order = () => { const o = [0], seen = new Set(o); for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); } return o; };
+  const order = () => { const o = [0, 17, 62, 92, 110], seen = new Set(o); /* 五個停點先載，慢網路滑到哪都對得上 */ for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); } return o; };
   async function load() {
     const list = order(); let k = 0;
     const one = async () => { while (k < list.length) { const i = list[k++]; try { file[i] = await get(i); if (i % 16 === 0 || Math.abs(i - spot()) < 8) open(i); } catch { /* 少一格就用旁邊那格 */ } } };
@@ -74,18 +74,16 @@
     root.style.backgroundColor = u > 1.6 ? '#222423' : '#ecebe6';
   }
   function say(y) {
-    for (const w of words) {
-      const o = Math.min(clamp((y - w[1]) / (w[2] - w[1])), 1 - clamp((y - w[3]) / (w[4] - w[3]))), v = ease(o);
-      if (w.v === v) continue; w.v = v;
-      w.pin.style.opacity = v; w.pin.style.transform = v === 1 ? 'none' : `translateY(${(y < w[3] ? 1 - v : v - 1) * 8}px)`;
-      w.pin.classList.toggle('on', v > .5);
-    }
+    const k = Math.max(0, words.filter((w) => y >= w[1]).length - 1);
+    words.forEach((w, n) => w.pin.classList.toggle('on', n === k));
   }
   const ask = () => { if (!asked) asked = requestAnimationFrame(paint); };
-  function size() { W = innerWidth; H = wall.clientHeight; const d = Math.min(devicePixelRatio, 3); if (wall.width !== Math.round(W * d) || wall.height !== Math.round(H * d)) { wall.width = Math.round(W * d); wall.height = Math.round(H * d); } last = ''; ask(); }
+  function size() { W = innerWidth; H = wall.clientHeight; const d = Math.min(devicePixelRatio, 3); if (wall.width !== Math.round(W * d) || wall.height !== Math.round(H * d)) { wall.width = Math.round(W * d); wall.height = Math.round(H * d); }
+    for (const w of words) { const h = w.pin.querySelector('.say')?.offsetHeight; if (h) { w.pin.style.setProperty('--say', h + 'px'); w.pin.classList.toggle('tight', h > H * .4); } } /* 手機把字放大時，畫面照字的實際高度讓位 */
+    last = ''; ask(); }
 
   /* 用鍵盤跳到還沒出現的連結時，捲到那段字出現的地方 */
-  const peek = (e) => { const w = words.find((x) => x.pin.contains(e.target)); if (w && w.v < .9) scrollTo({ top: Math.max(0, w[2]) * H + 1, behavior: 'instant' }); };
+  const peek = (e) => { const w = words.find((x) => x.pin.contains(e.target)); if (w && !w.pin.classList.contains('on')) scrollTo({ top: (w[1] && w[1] + .1) * H, behavior: 'instant' }); };
 
   function toggle() {
     const want = small.matches && !calm.matches; if (want === on) return; on = want;
@@ -94,7 +92,7 @@
       ctx = wall.getContext('2d', { alpha: false }); ctx.imageSmoothingQuality = 'high'; words = WORDS.map((w) => Object.assign(w, { pin: $(w[0] + ' .pin') }));
     }
     if (on) { document.body.prepend(wall, grain); root.classList.add('take'); size(); if (!file.length) load(); }
-    else if (wall) { wall.remove(); grain.remove(); root.classList.remove('take', 'live'); root.style.backgroundColor = ''; words.forEach((w) => { w.v = null; w.pin.removeAttribute('style'); w.pin.classList.remove('on'); }); }
+    else if (wall) { wall.remove(); grain.remove(); root.classList.remove('take', 'live'); root.style.backgroundColor = ''; words.forEach((w) => { w.pin.classList.remove('on', 'tight'); w.pin.removeAttribute('style'); }); }
   }
   addEventListener('scroll', () => on && ask(), { passive: true }); addEventListener('resize', () => on && size()); addEventListener('focusin', (e) => on && peek(e));
   small.addEventListener('change', toggle); calm.addEventListener('change', toggle); toggle();

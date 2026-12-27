@@ -28,7 +28,7 @@
     const list = order(), mine = S, box = file; let k = 0;
     const one = async () => { while (k < list.length && S === mine) { const i = list[k++]; if (k === 6) document.querySelectorAll('.faces img').forEach((e) => { e.loading = 'eager'; });   /* 停點到手就換八張待機，不排在一百多格後面 */
       try { box[i] = await get(i); if (S !== mine) return; if (i % 16 === 0 || Math.abs(i - spot()) < 8) open(i); } catch { /* 少一格就用旁邊那格 */ } } };
-    await Promise.all([one(), one(), one(), one()]);
+    await Promise.all(Array.from({ length: 8 }, one));
   }
   async function open(i) {
     if (!file[i] || shot.has(i) || busy.has(i)) return;

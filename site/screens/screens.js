@@ -1,6 +1,6 @@
 /* 自己按按看：左右滑看每個畫面、點場地換主題；電腦版旁邊多一支手機可以拖過去刷。
-   門機的每個畫面都是電腦上拍好的圖（shots/），按鍵是疊在圖上的透明按鈕（位置在 spots/，拍圖時從引擎量的）。
-   手機只負責顯示圖，不排任何門機的字，所以換哪支手機、字級調多大，螢幕裡都長得一樣。不送出任何資料。 */
+   門機的每個畫面都是電腦上拍好的圖（shots/），動作是照真機的時間表錄好的短影片（clips/），按鍵是疊在上面的透明按鈕（位置在 spots/，拍圖時從引擎量的）。
+   手機只負責播，不排任何門機的字，所以換哪支手機、字級調多大，螢幕裡都長得一樣。影片還沒到、或手機不給播，就看圖，不等。不送出任何資料。 */
 (() => {
   const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)], put = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
   const root = document.documentElement; root.classList.add('js');
@@ -40,20 +40,41 @@
   const [say, hint] = $('.now').children, HINT = hint.textContent, row = $('.looks');
   function caption(i = id) { say.textContent = NAME[i] || ADMIN[i]; hint.textContent = ORDER.indexOf(i) >= FACE ? '選配' : HINT; status.textContent = `${look.dataset.place}，${say.textContent}`; }
 
-  /* ───────── 四格圖：左、中、右、備用；滑過去就是換位子。按鍵另外一層，只跟著正中間那張 ───────── */
-  const GAP = 8, reel = put('div', { className: 'reel' }), keys = put('div', { className: 'keys' });
-  let panes = [0, 1, 2, 3].map(() => { const p = { el: put('img', { alt: '', draggable: false, decoding: 'async' }) }; reel.append(p.el); return p; }); reel.append(keys); lcd.append(reel);
-  const mid = () => panes[1], wide = () => box(lcd).width;
-  function lay() { panes.forEach((p, k) => { p.el.className = 'pane' + (k < 3 ? ' in' : ''); p.el.style.transform = k === 1 || k === 3 ? '' : `translateX(calc(${(k - 1) * 100}% + ${(k - 1) * GAP}px))`; }); }
-  function fill(p, i, n) { const src = shot(i, n); p.id = i; if (p.src === src) return p; p.src = src; p.set = false; p.el.src = src; p.shown = p.el.decode().catch(() => {}).then(() => { if (p.src === src) p.set = true; }); return p; }
-  /** 左右兩格永遠是前一張、後一張 */
-  function seat() { fill(panes[0], beside(-1)); fill(panes[2], beside(1)); }
+  /* ───────── 螢幕裡兩層：圖在下、動作在上，各有兩格輪流用。按鍵另外一層 ───────── */
+  const reel = put('div', { className: 'reel' }), keys = put('div', { className: 'keys' }), layer = (el) => { el.className = 'pane'; reel.append(el); return el; };
+  let pics = [0, 1].map(() => ({ el: layer(put('img', { alt: '', draggable: false, decoding: 'async' })) })), top = 1, slip = 0;
+  let films = [0, 1].map(() => { const v = put('video', { muted: true, defaultMuted: true, playsInline: true, preload: 'auto', tabIndex: -1, disablePictureInPicture: true, disableRemotePlayback: true }); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); return layer(v); });
+  reel.append(keys); lcd.append(reel); const wide = () => box(lcd).width;
+  function fill(p, i, n) { const src = shot(i, n); if (p.src === src) return p; p.src = src; p.el.src = src; p.shown = p.el.decode().catch(() => {}); return p; }
+
+  /** 這個畫面錄了什麼：[進場幾秒, 後面會不會一直動, 從「正在開門」過來時從第幾秒開始]；沒錄的就是真機上本來不動的 */
+  const film = (i) => window.HTClips?.[look.value]?.[lang]?.[i], reelOf = (i) => `screens/clips/${look.value}/${lang}/${i}.mp4`;
+  const store = new Map();   // 影片整支先拿到手機裡，要播的時候不用等網路；最多留 24 支
+  function get(src) {
+    if (!store.has(src)) { store.set(src, fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => URL.createObjectURL(b)).catch(() => src));
+      for (const [k, u] of store) { if (store.size <= 24) break; if (films.some((v) => v.name === k)) continue; store.delete(k); u.then((x) => { if (x !== k) URL.revokeObjectURL(x); }); } }
+    return store.get(src);
+  }
+  /** 備用那格先放好某一支，停在要開始的地方 */
+  function cue(src, at) {
+    const v = films[1], tag = src + '@' + at; if (v.tag === tag) return v; v.tag = tag; v.name = src; v.pause(); v.style.opacity = 0;
+    v.set = get(src).then((u) => new Promise((r) => { if (v.tag !== tag) return r(false); v.onloadedmetadata = () => { if (at) v.currentTime = at; r(true); }; v.onerror = () => { v.tag = ''; r(false); }; v.src = u; }));
+    return v;
+  }
+  /** 開始播，等到第一格真的畫出來才算；手機不給播就回 false，繼續看圖 */
+  const roll = async (v, tag = v.tag) => { if (!await v.set || v.tag !== tag) return false; const seen = new Promise((r) => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => r(true)); v.addEventListener('timeupdate', () => { if (!v.paused) r(true); }, { once: true }); }); try { await v.play(); } catch { return false; } return (await seen) && v.tag === tag; };
+  /** 新的一層疊到最上面淡進來 */
+  function raise(el, ms, dir = 0) { el.style.zIndex = ++top; el.style.opacity = 1; return el.animate([{ opacity: 0, transform: `translateX(${dir * 7}%)` }, { opacity: 1, transform: 'none' }], { duration: calm.matches ? 0 : ms, easing: dir ? EASE : 'linear' }).finished.catch(() => {}); }
+  function rest(v) { v.pause(); v.style.opacity = 0; v.onended = null; }
   /** 等一下可能會用到的先拿好：再過去一張、按鍵會去的地方、下一位數字 */
-  let warm = [], soon = 0;
+  let warm = [], soon = 0, queue = 0;
   function ahead() {
     const go = [...keyed().map((x) => x.to), NEXT[id]?.[1]].filter((x) => x && x !== 'home' && has(x)), more = [beside(2), beside(-2), ...go].map((i) => shot(i));
     for (let n = 1; n <= (DIGITS[id] || 0); n++) more.push(shot(id, n));
     warm = [...new Set(more)].map((src) => put('img', { src }));
+    if (calm.matches || navigator.connection?.saveData) return;
+    const auto = id === 'scanning' ? after : NEXT[id]?.[1], first = [!held && auto !== 'home' && auto, beside(1), ...go, beside(-1)].filter((x) => x && film(x));
+    if (first[0]) cue(reelOf(first[0]), begin(first[0], id)); const mine = ++queue; (async () => { for (const x of new Set(first)) { if (mine !== queue) return; await get(reelOf(x)); } })();   // 一支一支拿，最可能用到的先
   }
   const later = () => { clearTimeout(soon); soon = setTimeout(ahead, 350); };
 
@@ -76,60 +97,57 @@
     go(s.to);
   }
 
-  /* ───────── 換到某個畫面：新的那張淡進來 ───────── */
-  function go(to, { n = 0, back, ms = 160 } = {}) {
-    if (to === 'home') { to = /^(exit|ud-exit)/.test(id) ? 'exit-idle' : 'idle-hotel'; lang = 'zh'; }
+  /* ───────── 換到某個畫面：有錄進場的就播進場，沒有的新圖淡進來 ───────── */
+  function go(to, { n = 0, back, ms = 160, dir = 0 } = {}) {
+    const from = id; if (to === 'home') { to = /^(exit|ud-exit)/.test(id) ? 'exit-idle' : 'idle-hotel'; lang = 'zh'; }
     if (to === 'pass-face' && !has(to)) to = 'pass-qr'; if (!has(to)) lang = 'zh';   // 這個語言沒拍的，回到中文
     if (/^(idle|exit-idle|ud-)/.test(to)) { trail = []; wrong = 0; } else if (!back && to !== id) trail.push(id);
-    if (!n) typed = ''; if (to === id && n) ms = 60; id = to; if (list().includes(id)) here = id; else if (!list().includes(here)) here = 'main-search'; caption(); return change(n, ms);
+    if (!n) typed = ''; if (to === id && n) ms = 60; id = to; if (list().includes(id)) here = id; else if (!list().includes(here)) here = 'main-search'; caption(); return change(n, ms, from, dir);
   }
-  async function change(n, ms) {
-    const mine = ++turn; stop(); if (flight) flight.end(); const p = fill(panes[3], id, n); await p.shown; while (mine === turn && moving()) await wait(20); if (mine !== turn) return;
-    p.el.className = 'pane in over';
-    play(p.el, [{ opacity: 0 }, { opacity: 1 }], ms, 'linear', () => { const [l, m, r] = panes; panes = [l, p, r, m]; lay(); seat(); wire(); later(); clock(); });
+  /** 從第幾秒開始播。主頁的進場只有從待機過來才有，從別頁回來就直接亮著，跟真機一樣 */
+  const begin = (i, from) => { const f = film(i); return i === 'main-search' && from && !/idle/.test(from) ? f[0] : i === 'pass-face' && from === 'lk-wait' && f[2] ? f[2] : 0; };
+  async function change(n, ms, from, dir = 0) {
+    const mine = ++turn, now = () => mine === turn; stop();
+    const p = fill(pics[1], id, n), f = !n && !calm.matches && film(id), at = f ? begin(id, from) : 0, v = f && (f[1] || at < f[0]) ? cue(reelOf(id), at) : null;
+    const cover = (fast) => { const old = films[0]; films = [v, old]; v.tag = ''; v.onended = f[1] ? () => { v.currentTime = f[0]; v.play().catch(() => {}); } : null;   /* 不重複的就停在最後一格 */ return raise(v, fast).then(() => { if (films[1] === old) rest(old); }); };
+    const under = () => { pics = [p, pics[0]]; wire(); later(); clock(); };
+    const run = v && roll(v); let seen = false;
+    if (v && at < f[0]) { seen = await Promise.race([run, wait(260)]); if (!now()) return; }   // 進場最多等四分之一秒，等不到就先看圖
+    if (seen) { cover(70).then(() => { if (now()) { p.el.style.opacity = 1; p.el.style.zIndex = v.style.zIndex - 1; } }); return under(); }
+    await p.shown; if (!now()) return; const old = films[0]; raise(p.el, ms, dir).then(() => { if (now() && films[0] === old) rest(old); }); under();
+    if (v && !f[1]) { v.tag = ''; v.pause(); return; }   // 進場來不及播就算了，不在看到一半時補
+    if (v && f[1] && await run && now()) { if (v.currentTime < f[0]) v.currentTime = f[0]; await wait(ms); if (now()) cover(200); }
   }
 
   /* ───────── 自己往下走的時間：看不到、正在滑的時候停住 ───────── */
-  let job = null, timer = 0; const hidden = () => document.hidden;
+  let job = null, timer = 0; const hidden = () => document.hidden, moving = () => slid;
   const stop = () => { clearTimeout(timer); job = null; };
   function clock() { stop(); const x = id === 'scanning' ? [1100, after] : NEXT[id]; if (x && !held) { job = { ms: x[0], to: x[1] }; run(); } }
   function run() { clearTimeout(timer); if (!job || hidden() || moving()) return; const j = job; j.at = performance.now(); timer = setTimeout(() => { if (job === j) { job = null; go(j.to); } }, j.ms); }
   function doze() { if (!job) return; if (hidden() || moving()) { if (job.at) { clearTimeout(timer); job.ms = Math.max(300, job.ms - (performance.now() - job.at)); job.at = 0; } } else if (!job.at) run(); }
-  document.addEventListener('visibilitychange', doze);
+  document.addEventListener('visibilitychange', () => { doze(); const v = films[0]; if (v.style.opacity !== '1') return; if (v.ended) { if (!hidden()) rest(v); } else hidden() ? v.pause() : v.play().catch(() => rest(v)); });
 
-  /* ───────── 左右滑：手指帶著走，放手停好；不到三分之一就彈回 ───────── */
-  let off = 0, flight = null, drag = null, slid = false, eat = false, ask = 0; const EASE = 'cubic-bezier(.22,.72,.2,1)', moving = () => !!flight || slid;
-  const put3 = (n) => `translate3d(${n}px,0,0)`, slide = (n) => { off = n; reel.style.transform = put3(n); };
-  /** 動一段，停下來時收尾；半路被手指接住就從那個位置接著走 */
-  function play(el, frames, ms, ease, done) {
-    const a = el.animate(frames, { duration: calm.matches ? 0 : ms, easing: ease, fill: 'forwards' }), f = flight = { end() { if (flight !== f) return; flight = null; done(a); a.cancel(); doze(); } };
-    a.onfinish = f.end; doze();
-  }
-  function fly(dir, ms, frames) {
-    const to = -dir * (wide() + GAP); if (dir) { held = true; turn++; caption(panes[dir + 1].id); }
-    play(reel, frames || [{ transform: put3(off) }, { transform: put3(to) }], ms, frames ? 'ease-in-out' : EASE, () => { const now = new DOMMatrix(getComputedStyle(reel).transform).m41; if (dir) land(dir); slide(Math.abs(now - to) < .5 ? 0 : now - to); if (mid().src !== shot(id, typed.length)) change(typed.length, 160); });   // 剛按了鍵或換了主題、圖還沒到就滑走：停下來再補上
-  }
-  function land(dir) {
-    const [l, m, r, s] = panes; panes = dir > 0 ? [m, r, l, s] : [r, l, m, s]; here = id = mid().id; typed = ''; trail = /^(idle|main|ud|exit)/.test(id) ? [] : ['main-search']; stop(); lay(); seat(); wire(); later();
-  }
-  /** 箭頭與鍵盤：旁邊那張好了才走 */
-  async function step(dir) { const mine = ++ask; if (flight) flight.end(); const p = panes[dir + 1]; if (!p.set) await p.shown; if (mine === ask && !slid) { if (flight) flight.end(); fly(dir, 340); } }
-  lcd.addEventListener('pointerdown', (e) => { if (e.button || busy === 1) return; ask++; slid = false; if (flight) flight.end(); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: off, dx: off, w: wide() }; });
+  /* ───────── 左右滑：螢幕跟著手指動一點，放開就在原地變成下一個畫面（真的門也是在原地變的） ───────── */
+  let drag = null, slid = false, eat = false; const EASE = 'cubic-bezier(.22,.72,.2,1)';
+  const pull = (n) => { slip = n; reel.style.transform = n ? `translate3d(${n}px,0,0)` : ''; }, ease = (frames, ms) => reel.animate(frames, { duration: calm.matches ? 0 : ms, easing: EASE });
+  function back0() { if (!slip) return; const n = slip; pull(0); ease([{ transform: `translate3d(${n}px,0,0)` }, { transform: 'none' }], 260); }
+  function step(dir) { held = true; const to = beside(dir), done = go(to, { back: true, ms: 220, dir }); here = to; trail = /^(idle|main|ud|exit)/.test(to) ? [] : ['main-search']; return done; }
+  lcd.addEventListener('pointerdown', (e) => { if (e.button || busy === 1) return; slid = false; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, w: wide(), t: e.timeStamp }; });
   addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
-    if (!slid) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y) * 1.2) return; slid = true; turn++; drag.x += Math.sign(dx) * 8; up(); lcd.setPointerCapture(e.pointerId); doze(); }
-    const n = Math.max(-drag.w, Math.min(drag.w, drag.from + e.clientX - drag.x)); drag.dx = panes[n < 0 ? 2 : 0].set ? n : n * .15; slide(drag.dx);   // 旁邊那張還沒到，先拉不動，不露出空白
+    if (!slid) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y) * 1.2) return; slid = true; drag.x += Math.sign(dx) * 8; up(); lcd.setPointerCapture(e.pointerId); doze(); }
+    drag.dx = e.clientX - drag.x; pull(Math.max(-1, Math.min(1, drag.dx / drag.w)) * drag.w * .1);
   });
   const lift = (e) => {
     up(); if (!drag || e.pointerId !== drag.id) return; const d = drag, was = slid; drag = null; slid = false; eat = was; if (was) setTimeout(() => { eat = false; }, 60);
-    if (!was && !off) return; const dir = e.type === 'pointerup' && Math.abs(d.dx) > d.w / 3 ? -Math.sign(d.dx) : 0; fly(dir, dir ? 280 : 220);
+    if (!was) return; const far = Math.abs(d.dx), flick = far > 24 && far / (e.timeStamp - d.t) > .35; back0(); if (e.type === 'pointerup' && (far > d.w / 4 || flick)) step(-Math.sign(d.dx)); else doze();
   };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift); lcd.addEventListener('dragstart', (e) => e.preventDefault());
   lcd.addEventListener('touchmove', (e) => { if (slid && e.cancelable) e.preventDefault(); }, { passive: false });   // 自己接手，瀏覽器才不會當成滑行、把放手後的第一下點擊吃掉
   const near = () => { if (/^idle/.test(id)) { held = false; go(id === 'idle-offline' ? 'main-offline' : 'main-search'); } };
   lcd.addEventListener('click', (e) => { if (eat) { eat = false; e.stopPropagation(); e.preventDefault(); return; } if (!e.target.closest('.keys button')) near(); }, true);   // 滑過不算按；待機時碰哪裡都會亮
   all('.step').forEach((b) => b.addEventListener('click', () => step(+b.value)));
-  addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT)$/.test(e.target.tagName) || !/^Arrow(Left|Right)$/.test(e.key) || (e.repeat && flight)) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); });
+  addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT)$/.test(e.target.tagName) || !/^Arrow(Left|Right)$/.test(e.key) || e.repeat) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); });
   lcd.tabIndex = 0; lcd.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === lcd) { e.preventDefault(); near(); } });
 
   /* ───────── 換主題：停在同一個畫面 ───────── */
@@ -137,7 +155,7 @@
   function show(how = 'smooth') { const e = look.parentElement; row.scrollTo({ left: e.offsetLeft + e.offsetWidth / 2 - row.clientWidth / 2, behavior: how }); }
   async function wear(to) {
     look = to; to.checked = true; show(); caption(); pose(); if (location.hash && asked() !== to) history.replaceState(null, '', location.pathname + location.search);
-    const mine = ++turn; await load(to.value); if (mine !== turn) return; if (!has(id)) lang = 'zh'; caption(); change(typed.length, 240);
+    const mine = ++turn; await load(to.value); if (mine !== turn) return; if (!has(id)) lang = 'zh'; caption(); change(typed.length, 240, '');
   }
   let byKey = false; addEventListener('keydown', () => { byKey = true; }, true); addEventListener('pointerdown', () => { byKey = false; }, true);
   looks.forEach((x) => { x.addEventListener('change', () => wear(x)); x.addEventListener('focus', () => { if (!byKey) x.blur(); }); });   // 用點的就放掉焦點，左右鍵留給畫面
@@ -186,11 +204,11 @@
   ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, () => { touched = true; }, true));
   choose('ok');
   (async () => {
-    look.checked = true; const direct = asked(); held = !!direct; if (calm.matches && !direct) here = id = 'main-search'; caption(); lay(); fill(mid(), id); fit(); show('instant');
-    await Promise.all([load(look.value), mid().shown]); wire(); seat(); later();
+    look.checked = true; const direct = asked(); held = !!direct; if (calm.matches && !direct) here = id = 'main-search'; caption(); fit(); show('instant');
+    fill(pics[0], id).el.style.opacity = 1; await Promise.all([load(look.value), pics[0].shown]); if (turn) return; await change(0, 0, '');
     if (calm.matches) return;
-    await wait(1700); if (!direct && !touched && id === 'idle-hotel') { go('main-search'); await wait(1000); }
-    if (!touched && !moving()) fly(0, 900, [{ transform: put3(0) }, { transform: put3(wide() * -.17), offset: .42 }, { transform: put3(0) }]);
+    await wait(1700); if (!direct && !touched && id === 'idle-hotel') { go('main-search'); await wait(1900); }
+    if (!touched && !slid) ease([{ transform: 'none' }, { transform: `translate3d(${wide() * -.09}px,0,0)`, offset: .4 }, { transform: 'none' }], 900);
   })();
-  window.HTTry = { ORDER, NAME, go, get id() { return id; }, get n() { return typed.length; }, get lang() { return lang; }, get theme() { return look.value; }, get list() { return list(); }, get panes() { return panes; }, get moving() { return moving(); }, get ready() { return panes.slice(0, 3).every((p) => p.set) && !flight; } };   // 給檢查程式看
+  window.HTTry = { ORDER, NAME, go, get id() { return id; }, get n() { return typed.length; }, get lang() { return lang; }, get theme() { return look.value; }, get list() { return list(); }, get film() { const v = films[0]; return v.style.opacity === '1' ? v : null; }, get moving() { return slid; }, get ready() { return !slid && !!pics[0].src; } };   // 給檢查程式看
 })();

@@ -74,7 +74,7 @@
     warm = [...new Set(more)].map((src) => put('img', { src }));
     if (calm.matches || navigator.connection?.saveData) return;
     const auto = id === 'scanning' ? after : NEXT[id]?.[1], first = [!held && auto !== 'home' && auto, beside(1), ...go, beside(-1)].filter((x) => x && film(x));
-    if (first[0]) cue(reelOf(first[0]), begin(first[0], id)); const mine = ++queue; (async () => { for (const x of new Set(first)) { if (mine !== queue) return; await get(reelOf(x)); } })();   // 一支一支拿，最可能用到的先
+    if (first[0]) cue(reelOf(first[0]), begin(first[0], id)); const mine = ++queue; const reels = [...new Set(first)].map(reelOf); (async () => { for (const x of reels) { if (mine !== queue) return; await get(x); } })();   // 一支一支拿，最可能用到的先
   }
   const later = () => { clearTimeout(soon); soon = setTimeout(ahead, 350); };
 

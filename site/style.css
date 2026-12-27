@@ -67,18 +67,6 @@ footer [aria-current] { color: var(--ink); text-decoration: underline; text-unde
 footer { background: var(--tile); padding: 56px var(--pad) 64px; color: var(--sub); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } footer a { display: inline-block; min-width: 44px; line-height: 1.6; padding: 9px 0; text-decoration: none; } footer a:hover { text-decoration: underline; text-underline-offset: 6px; } footer .logo { display: inline-flex; }
 
-/* 平板橫放 */
-/* 電腦版：付款與過期是同一面牆，底色從白慢慢變灰再回白；手機和門機都完整，沒有一條切邊。
-   過期那台比螢幕還高，字停著、機器從旁邊滑過去 */
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .photo { --s: clamp(640px, 100svh, 1120px); display: block; max-height: none; margin: 0; overflow: clip; }
-  .photo .pin { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: var(--s); }
-  .pay { height: calc(var(--s) * 1.04); background: linear-gradient(var(--wall), var(--tile) 40%); } .rule { height: calc(var(--s) * 1.42); background: linear-gradient(var(--tile) 60%, var(--wall)); }
-  main .photo img { top: 50%; right: auto; } main .pay img { left: 27%; height: calc(var(--s) * 1.04); transform: translate(-50%, -50%); } main .rule img { left: 73%; height: calc(var(--s) * 1.38); transform: translate(-45.6%, -50%); }
-  .rule .say { margin-left: var(--pad); }
-  .hero { -webkit-mask: linear-gradient(#000 95%, transparent); mask: linear-gradient(#000 95%, transparent); } /* 影子落到底時淡掉，不切出一條線 */
-}
-@media (max-width: 1199px) { .hero img { height: 94%; top: 5%; right: -4vw; } .hero .say p { max-width: 19em; } .look .say p { max-width: 14em; } .unit { left: 8%; } .pay img { left: -9vw; } .rule img { right: -22vw; } }
 
 /* 直式：字在上，門機在下 */
 @media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
@@ -103,12 +91,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-/* ───────── 手機「一面牆」 ─────────
+/* ───────── 「一面牆」：手機與電腦共用 ─────────
    整頁是同一面牆的一鏡到底：畫面固定在後面（take.js 畫在 .wall），字在上面淡入淡出，全部跟著手指走。
    三級字 24／16／13、字重 400，只有按鈕 500；靠左。--v 是畫面高，跟 take.js 的算法一樣，第一張圖交接時才不會跳 */
-@media (max-width: 599px) {
+@media (max-width: 599px), (min-width: 900px) and (min-aspect-ratio: 1/1) {
   :root { --wall: #ecebe6; --night: #222423; --pad: 24px; --xl: 24px; --l: 24px; --m: 16px; --s: 13px; --sub: #555753; --soft: #c9c9c5; }
-  html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
   h1, h2 { font-weight: 400; line-height: 1.42; letter-spacing: .02em; margin-left: 0; }
   .only-m { display: block; }
   .say p, .hero .say p, .look .say p, .last p { margin-top: 12px; max-width: 21.5em; font-size: var(--m); line-height: 1.75; } .say p span, .last p span { display: inline-block; }
@@ -172,3 +159,34 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
   .take .on { pointer-events: auto; opacity: 1; transform: none; transition: opacity .34s .1s, transform .5s .1s cubic-bezier(.2, .7, .2, 1); }
   .take .rule picture, .take .last picture, .take.live .hero picture { display: none; } .take .hero picture { position: fixed; height: 100lvh; bottom: auto; -webkit-mask: none; mask: none; }
 }
+@media (max-width: 599px) { html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; } }
+
+/* ───────── 電腦：同一面牆、同一段路、同樣五段話，只有取景是橫的 ─────────
+   產品在右、字固定在左下同一個位置；八套畫面一樣左右滑，只是一次看得到比較多 */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  :root { --pad: clamp(48px, 6.6vw, 128px); --xl: clamp(36px, min(3.3vw, 6.2svh), 64px); --l: var(--xl); --m: clamp(16px, 1.2vw, 20px); --s: 14px; --low: clamp(48px, 10svh, 112px); }
+  h1, h2 { line-height: 1.38; } .say p, .hero .say p, .look .say p, .last p { margin-top: 16px; }
+  header { height: 88px; } .logo svg:first-child { width: 60px; height: 30px; } .logo svg + svg { height: 22px; }
+  .wide { display: flex; font-size: 16px; } .menu { display: none; }
+  .pin { padding: 0 var(--pad) var(--low); } .last .pin { padding-bottom: var(--low); }
+  .hero .foot { flex-direction: row-reverse; justify-content: flex-end; gap: 24px; margin-top: 34px; } .say .link, .last .btn { margin-top: 34px; }
+  .btn:hover { background: #3a3c3a; } .last .btn:hover { background: #dededa; } .say .link:hover { background: #ffffff14; } .pay .say .link:hover { background: #0000000d; }
+
+  /* 照片只有兩種時候看得到：第一張圖還沒交接給 take.js、或系統設了減少動態。位置算法跟 take.js 一樣 */
+  .hero, .pay, .rule, .last { --v: max(100lvh, 52.64vw); --at: .72; } .last { --at: .75; }
+  .hero img, .pay img, .rule img, .last img { position: absolute; right: auto; bottom: auto; width: auto; max-width: none; height: calc(var(--v) * 1.12); top: calc((100lvh - var(--v)) * .5 - var(--v) * .06); left: calc((100% - var(--v) * 1.9) * var(--at) + var(--v) * .95); transform: translateX(-50%); }
+  .pay picture { position: absolute; inset: 0; display: block; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); } .pay .pin { justify-content: flex-end; padding-bottom: var(--low); }
+  .take .pay picture { display: none; }
+
+  /* 八套待機：跟手機一樣上面是畫面、下面是字，左緣對齊字，右邊出血 */
+  .look .pin { justify-content: flex-end; gap: clamp(28px, 5svh, 55px); padding: 0 0 var(--low); }
+  .faces { gap: clamp(20px, 1.9vw, 34px); padding: 0 var(--pad); scroll-padding-left: var(--pad); cursor: grab; } .faces.held { cursor: grabbing; scroll-snap-type: none; } .faces.held a { pointer-events: none; }
+  .faces li { width: min(21vw, calc((100svh - var(--say, 230px) - var(--low) - 146px) * .5667)); } .faces a { -webkit-user-drag: none; user-select: none; } .faces img { -webkit-user-drag: none; }
+  .faces a:hover img { transform: scale(1.02); } .faces a:hover p { color: #fff; } .faces p { margin-top: 10px; font-size: 16px; }
+  .look .row { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--pad); } .look .row .say { padding: 0; }
+  .turn { display: flex; gap: 13px; } .turn button { width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 23px; display: grid; place-items: center; transition: opacity .2s; } .turn button::after { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 1.4px 1.4px 0 0; transform: translateX(-2px) rotate(45deg); } .turn button:first-child::after { transform: translateX(2px) rotate(-135deg); } .turn button:hover { background: #ffffff14; } .turn button:disabled { opacity: .28; cursor: default; background: none; }
+
+  .last p { max-width: 21.5em; }
+  footer { padding: 55px var(--pad) 55px; } footer nav { display: flex; gap: 0 34px; margin: 21px 0 13px; } footer a { padding: 9px 0; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 1/1) { .turn { display: none; } .look .row { display: contents; } }

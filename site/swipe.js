@@ -1,11 +1,11 @@
-/* 手機的左右滑：先分清楚手指要往哪邊。上下一律是瀏覽器自己捲，手指明顯是橫的，才由這裡帶著走，放手停到最近的一格。
+/* 左右滑：手指和滑鼠共用。手指要先分清楚往哪邊：上下一律是瀏覽器自己捲，手指明顯是橫的，才由這裡帶著走，放手停到最近的一格。
    不用瀏覽器內建的左右捲，是因為它斜過 45 度就整趟都算左右，頁面捲不動；拇指往上滑本來就是斜的弧線。
    沒有這支的時候，照樣可以用內建的左右捲。 */
 (() => {
-  if (!matchMedia('(hover: none) and (pointer: coarse)').matches) return;
-  const small = matchMedia('(max-width:599px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), SIDE = 1.7;   // 橫的要比直的多這麼多倍才算左右滑（大約 30 度以內）
+  const finger = matchMedia('(hover: none) and (pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)'), SIDE = 1.7;   // 橫的要比直的多這麼多倍才算左右滑（大約 30 度以內）
   document.querySelectorAll('.run, .track, ul.idle, ul.faces').forEach((box) => {
-    box.classList.add('by-hand');
+    if (finger) box.classList.add('by-hand');
+    const wide = () => box.scrollWidth - box.clientWidth > 4;   // 這個寬度下它是不是一排可以滑的
     let from = null, on = false, raf = 0, put = 0, path = [];
     const set = (x) => { box.scrollLeft = x; put = box.scrollLeft; };
     /** 每一格停在哪裡；有寫「一次只能過一格」的就一次一格 */
@@ -17,11 +17,12 @@
     const near = (at, x) => at.reduce((b, v, i) => (Math.abs(v - x) < Math.abs(at[b] - x) ? i : b), 0);
     /** 慢慢停到那一格；中途有別人動了它（點上面的名字），就讓給別人 */
     function settle(to) {
-      if (calm.matches) return set(to); let x = box.scrollLeft, last = performance.now(); put = x;
-      const step = (t) => { if (Math.abs(box.scrollLeft - put) > 2) return; x = to + (x - to) * Math.exp(-Math.max(0, t - last) / 85); last = t; if (Math.abs(x - to) < .6) x = to; set(x); if (x !== to) raf = requestAnimationFrame(step); };
+      const rest = () => box.classList.remove('held');   // 停好才把定位點還給瀏覽器，不然會跳
+      if (calm.matches) { set(to); return rest(); } let x = box.scrollLeft, last = performance.now(); put = x;
+      const step = (t) => { if (Math.abs(box.scrollLeft - put) > 2) return rest(); x = to + (x - to) * Math.exp(-Math.max(0, t - last) / 85); last = t; if (Math.abs(x - to) < .6) x = to; set(x); if (x !== to) raf = requestAnimationFrame(step); else rest(); };
       raf = requestAnimationFrame(step);
     }
-    box.addEventListener('touchstart', (e) => { on = false; const p = e.touches[0]; from = small.matches && e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }, { passive: true });
+    box.addEventListener('touchstart', (e) => { on = false; const p = e.touches[0]; from = finger && wide() && e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }, { passive: true });
     box.addEventListener('touchmove', (e) => {
       if (!from) return; const p = e.touches[0], dx = p.clientX - from.x, dy = p.clientY - from.y;
       if (!on) {
@@ -38,5 +39,21 @@
       if (one) i = Math.max(here - 1, Math.min(here + 1, i)); from = null; settle(at[Math.max(0, Math.min(at.length - 1, i))]);
     };
     box.addEventListener('touchend', lift); box.addEventListener('touchcancel', lift);
+
+    /* 滑鼠按住拖，跟手指一樣；拖過就不算點。觸控板、方向鍵照瀏覽器原本的 */
+    let was = 0;
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || !wide()) return; from = { x: e.clientX, at: box.scrollLeft }; was = 0; });
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !from) return; if (!on) { if (Math.abs(e.clientX - from.x) < 5) return; on = true; was = 1; cancelAnimationFrame(raf); path = []; box.classList.add('held'); }
+      set(from.at - (e.clientX - from.x)); path.push([e.timeStamp, e.clientX]); if (path.length > 6) path.shift();
+    });
+    addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') return; if (on) lift(); else from = null; });
+    box.addEventListener('click', (e) => { if (was) { e.preventDefault(); e.stopPropagation(); was = 0; } }, true); box.addEventListener('dragstart', (e) => e.preventDefault());
+
+    /* 旁邊有左右按鈕的話，一次走大約一個畫面寬 */
+    const turn = box.parentElement.querySelector('.turn'); if (!turn) return; const [back, next] = turn.children;
+    const go = (d) => { const { at } = stops(), x = box.scrollLeft, far = box.clientWidth * .72, on = d > 0 ? at.filter((v) => v > x + 2) : at.filter((v) => v < x - 2).reverse(), to = on.filter((v) => Math.abs(v - x) <= far).at(-1) ?? on[0]; if (to === undefined) return; cancelAnimationFrame(raf); box.classList.add('held'); settle(to); };
+    back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    const edge = () => { back.disabled = box.scrollLeft < 2; next.disabled = box.scrollLeft > box.scrollWidth - box.clientWidth - 2; }; box.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
   });
 })();

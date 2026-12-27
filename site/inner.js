@@ -2,7 +2,7 @@
 (() => {
   document.querySelectorAll('[data-tabs]').forEach((box) => {
     const links = [...box.querySelectorAll('.tabs a[href^="#"]')], panel = (a) => document.getElementById(a.hash.slice(1)), tabs = box.querySelector('.tabs');
-    const mine = () => links.find((a) => a.hash === location.hash), track = box.querySelector('.track'), swipe = matchMedia('(max-width:599px)');
+    const mine = () => links.find((a) => a.hash === location.hash), track = box.querySelector('.track'), swipe = matchMedia('(max-width:599px), (min-width:900px) and (min-aspect-ratio:1/1)');
     let at;
     function show(a) {
       mark(a);

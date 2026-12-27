@@ -62,8 +62,3 @@ main .inks p { color: var(--ink); } main .inks span { display: block; font-size:
   #rules .terms div { grid-template-columns: 105px minmax(0, 1fr); gap: 0 14px; padding: 18px 0; }
 }
 
-/* 電腦版：四張畫面排滿整排；開頭那台大、挑畫面那台小 */
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .tell .says { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3.4vw, 56px); } .says img { max-width: 320px; }
-  .sw img[src*="device-open"] { max-height: min(94svh, 940px); } .faces .unit { width: clamp(240px, 29vw, 420px); margin-left: auto; margin-right: auto; } /* 開頭那台大、挑畫面那台小，不要兩段一樣 */
-}

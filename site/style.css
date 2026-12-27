@@ -1,0 +1,91 @@
+/* 主頁：頁面就是一面白牆，門機掛在牆上。彩色只在門機螢幕、手機螢幕和燈圈。
+   兩種底色（--wall、--tile）、四級字（88／52／20／16，手機 44／34／17／16）、一種按鈕。 */
+@font-face { font-family: "Noto Sans TC HT"; src: url("img/type.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --wall: #fff; --tile: #f3f3f1; --ink: #1a1b1a; --sub: #5c5f5c; --line: #dcdcd8; --pad: clamp(20px, 6.6vw, 128px); --xl: clamp(64px, 6.1vw, 104px); --l: clamp(44px, 3.7vw, 64px); --m: 20px; --s: 16px; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--wall); color: var(--ink); font: 400 var(--s)/1.6 "Noto Sans TC HT", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1 span, h2 span { display: block; white-space: nowrap; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 24px; background: var(--ink); color: #fff; } .skip:focus { top: 16px; }
+
+h1 { font-size: var(--xl); line-height: 1.2; font-weight: 600; letter-spacing: 0; margin-left: -.04em; }
+h2 { font-size: var(--l); line-height: 1.24; font-weight: 600; margin-left: -.04em; }
+.say p { margin-top: 24px; font-size: var(--m); color: var(--sub); text-wrap: pretty; }
+.say p span { display: inline-block; }
+.btn { display: inline-block; min-width: 136px; padding: 0 40px; border-radius: 28px; background: var(--ink); color: #fff; font-size: var(--m); font-weight: 500; line-height: 56px; text-align: center; text-decoration: none; }
+.btn:hover { background: #3a3c3a; }
+.say .btn { margin-top: 40px; }
+.link { display: inline-block; min-height: 44px; font-size: var(--m); line-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: #8b8e89; }
+.link:hover { text-decoration-color: currentColor; }
+.say .link { margin-top: 24px; }
+
+header { position: absolute; z-index: 5; left: var(--pad); right: var(--pad); top: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--ink); }
+.wide { display: flex; gap: 32px; margin-right: -6px; } .wide a { min-width: 44px; line-height: 44px; text-align: center; text-decoration: none; } .wide a:hover { text-decoration: underline; text-underline-offset: 8px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; line-height: 44px; padding-left: 16px; } .menu summary::-webkit-details-marker { display: none; }
+.menu nav { position: absolute; right: 0; top: 48px; width: 192px; padding: 8px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; } .menu nav a { display: block; padding: 0 24px; line-height: 48px; text-decoration: none; }
+
+/* 1 門機掛在頁面這面牆上 */
+.hero { position: relative; height: max(100svh, 640px); max-height: 1160px; overflow-x: clip; display: flex; align-items: center; padding: 0 var(--pad); }
+.hero .say { position: relative; z-index: 1; }
+.hero img { position: absolute; height: 112%; width: auto; top: -3.5%; right: max(-1vw, calc(50vw - 900px)); }
+
+/* 2、3 兩張近拍：同一面牆，框起來看細節 */
+.photo { position: relative; height: max(88svh, 600px); max-height: 1040px; margin: 0 16px 16px; background: var(--tile); overflow: hidden; display: flex; align-items: center; }
+.photo img { position: absolute; height: 100%; width: auto; top: 0; }
+.photo .say { position: relative; z-index: 1; }
+.pay img { left: max(1vw, calc(50vw - 800px)); }
+.pay .say { margin-left: max(57%, calc(50% + 72px)); padding-right: 32px; }
+.rule img { right: max(-3vw, calc(50vw - 960px)); }
+.rule .say { margin-left: calc(var(--pad) - 16px); max-width: 420px; }
+
+/* 4 同一台、同一個位置，只換螢幕；名稱和「換一種」就在門機正下方 */
+.look { position: relative; height: max(100svh, 680px); max-height: 1200px; overflow-x: clip; }
+.look .say { position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%); }
+.look .say p { max-width: 14em; }
+.unit { position: relative; height: 99%; margin: 0 auto; aspect-ratio: 3/5; top: -4%; }
+.unit > img { width: 100%; height: 100%; }
+.lcd { position: absolute; left: 32%; top: 31.3%; width: 36%; height: 38.12%; background: #000; }
+.lcd img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .36s; } .lcd .on { opacity: 1; }
+.which { position: absolute; left: 0; right: 0; top: 92.6%; display: flex; justify-content: center; align-items: center; gap: 24px; font-size: var(--m); } .which p { min-width: 4em; text-align: right; } .which button { min-width: 4em; text-align: left; }
+
+/* 5 收尾 */
+.last { padding: 136px var(--pad) 152px; text-align: center; border-top: 1px solid var(--line); }
+.last p { margin-top: 24px; font-size: var(--m); color: var(--sub); } .last p span { display: inline-block; }
+.last .btn { margin-top: 40px; }
+.last nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 40px; margin-top: 72px; } .last nav a { line-height: 44px; min-width: 44px; color: var(--sub); text-decoration: none; } .last nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 8px; }
+
+footer { background: var(--tile); padding: 56px var(--pad) 64px; color: var(--sub); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } footer a { display: inline-block; min-width: 44px; line-height: 1.6; padding: 9px 0; text-decoration: none; } footer a:hover { text-decoration: underline; text-underline-offset: 6px; } footer .logo { display: inline-flex; }
+
+/* 平板橫放 */
+@media (max-width: 1199px) { .hero img { height: 94%; top: 5%; right: -4vw; } .hero .say p { max-width: 19em; } .look .say p { max-width: 11em; } .unit { left: 8%; } .pay img { left: -9vw; } .rule img { right: -22vw; } }
+
+/* 直式：字在上，門機在下 */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  :root { --pad: 24px; --xl: min(11.8vw, 88px); --l: min(9vw, 64px); --m: 17px; }
+  header { height: 64px; } .logo svg:first-child { width: 48px; height: 24px; } .logo svg + svg { height: 18px; width: auto; }
+  .wide { display: none; } .menu { display: block; }
+  .say p, .hero .say p { margin-top: 16px; max-width: none; }
+  .hero { display: block; height: max(100svh, 700px); max-height: 1200px; padding-top: 88px; }
+  .hero .btn { margin-top: 24px; line-height: 52px; }
+  .hero img { height: auto; width: min(124vw, calc((max(100svh, 700px) - 211px - 2.4 * var(--xl)) * .928), 900px); /* 扣掉上面的字，剩多少高門機就多大 */ top: auto; right: auto; left: 53%; bottom: -44px; transform: translateX(-50%); }
+  /* 照片整張就是一面牆，字印在牆的上半 */
+  .photo { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; height: auto; max-height: none; margin: 0 8px 8px; }
+  .photo .say, .pay .say, .rule .say { margin: 0; padding: 48px 16px 0; max-width: none; }
+  .pay picture { margin-top: calc(-58% + 32px); } .rule picture { margin-top: calc(-46.4% + 32px); } /* 圖上方那段空牆疊在字後面 */
+  .photo .say .link { margin-top: 8px; }
+  .pay img, .rule img { position: static; width: 100%; height: auto; }
+  .look { height: auto; max-height: none; padding: 64px 0 24px; text-align: center; }
+  .look .say { position: static; transform: none; padding: 0 24px; } .look .say p { max-width: none; } .look .say .link { margin-top: 8px; }
+  .unit { height: auto; width: min(100vw, 720px); left: 0; top: 0; margin: -12px auto 0; }
+  .last { padding: 72px 24px 80px; } .last .btn { margin-top: 24px; } .last nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 40px auto 0; max-width: 340px; }
+  footer { padding: 40px 24px 48px; } footer nav { gap: 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

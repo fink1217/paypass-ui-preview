@@ -28,6 +28,8 @@ h2 { font-size: var(--l); line-height: 1.24; font-weight: 600; margin-left: -.04
 header { position: absolute; z-index: 5; left: var(--pad); right: var(--pad); top: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; }
 .logo { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--ink); }
 .wide { display: flex; gap: 32px; margin-right: -6px; } .wide a { min-width: 44px; line-height: 44px; text-align: center; text-decoration: none; } .wide a:hover { text-decoration: underline; text-underline-offset: 8px; }
+header [aria-current], .menu [aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+footer [aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .menu { display: none; position: relative; }
 .menu summary { list-style: none; cursor: pointer; line-height: 44px; padding-left: 16px; } .menu summary::-webkit-details-marker { display: none; }
 .menu nav { position: absolute; right: 0; top: 48px; width: 192px; padding: 8px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; } .menu nav a { display: block; padding: 0 24px; line-height: 48px; text-decoration: none; }
@@ -122,6 +124,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
   .rule .say .link { --r0: .045em; } .look .say .link { --l0: .15em; --r0: .055em; --dy: .055em; }
 
   header { height: 72px; } .logo svg:first-child { width: 44px; height: 22px; } .logo svg + svg { height: 16px; width: auto; }
+  header [aria-current], .menu [aria-current] { text-decoration-thickness: 1px; } footer [aria-current] { color: #fff; }
   .wide { display: none; } .menu { display: block; font-size: var(--m); } .menu nav { background: var(--wall); border: 0; border-radius: 0; padding: 12px 0; }
 
   /* 五屏。沒有 JS、或系統設了減少動態時就是這樣：照片各自待在自己那屏，上下緣都淡進牆的顏色 */

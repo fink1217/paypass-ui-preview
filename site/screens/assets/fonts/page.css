@@ -1,0 +1,2 @@
+/* 共用字型檔沒有、這一頁才用到的字 */
+@font-face { font-family: "Noto Sans TC HT"; src: url("page.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+3000, U+30FB, U+4EFB, U+4F55, U+5149, U+51CD, U+52A9, U+5354, U+5403, U+5411, U+5EA6, U+5F85, U+60C5, U+62D6, U+6380, U+6697, U+6839, U+6B78, U+6DE1, U+6ED1, U+76E4, U+78B0, U+79FB, U+7DE3, U+7E2E, U+807D, U+820A, U+8B58, U+8B80, U+8FA8, U+91CF, U+9328, U+9375, U+9583, U+9663, U+9727, U+97FF, U+98DB; }

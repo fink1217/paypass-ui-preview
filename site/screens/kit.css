@@ -1,0 +1,25 @@
+/* 門機住在 shadow DOM 裡，網站的樣式進不去，主題的外觀才會一模一樣 */
+.ht-door{all:initial;display:block;font-weight:500;color:#19231f}
+:host(.asleep) *,:host(.asleep) ::before,:host(.asleep) ::after{animation-play-state:paused!important}
+/* 門機共用：只有鏡頭層與重設，沒有任何版面 */
+.ht-stage,.ht-stage *{box-sizing:border-box;margin:0;padding:0}
+.ht-stage{font-family:"HT Sans TC","HT Sans JP",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;line-height:1.2;text-rendering:geometricPrecision;user-select:none}
+.ht-stage button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ht-stage [data-act],.ht-stage [data-key]{cursor:pointer}
+.ht-i{width:1em;height:1em;display:block}
+.ht-cam{position:absolute;inset:0;overflow:hidden;background:#3b4148}
+.ht-cam i{position:absolute;display:block;background-repeat:no-repeat;background-size:cover;background-position:50% 50%}
+.ht-cam-bg{inset:-4%;animation:ht-cam-bg 11s ease-in-out infinite alternate}
+.ht-cam-man{left:0;right:0;bottom:0;top:0;background-position:50% 100%!important;animation:ht-cam-man 7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes ht-cam-bg{from{transform:translate(-1.2%,.4%)}to{transform:translate(1.2%,-.4%)}}
+@keyframes ht-cam-man{0%{transform:translate(-1.5px,1px) scale(1)}50%{transform:translate(1px,0) scale(1.006)}100%{transform:translate(2px,1px) scale(1.002)}}
+/* 選了語言之後，沒選的兩個退後 */
+.ht-stage [data-act=lang][aria-pressed=false]{opacity:.5}
+/* 沒有人時的亮度：一層純黑疊在螢幕上。變暗慢慢來，有人來馬上亮 */
+.ht-shade{position:absolute;inset:0;z-index:1;background:#000;opacity:var(--dark,0);pointer-events:none;transition:opacity .12s linear}
+.ht-shade.low{transition-duration:1.2s}
+.ht-shade.off{pointer-events:auto;cursor:pointer}
+.ht-shade.off:active{opacity:0;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){.ht-cam i{animation:none}.ht-shade{transition:none}}
+/* 同一頁只換語言：進場動作直接跳到最後 */
+.ht-still,.ht-still *,.ht-still ::before,.ht-still ::after{animation-delay:-6s!important}

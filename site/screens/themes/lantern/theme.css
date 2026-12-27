@@ -1,0 +1,266 @@
+/* 提燈：一條繩、一盞燈。素材 3 倍，用 background-size 272×480 顯示。 */
+.t-lantern .la{position:absolute;inset:0;overflow:hidden;background:#0a0e17;color:#f3e7cf;font-family:"GenWanMin","HT Serif TC",serif;font-weight:600;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;--ink:#221c17;--e:cubic-bezier(.3,.05,.15,1)}
+.t-lantern .la *{box-sizing:border-box}
+.t-lantern .la i{font-style:normal}
+.t-lantern .la h1,.t-lantern .la h2,.t-lantern .la p{margin:0;font-weight:600}
+.t-lantern .la button{appearance:none;border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t-lantern .nb{white-space:nowrap}
+.t-lantern .la-wall,.t-lantern .la-scene,.t-lantern .la-door{position:absolute;inset:0;background:url(assets/wall.webp) 0 0/272px 480px}
+.t-lantern .la-wall+.la-wall{animation:la-in .7s both}
+.t-lantern .la-wall.lit{background-image:url(assets/wall-lit.webp)}.t-lantern .la-wall.menu{background-image:url(assets/wall-menu.webp)}.t-lantern .la-wall.main{background-image:url(assets/wall-main.webp)}.t-lantern .la-wall.up{background-image:url(assets/wall-up.webp);filter:brightness(2)}
+.t-lantern .la-scene.gate{background-image:url(assets/gate.webp)}
+.t-lantern .la-scene.garden{background-image:url(assets/garden.webp)}
+.t-lantern .la-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#070b1499,#070b1433 30%,transparent 42%)}
+.t-lantern .la-door{background-image:url(assets/door.webp)}
+
+/* ───── 燈 ───── */
+.t-lantern .la-cord{position:absolute;top:0;width:1.4px;margin-left:-.7px;background:linear-gradient(#3b3a3c,#7c6a4d)}
+.t-lantern .la-lamp{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--d)*1.375px);aspect-ratio:1/1.144;transform:translate(-50%,-50%);transform-origin:50% 0}
+.t-lantern .la-lamp>i{position:absolute;inset:0;background:url(assets/on.webp) 0 0/100% 100%}
+.t-lantern .k-em .la-body{background-image:url(assets/em.webp)}
+.t-lantern .k-big .la-body{background-image:url(assets/big.webp)}
+.t-lantern .k-fo .la-body{background-image:url(assets/fo.webp);animation:la-in .01s .56s both}
+.t-lantern .k-fo .la-fold{background:url(assets/fold.webp) 0 0/100% 800%;animation:la-fold .56s steps(7) both,la-in .01s .57s reverse both}
+.t-lantern .k-em .la-body{animation:la-ember 5.5s infinite}
+.t-lantern .sway{animation:la-sway 3.4s ease-in-out infinite}
+.t-lantern .k-on.sway .la-body{animation:la-breathe 2.2s ease-in-out infinite}
+
+/* ───── 時間：繩子把時與分分開 ───── */
+.t-lantern .la-time{position:absolute;left:0;right:0;top:26px;font-weight:400;font-size:104px;line-height:1;letter-spacing:-.05em}
+.t-lantern .la-time b{position:absolute;top:0;font-weight:inherit;width:122px;text-align:right;left:-4px}
+.t-lantern .la-time b+b{left:148px;text-align:left}
+.t-lantern .la-date{position:absolute;top:136px;left:0;right:0;font-size:18px;color:#d9c7a6}
+.t-lantern .la-date span{position:absolute;right:157px;white-space:nowrap}
+.t-lantern .la-date span+span{right:auto;left:157px}
+.t-lantern .la-foot{position:absolute;left:18px;right:18px;bottom:21px;text-align:center;text-wrap:balance}
+.t-lantern .la-foot.low{bottom:13px}
+.t-lantern .la-foot.low p+p{margin-top:2px}
+.t-lantern .scan{min-height:1.45em;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.t-lantern .scan .ht-i{width:20px;height:20px;flex:none}
+.t-lantern .scan .ht-i:last-child:not(:first-child){animation:la-nod 1.8s infinite}
+.t-lantern .la-langs{position:absolute;left:17px;right:17px;bottom:8px;display:flex;justify-content:space-between;color:#d9c7a6;font-size:17px}
+.t-lantern .la-foot+.la-langs{bottom:39px}
+.t-lantern .la-langs button{all:unset;box-sizing:border-box;min-width:51px;height:51px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t-lantern .la-langs button.is-down{background:radial-gradient(closest-side,#ffce8a80,#ffce8a38 62%,#ffce8a00);color:#fff8e6}
+/* 主畫面：跟「對準下方」同一排，中間 120px 留給它，兩側各 76px */
+.t-lantern .la-langs.duo{left:0;right:0;bottom:0;font-size:15px;font-weight:400}
+.t-lantern .la-langs.duo button{width:76px;height:53px;padding-top:3px}
+.t-lantern .la-foot.low:has(+.duo) p+p{margin-top:9px}
+.t-lantern:not(:lang(en)) .low .scan>span{width:4em;text-align:center;white-space:nowrap}
+
+/* ───── 繩的兩側 ───── */
+.t-lantern .sides{position:absolute;inset:0;font-size:42px;line-height:1.02;pointer-events:none}
+.t-lantern .sides.m5{font-size:37px}
+.t-lantern .sides span{position:absolute;top:24px;writing-mode:vertical-rl;white-space:nowrap}
+.t-lantern .sides .r{left:158px}.t-lantern .sides .l{right:158px}
+.t-lantern .la-mid{position:absolute;left:18px;right:18px;top:362px;text-align:center;font-size:18px}
+.t-lantern .la-mid.low{top:369px;font-size:17px}
+.t-lantern .la-big{font-size:92px;line-height:1;font-weight:400;letter-spacing:-.03em}
+.t-lantern .f-reject .la-big{position:absolute;left:0;right:0;top:256px;text-align:center}
+.t-lantern .col{position:absolute;right:20px;top:26px;writing-mode:vertical-rl;font-size:52px;line-height:1.1}
+.t-lantern .col span{display:block;white-space:nowrap}
+.t-lantern .colsub{position:absolute;right:146px;top:29px;max-height:162px;writing-mode:vertical-rl;font-size:17px;line-height:1.5;letter-spacing:.02em}
+.t-lantern .la-under{position:absolute;left:18px;right:18px;top:122px;text-align:center;display:grid;gap:8px;justify-items:center}
+.t-lantern .la-under.up{top:180px;gap:5px}
+.t-lantern .la-mid.late{top:365px;font-size:17px}
+.t-lantern .id-reject-wrongdoor .colsub{font-size:21px}
+.t-lantern .la-lamp.peek{animation:la-peek 1.5s cubic-bezier(.3,1.4,.5,1) both}
+.t-lantern .flat span{display:block}
+.t-lantern .flat{font-size:42px;line-height:1.16}
+.t-lantern .la-under .flat{font-size:44px}
+.t-lantern .la-under.up .flat{font-size:38px}
+.t-lantern .f-cool .la-under{top:112px;gap:3px}.t-lantern .f-cool .flat{font-size:32px}.t-lantern .f-cool .flat span{display:inline}
+.t-lantern .soft{color:#cdbb9b;font-size:16px}
+.t-lantern .la-under p{text-wrap:balance;max-width:236px}
+
+/* ───── 有人來：影子落在燈紙上，字用墨寫 ───── */
+.t-lantern .la-cam{position:absolute;inset:0 0 auto;height:312px;opacity:.9;-webkit-mask:radial-gradient(104px 143px at 74px 142px,#000 48%,transparent);mask:radial-gradient(104px 143px at 74px 142px,#000 48%,transparent);transition:opacity .4s}
+.t-lantern .la-cam .ht-cam{inset:-8px auto auto -34px;width:216px;height:312px}
+.t-lantern .la-veil{position:absolute;inset:0;background:url(assets/veil.webp) 0 0/272px 312px}
+.t-lantern .id-main-aligned .la-cam{opacity:1}
+.t-lantern .id-main-unrec .la-cam{opacity:.76}
+.t-lantern .id-main-offline .la-cam{opacity:.62}
+.t-lantern .ink{position:absolute;right:26px;top:32px;writing-mode:vertical-rl;color:var(--ink);font-size:39px;line-height:1.08}
+.t-lantern .ink span{display:block;white-space:nowrap}
+.t-lantern .la .la-gear{position:absolute;left:0;top:0;width:55px;height:55px;display:grid;place-items:center;color:#54432f;z-index:3}
+.t-lantern .la-gear .ht-i{width:21px;height:21px}
+/* 燈紙已經是亮的，按下去就反過來：漆黑的圓、亮起的齒輪 */
+.t-lantern .la-gear.is-down{background:radial-gradient(circle,#2a1b0e 22px,#2a1b0e00 23.5px);color:#ffd27f}
+.t-lantern .la-gear.is-down .ht-i{transform:scale(.82)}
+.t-lantern .la-mid.cap{top:322px;font-size:18px}
+.t-lantern .la-bar{height:5px;margin:13px 21px 0;background:#ffffff26;border-radius:3px;overflow:hidden}
+.t-lantern .la-bar i{display:block;height:100%;background:#ffdf9e;box-shadow:0 0 13px #ffc766}
+
+/* ───── 木札 ───── */
+.t-lantern .la .la-tag{position:absolute;display:grid;place-items:center;color:#1d1108;font-size:19px;}
+.t-lantern .la-tag>i{position:absolute;inset:-8px;background-size:272px 480px;background-repeat:no-repeat;transform-origin:50% -52px}
+.t-lantern .la-tag>*{transition:transform .5s cubic-bezier(.3,1.9,.5,1)}
+.t-lantern .g-one>i,.t-lantern .g-two-a>i,.t-lantern .g-main-a>i,.t-lantern [class*=" g-v"]>i{filter:brightness(1.24) saturate(.9)}
+.t-lantern .la-tag>span{position:relative;line-height:1.18;text-align:center}
+/* 按下去：木頭往後晃、變暗（深色的木頭改成亮起來），字跟著移，不跟著轉 */
+.t-lantern .la-tag.is-down>*{transform:translate(-2px,1px) scale(.985);transition-duration:.06s}
+.t-lantern .la-tag.is-down>i{transform:rotate(1.4deg) translateY(1px) scale(.985);filter:brightness(.82)}
+.t-lantern :is(.g-dark,.g-two-b,.g-main-b).is-down>i{filter:brightness(1.9)}
+.t-lantern .la .la-tag.g-one{left:22px;top:404px;width:228px;height:51px;color:#1d1108}.t-lantern .g-one>i{top:-8px;background-image:url(assets/tags-one.webp);background-position:-14px -396px}
+.t-lantern .la .la-tag.g-dark{left:22px;top:404px;width:228px;height:51px;color:#f3e0c0}.t-lantern .g-dark>i{top:-8px;background-image:url(assets/tags-menu.webp);background-position:-14px -396px}
+.t-lantern .la .la-tag.g-two-a{left:22px;top:404px;width:128px;height:51px;color:#1d1108}.t-lantern .g-two-a>i{top:-8px;background-image:url(assets/tags-two.webp);background-position:-14px -396px}
+.t-lantern .la .la-tag.g-two-b{left:158px;top:404px;width:92px;height:51px;color:#f3e0c0}.t-lantern .g-two-b>i{top:-8px;background-image:url(assets/tags-two.webp);background-position:-150px -396px}
+.t-lantern .la .la-tag.g-main-a{left:22px;top:326px;width:109px;height:58px;color:#1d1108}.t-lantern .g-main-a>i{top:-44px;background-image:url(assets/tags-main.webp);background-position:-14px -282px}
+.t-lantern .la .la-tag.g-main-b{left:141px;top:326px;width:109px;height:58px;color:#f3e0c0}.t-lantern .g-main-b>i{top:-44px;background-image:url(assets/tags-main.webp);background-position:-133px -282px}
+.t-lantern .la .la-tag.g-v0{left:22px;top:150px;width:64px;height:214px;color:#1d1108}.t-lantern .g-v0>i{top:-42px;background-image:url(assets/tags-menu.webp);background-position:-14px -108px}
+.t-lantern .la .la-tag.g-v1{left:104px;top:150px;width:64px;height:214px;color:#1d1108}.t-lantern .g-v1>i{top:-42px;background-image:url(assets/tags-menu.webp);background-position:-96px -108px}
+.t-lantern .la .la-tag.g-v2{left:186px;top:150px;width:64px;height:214px;color:#1d1108}.t-lantern .g-v2>i{top:-42px;background-image:url(assets/tags-menu.webp);background-position:-178px -108px}
+.t-lantern .la-tag[class*=" g-v"]>span{writing-mode:vertical-rl;font-size:25px;letter-spacing:.04em;padding-top:26px;white-space:nowrap}
+.t-lantern .la-tag[class*=" g-v"]>i{transform-origin:50% -48px}
+.t-lantern .g-two-b.long>span{font-size:16px;width:70px}
+.t-lantern .belly{position:absolute;left:0;right:0;top:20px;text-align:center;color:var(--ink);font-size:34px;line-height:1.2}
+.t-lantern .la-steps{position:absolute;left:22px;right:20px;top:138px;margin:0;padding:0;list-style:none;display:grid;gap:18px;font-size:19px;line-height:1.45}
+.t-lantern .la-steps li{padding-left:36px;position:relative}
+.t-lantern .la-steps li b{position:absolute;left:0;top:-2px;font-size:26px;font-weight:inherit;line-height:1.2;color:#ffce8a}
+.t-lantern .la-down{position:absolute;left:50%;margin-left:-21px;top:340px;color:#ffce8a;animation:la-nod 1.8s infinite}
+.t-lantern .la-down .ht-i{width:42px;height:42px}
+.t-lantern .la-list{position:absolute;left:22px;top:146px;display:grid;gap:13px}
+.t-lantern .la .la-list .la-tag{position:relative;left:auto;top:auto;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:20px}
+.t-lantern .la-list .la-tag>span{display:flex;align-items:center;gap:10px}
+.t-lantern .la-list .ht-i{width:22px;height:22px}
+.t-lantern .la-list em{position:relative;font-style:normal;font-size:17px}
+.t-lantern .la-rows{position:absolute;left:26px;right:26px;top:184px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:26px;font-size:21px}
+.t-lantern .la-rows dt{color:#cdbb9b}.t-lantern .la-rows dd{margin:0;text-align:right}
+
+/* ───── 紙門：數字鍵 ───── */
+.t-lantern .la-ask{position:absolute;left:24px;right:20px;top:26px;color:var(--ink);display:flex;align-items:baseline;gap:10px;height:44px}
+.t-lantern .la-ask h1{font-size:30px;line-height:1.3;white-space:nowrap}
+.t-lantern .la-ask p{font-size:15px;color:#9c2f14;white-space:nowrap}
+.t-lantern .la-dots i{position:absolute;top:92px;width:22px;height:22px;opacity:0;transform:scale(.4);background:radial-gradient(circle at 46% 44%,#1b1512 34%,#1b1512c7 48%,#1b151233 60%,transparent 68%);transition:opacity .12s,transform .24s cubic-bezier(.2,1.8,.4,1)}
+.t-lantern .la-dots i:nth-child(1){left:17.40px}
+.t-lantern .la-dots i:nth-child(2){left:48.15px}
+.t-lantern .la-dots i:nth-child(3){left:78.90px}
+.t-lantern .la-dots i:nth-child(4){left:109.65px}
+.t-lantern .la-dots i:nth-child(5){left:140.40px}
+.t-lantern .la-dots i:nth-child(6){left:171.15px}
+.t-lantern .la-dots i:nth-child(7){left:201.90px}
+.t-lantern .la-dots i:nth-child(8){left:232.65px}
+.t-lantern .la-dots i.on{opacity:1;transform:none}
+.t-lantern .id-pin-error .la-dots i{opacity:1;transform:none;filter:sepia(1) saturate(9) hue-rotate(-28deg) brightness(1.5);animation:la-shake .42s}
+.t-lantern .la-digits{position:absolute;left:21.8px;top:90px;height:26px;font:500 23px/26px "DM Mono",monospace;letter-spacing:16.95px;color:var(--ink);white-space:nowrap}
+.t-lantern .la .la-w{position:absolute;display:grid;place-items:center;color:var(--ink);font-size:38px;font-weight:600;line-height:1}
+.t-lantern .la-w i{position:absolute;inset:0;background:url(assets/door-lit.webp) 0 0/272px 480px;opacity:0;transition:opacity .7s}
+.t-lantern .la-w.is-down i{opacity:1;transition-duration:.03s}
+.t-lantern .la-w span{position:relative;transition:transform .2s}
+.t-lantern .la-w.is-down span{transform:scale(1.14)}
+.t-lantern .la .la-w.c9,.t-lantern .la .la-w.c11{font-size:19px}
+.t-lantern .la-w.c11 i{opacity:.85}.t-lantern .la-w.c11.is-down i{opacity:1;box-shadow:inset 0 0 21px #ff9d2e}.t-lantern .la-w.c11.off i{opacity:0}.t-lantern .la-w.c11.off.is-down i{opacity:.5}.t-lantern .la-w.c11.off span{color:#6e5940}
+.t-lantern .la .la-back{position:absolute;left:13px;right:13px;bottom:0;height:68px;display:flex;align-items:center;justify-content:center;gap:10px;color:#f3e0c0;font-size:19px}
+.t-lantern .la-back .ht-i{width:21px;height:21px}
+.t-lantern .la-back>span{width:2em;white-space:nowrap}
+.t-lantern .la-back.is-down{background:linear-gradient(#ffce8a5c,#ffce8a2e)}
+.t-lantern .la-w.c0{left:13px;top:122px;width:82px;height:70.5px}.t-lantern .la-w.c0 i{background-position:-13px -122px}
+.t-lantern .la-w.c1{left:95px;top:122px;width:82px;height:70.5px}.t-lantern .la-w.c1 i{background-position:-95px -122px}
+.t-lantern .la-w.c2{left:177px;top:122px;width:82px;height:70.5px}.t-lantern .la-w.c2 i{background-position:-177px -122px}
+.t-lantern .la-w.c3{left:13px;top:192.5px;width:82px;height:70.5px}.t-lantern .la-w.c3 i{background-position:-13px -192.5px}
+.t-lantern .la-w.c4{left:95px;top:192.5px;width:82px;height:70.5px}.t-lantern .la-w.c4 i{background-position:-95px -192.5px}
+.t-lantern .la-w.c5{left:177px;top:192.5px;width:82px;height:70.5px}.t-lantern .la-w.c5 i{background-position:-177px -192.5px}
+.t-lantern .la-w.c6{left:13px;top:263px;width:82px;height:70.5px}.t-lantern .la-w.c6 i{background-position:-13px -263px}
+.t-lantern .la-w.c7{left:95px;top:263px;width:82px;height:70.5px}.t-lantern .la-w.c7 i{background-position:-95px -263px}
+.t-lantern .la-w.c8{left:177px;top:263px;width:82px;height:70.5px}.t-lantern .la-w.c8 i{background-position:-177px -263px}
+.t-lantern .la-w.c9{left:13px;top:333.5px;width:82px;height:70.5px}.t-lantern .la-w.c9 i{background-position:-13px -333.5px}
+.t-lantern .la-w.c10{left:95px;top:333.5px;width:82px;height:70.5px}.t-lantern .la-w.c10 i{background-position:-95px -333.5px}
+.t-lantern .la-w.c11{left:177px;top:333.5px;width:82px;height:70.5px}.t-lantern .la-w.c11 i{background-position:-177px -333.5px}
+
+/* ───── 放行 ───── */
+.t-lantern .la-plaque{position:absolute;left:14px;right:14px;top:24px;text-align:center;text-shadow:0 0 13px #070b14}
+.t-lantern .la-plaque .flat.big{font-size:84px;line-height:1.02;letter-spacing:.04em;margin-right:-.04em}
+.t-lantern .la-plaque h2{font-size:25px;line-height:1.3;margin-top:5px}
+.t-lantern .la-plaque p{font-size:17px;margin-top:2px}
+
+/* ───── 亮度 ───── */
+.t-lantern .onlamp{position:absolute;left:0;right:0;top:112px;text-align:center;color:var(--ink);font-size:76px;line-height:1;font-weight:400!important}
+.t-lantern .onlamp small{display:block;font-size:20px;margin-bottom:5px;font-weight:600}
+.t-lantern .la-range{appearance:none;position:absolute;left:26px;width:220px;top:322px;height:55px;margin:0;background:none;cursor:pointer}
+.t-lantern .la-range::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#5e4d35,#e9cf9c);border-radius:2px}
+.t-lantern .la-range::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-15.5px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f1c98a,#b47b3c 55%,#6b421b);box-shadow:0 5px 8px #0009}
+.t-lantern .la-range.is-down::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 8px #ffce8a4d,0 5px 8px #0009}
+
+/* ───── 手機通行證 342×452 ───── */
+.t-lantern .la-card .la-wall,.t-lantern .la-card .la-scene{background-size:342px 603px}
+.t-lantern .pt{position:absolute;left:24px;top:124px;writing-mode:vertical-rl;font-size:35px!important;line-height:1.1;white-space:nowrap}
+.t-lantern .la-paper{position:absolute;left:94px;top:118px;width:224px;height:224px;padding:15px;background:#f8efdc;box-shadow:0 13px 21px -5px #000a,0 0 55px #ffcf8a4d}
+.t-lantern .la-paper:before{content:"";position:absolute;left:50%;top:-34px;height:34px;width:1.4px;background:#a78a5c}
+.t-lantern .la-paper svg{display:block;width:100%;height:auto}
+.t-lantern .pf{position:absolute;left:24px;right:24px;bottom:21px;font-size:19px}
+.t-lantern .la-card.s-in .la-scene{background-position:0 -118px}
+.t-lantern .s-in .pt{top:26px;font-size:46px!important}
+.t-lantern .s-in .pf{top:29px;bottom:auto;left:88px;text-shadow:0 0 13px #070b14}
+.t-lantern .s-expired .pt,.t-lantern .s-used .pt,.t-lantern .s-paused .pt,.t-lantern .s-preparing .pt{top:55px;font-size:42px!important}
+
+/* ───── 動 ───── */
+@keyframes la-in{from{opacity:0}to{opacity:1}}
+@keyframes la-fold{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes la-ember{0%,100%{filter:brightness(1)}42%{filter:brightness(1.16)}58%{filter:brightness(1.05)}70%{filter:brightness(1.2)}}
+@keyframes la-breathe{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.05)}}
+@keyframes la-sway{0%,100%{transform:translate(-50%,-50%) rotate(-1.8deg)}50%{transform:translate(-50%,-50%) rotate(1.8deg)}}
+@keyframes la-peek{0%{transform:translate(-50%,-50%)}40%{transform:translate(-50%,-50%) rotate(11deg)}70%,100%{transform:translate(-50%,-50%) rotate(7deg)}}
+@keyframes la-nod{0%,60%,100%{transform:none}30%{transform:translateY(5px)}}
+@keyframes la-shake{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.t-lantern *,.t-lantern *:before,.t-lantern *:after{animation:none!important;transition:none!important}.t-lantern .la-fold{display:none}}
+
+/* ───────── 待機：真黑（#000），只有必要的亮 ───────── */
+.t-lantern[data-screen*="idle"],.t-lantern[data-screen*="idle"] .la { background: #000; }
+.t-lantern[data-screen*="idle"] .la-wall { display: none; }
+.t-lantern[data-screen*="idle"] .la-lamp { -webkit-mask: linear-gradient(#0000 46%, #000 97%); mask: linear-gradient(#0000 46%, #000 97%); }
+/* 出口的燈是亮的（出門永遠可以），但只亮燈口往上化開的那一圈 */
+.t-lantern[data-screen="exit-idle"] .la-lamp { -webkit-mask: radial-gradient(62% 56% at 50% 92%, #000 12%, #0008 46%, #0000); mask: radial-gradient(62% 56% at 50% 92%, #000 12%, #0008 46%, #0000); }
+
+/* ───────── 英文、日文（旅宿換語言）：中文的規則一條都沒動 ─────────
+   --em 是標題最長那一行有幾個字寬，--rows 是幾行，都由 theme.js 給；字級＝可用長度 ÷ em，所以最長的一行剛好放滿。 */
+.t-lantern:lang(en) .ib,.t-lantern:lang(ja) .ib{display:inline-block}
+.t-lantern:lang(en) p,.t-lantern:lang(ja) p{text-wrap:balance}
+.t-lantern:lang(ja) :is(p,li){word-break:auto-phrase}
+.t-lantern:lang(ja) .sp{word-spacing:.6em}
+
+/* 字橫著掛在繩上，繩從字後面穿過去，燈掛在字的下面：繩和燈都跟中文同一張底圖 */
+.t-lantern:is(:lang(en),:lang(ja)) .la{--fs:min(70px - var(--rows,1)*10px,228px/var(--em,5));--knot:calc(26px + var(--fs)*(var(--rows,1)*1.06 + .1))}
+.t-lantern .la>.hang{inset:22px 22px auto;writing-mode:horizontal-tb;text-align:center;font-size:var(--fs);line-height:1.06;text-shadow:0 0 6px #050912}
+.t-lantern .la>.hang span{position:static;display:block;writing-mode:horizontal-tb}
+.t-lantern .la>.hang.col{text-align:left}
+.t-lantern .la:has(>.hang.col){--fs:min(46px,228px/var(--em,5))}
+.t-lantern:lang(en) :is(.hang,.flat){font-weight:400;letter-spacing:-.012em}
+.t-lantern .la>.hang~.colsub{inset:calc(var(--knot) + 5px) 22px auto 106px;max-height:none;writing-mode:horizontal-tb;font-size:18px;line-height:1.3;letter-spacing:0}
+.t-lantern:is(:lang(en),:lang(ja)) .la-mid.low{inset:auto 11px 86px;line-height:1.35}
+.t-lantern:lang(en) .la-mid.low{font-size:clamp(15px,250px/var(--sm,1),17px)}
+/* 有人來：影子移到燈的正中間、鏡頭的正下方，墨字橫寫在影子胸前 */
+.t-lantern:lang(en) .la-cam{-webkit-mask:radial-gradient(108px 125px at 136px 89px,#000 46%,transparent);mask:radial-gradient(108px 125px at 136px 89px,#000 46%,transparent)}
+.t-lantern:lang(en) .la-cam .ht-cam{left:28px;top:-26px}
+.t-lantern:lang(en) .ink{inset:auto 22px 233px;writing-mode:horizontal-tb;text-align:center;font-size:min(48px,228px/var(--em,5));line-height:1.04;letter-spacing:-.012em}
+.t-lantern:is(:lang(en),:lang(ja)) .la-foot.low{line-height:1.3}
+.t-lantern:lang(en) .scan .ht-i:first-child{display:none}
+.t-lantern:lang(en) .la .la-tag[class*=g-main]{font-size:17px}
+/* 字在燈下面或門上面 */
+.t-lantern:lang(en) .la-under{line-height:1.35}
+.t-lantern:lang(en) .la-under .flat{font-size:var(--fs);line-height:1.06;margin-bottom:5px}
+.t-lantern:is(:lang(en),:lang(ja)) .f-cool .la-under{top:119px}
+.t-lantern:lang(en) .f-cool .flat{font-size:min(38px,228px/var(--em,5));margin-bottom:3px}
+.t-lantern:lang(en) .la-plaque .flat{font-size:min(62px,240px/var(--em,5));line-height:1.1}
+.t-lantern:lang(en) .la-plaque p{line-height:1.35}
+/* 木札橫過來，兩條繩從燈後面串到最下面一片 */
+.t-lantern:lang(en) .rope{top:154px;gap:17px}
+.t-lantern:lang(en) .rope:before{content:"";position:absolute;left:35px;right:35px;top:-60px;bottom:26px;border:solid #7c6a4d;border-width:0 1.4px}
+.t-lantern:lang(en) .la-steps{font-size:18px}
+.t-lantern:is(:lang(en),:lang(ja)) .la-steps{top:149px}
+.t-lantern:is(:lang(en),:lang(ja)) .la-steps li{text-wrap:balance}
+.t-lantern:lang(en) .id-pin-error .la-ask{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;top:14px;height:72px}
+.t-lantern:lang(en) .id-pin-error .la-ask h1{line-height:1.1}
+.t-lantern:lang(en) .id-pin-error .la-ask p{font-size:17px;line-height:1.2}
+
+/* 日文主畫面：跟中文一樣直排寫在燈紙上 */
+.t-lantern:lang(ja) .ink .qr{display:inline-block;width:1.52em;writing-mode:horizontal-tb;font-size:.66em;line-height:1.32;font-weight:inherit;text-align:center}
+.t-lantern:lang(ja) .ink{font-size:min(39px,228px/var(--em,4))}
+.t-lantern:lang(ja) .la-plaque .flat{font-size:min(76px,228px/var(--em,4));letter-spacing:0;margin-right:0}
+.t-lantern:lang(ja) .f-cool .flat span{display:block}
+.t-lantern:lang(ja) .g-two-b.long>span{width:auto;white-space:nowrap}
+/* 繩子不跟著晃：共用的晃動裡有「往上移一半」，會把繩子拉掉半截 */
+.t-lantern .la-cord.sway { animation: none; }
+
+/* 語言入口：一顆地球 */
+.t-lantern .la-langs.duo button.one{width:64px;height:56px;padding:4px 0 0}.t-lantern .la-langs.duo .ht-i{width:23px;height:23px}
+.t-lantern:lang(en) .low .scan .ht-i:first-child{display:block}

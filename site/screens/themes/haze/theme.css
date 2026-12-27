@@ -1,0 +1,780 @@
+/* 光在玻璃背面移動，噴砂表面固定。 */
+.t-haze {
+  isolation: isolate;
+  background: #f4f7f8;
+  color: #091929;
+  font-family: "Geist", "HT Sans TC", "HT Sans JP", sans-serif;
+  font-weight: 480;
+}
+.t-haze .hz-glass, .t-haze .hz-grain, .t-haze .hz-plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.t-haze .hz-glass {
+  --x: 171px;
+  --y: 390px;
+  --angle: -27deg;
+  --pane: url("assets/dawn.webp");
+}
+.t-haze .hz-lens {
+  --x: 136px;
+  --y: 25px;
+  --angle: -12deg;
+  --pane: url("assets/focus.webp");
+}
+.t-haze .hz-scan {
+  --x: 136px;
+  --y: 455px;
+  --angle: 12deg;
+  --pane: url("assets/focus.webp");
+}
+.t-haze .hz-scan .hz-plate { transform: scaleY(-1); }
+.t-haze .hz-open {
+  --x: 136px;
+  --y: 389px;
+  --pane: url("assets/open.webp");
+}
+.t-haze .hz-welcome {
+  --x: 136px;
+  --y: 240px;
+  --pane: url("assets/welcome.webp");
+}
+.t-haze .hz-narrow {
+  --x: 252px;
+  --y: 282px;
+  --angle: 90deg;
+  --pane: url("assets/narrow.webp");
+}
+.t-haze .hz-jamb {
+  --x: 24px;
+  --y: 319px;
+  --angle: 90deg;
+  --pane: url("assets/jamb.webp");
+}
+.t-haze .hz-shutter {
+  --x: 136px;
+  --y: 294px;
+  --angle: 0deg;
+  --pane: url("assets/shutter.webp");
+}
+.t-haze .hz-signal {
+  --x: 136px;
+  --y: 281px;
+  --angle: -21deg;
+  --pane: url("assets/signal.webp");
+}
+.t-haze .hz-plate {
+  background: var(--pane) center / cover;
+}
+.t-haze .hz-ray {
+  position: absolute;
+  width: 208px;
+  height: 112px;
+  top: calc(var(--y) - 56px);
+  left: calc(var(--x) - 104px);
+}
+.t-haze .hz-ray i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse closest-side, #fffde5ed, #fff2c477 35%, transparent);
+  transform: rotate(var(--angle));
+}
+.t-haze :is(.hz-narrow, .hz-jamb) .hz-ray i { scale: .22 1; }
+.t-haze .hz-shutter .hz-ray i { scale: 1 .19; }
+.t-haze .hz-sweep {
+  position: absolute;
+  top: calc(var(--y) - 124px);
+  width: 100%;
+  height: 248px;
+  background: url("assets/signal.webp") center -157px / 272px 480px;
+  mask-image: radial-gradient(ellipse closest-side, black 28%, transparent);
+  opacity: 0;
+}
+.t-haze .hz-aperture {
+  position: absolute;
+  width: 360px;
+  height: 640px;
+  left: calc(var(--x) - 180px);
+  top: calc(var(--y) - 320px);
+  background: url("assets/welcome.webp") center / cover;
+  mask-image: radial-gradient(ellipse closest-side, black 30%, transparent);
+}
+.t-haze .hz-shutter .hz-aperture { rotate: 90deg; }
+.t-haze .hz-grain {
+  background: url("assets/grain.webp") 0 0 / 176px;
+  opacity: .105;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-haze .hz-ray i {
+    animation: haze-breathe 4s steps(12) infinite alternate;
+  }
+}
+@keyframes haze-breathe {
+  from { transform: rotate(var(--angle)) translateX(-13px) scale(.82); opacity: .34; }
+  to { transform: rotate(var(--angle)) translateX(13px) scale(1.08); opacity: 1; }
+}
+
+/* 版心的兩條軸線是左邊界與機身中線。 */
+.t-haze .hz-copy {
+  position: absolute;
+  inset: 22px;
+}
+.t-haze .hz-title {
+  font-size: 54px;
+  font-weight: 432;
+  line-height: 1.09;
+  letter-spacing: -.029em;
+}
+.t-haze .hz-slim { font-size: 46px; }
+.t-haze .hz-detail {
+  margin-top: 21px;
+  font-size: 20px;
+  line-height: 1.35;
+  text-wrap: balance;
+  line-break: strict;
+}
+.t-haze .hz-term { white-space: nowrap; }
+.t-haze .hz-date {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.t-haze .hz-clock {
+  font-size: 166px;
+  line-height: .79;
+  letter-spacing: -.056em;
+  font-weight: 226;
+  margin-top: 13px;
+  font-variant-numeric: proportional-nums;
+}
+.t-haze .hz-clock span { display: block; }
+/* 附加資訊刻在霧面下緣，讓晨光退到字的上方。 */
+.t-haze:has(.hz-notice) .hz-dawn { --y: 342px; }
+.t-haze:has(.hz-notice) .hz-dawn .hz-plate {
+  background-size: 100% 89%;
+  background-position: center top;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(black 69%, transparent 88%);
+  opacity: .92;
+}
+.t-haze .hz-notice {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 34px;
+}
+.t-haze .hz-notice .hz-detail { margin: 0; font-weight: 540; }
+.t-haze .hz-langs { font-size: 20px; justify-content: space-between; bottom: -12px; }
+.t-haze .hz-langs button { all: unset; box-sizing: border-box; min-width: 51px; height: 51px; display: grid; place-items: center; cursor: pointer; }
+
+/* 玻璃按鍵共用同一個光源。外稜接住白光，下緣透出冷色的厚度。 */
+.t-haze button {
+  -webkit-tap-highlight-color: transparent;
+  min-width: 51px;
+  min-height: 51px;
+  font-size: 20px;
+  font-weight: 540;
+}
+.t-haze button:focus-visible { outline: 2px solid #1f4265; outline-offset: 2px; }
+.t-haze .hz-key {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px 2px;
+  border-radius: 19px;
+  background:
+    linear-gradient(124deg, #ffffffd9, #ecf6ff72 54%, #eff8ff42 80%, #ffffffba),
+    #ebf4fd52;
+  box-shadow:
+    inset 1px 1px 1px #fff, inset 0 -1px .5px #6880998a,
+    inset 0 -2px 1px #ffffffcf, inset 0 -5px 1px #7293b17a,
+    inset 0 -6px 1px #fff, inset 2px 1.5px 1px #fff,
+    inset -2px -4px 2px #ffffffe6, inset 0 -10px 5px #f4faff78,
+    0 1px 2px #1f395345, 1px 5px 4px -2px #1e385350,
+    4px 12px 17px -7px #1d35564d;
+}
+.t-haze .hz-key::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 52% 72%, #fffce5, #ffd1a0e8 39%, #ff974c6b 82%, transparent);
+  opacity: 0;
+}
+.t-haze .hz-key::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 2px 2px 6px;
+  border-radius: inherit;
+  box-shadow: inset 1px 1px 2px #5a789942, inset 0 -1px 1px #fffc, inset -2px -3px 3px #ffffff86;
+  z-index: -2;
+  background: repeating-linear-gradient(90deg,#fff2,#ffe9cf0a 6px,#668bb50e 13px,#fff1 14px);
+}
+.t-haze .hz-key .ht-i { font-size: 26px; }
+.t-haze .hz-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.t-haze .hz-controls .hz-key { min-height: 58px; }
+.t-haze .hz-controls .hz-back {
+  align-self: flex-start;
+  min-width: 108px;
+  border-radius: 29px;
+}
+.t-haze .hz-back::after { border-radius: 26px; }
+.t-haze .hz-key:not(.hz-back):has(+ .hz-back) { min-height: 62px; }
+.t-haze button:disabled { cursor: default; color: #4a5866; }
+
+.t-haze .hz-key:is(.is-down,:active):enabled {
+  box-shadow: inset 1px 2px 4px #82482745, inset 0 -1px 2px white, 0 1px 2px #0002;
+}
+.t-haze .hz-key:is(.is-down,:active):enabled::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-haze button, .t-haze .hz-key::before { transition: transform 100ms, opacity 100ms, box-shadow 100ms; }
+  .t-haze button:is(.is-down,:active):enabled { transform: translateY(2px) scale(.98); }
+  .t-haze .hz-key:is(.is-down,:active):enabled::before { transition-duration: 45ms; }
+}
+
+/* 沒有底的鍵（齒輪、清除、語言）：平常只有字或圖示，按住時同一道暖光在指尖亮成一顆玻璃珠。 */
+.t-haze button:not(.hz-key) { position: relative; isolation: isolate; }
+.t-haze button:not(.hz-key)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7px -7px;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 60%, #fffdf2 20%, #ffe3b9 62%, #ffb77f);
+  box-shadow: inset 1px 2px 4px #82482766, inset 0 -1px 2px #fff, 0 0 0 1px #fff9, 0 2px 7px #7a3f1c66;
+  opacity: 0;
+}
+.t-haze button:not(.hz-key):is(.is-down,:active) { color: #091929; opacity: 1; transform: translateY(2px) scale(.94); }
+.t-haze button:not(.hz-key):is(.is-down,:active)::before { opacity: 1; }
+
+/* 上方是鏡頭，下方是獨立的實體掃碼環。 */
+.t-haze .hz-up, .t-haze .hz-down {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 46px;
+}
+.t-haze .hz-up { top: -3px; }
+.t-haze .hz-down { bottom: -3px; }
+.t-haze button.hz-gear {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+.t-haze button.hz-gear:not(.hz-key)::before { inset: 4px; }
+.t-haze .hz-window {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 260px;
+  mask-image: radial-gradient(ellipse 40% 36%, #000 49%, #000e 59%, #0007 74%, transparent 99%),
+    radial-gradient(ellipse 86% 41%, #0006 30%, transparent);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%, 100% 100%;
+}
+/* 真鏡頭是螢幕底下另一層彩色、清楚的畫面，不能調色也不能模糊，只能用半透明的東西蓋住。
+ * 這裡疊的是長虹玻璃：每 18.5px 一道暗縫、亮稜、霧白、陰影，跟底圖的直紋接成同一片，臉的位置淡一點。 */
+.t-haze .hz-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #10253c85 -5.8px -4.8px, #ffffffe6 -4.6px -3.2px, #ffffff7a -1.8px, #ffffff33 2.5px, #eef5fc24 7px, #6d8fb03d 10px, #24476b6b 12.7px),
+    linear-gradient(#eef5fb1f, #eef5fb1f);
+  mask-image: radial-gradient(ellipse 104px 104px, #000b 36%, #000 92%);
+}
+.t-haze .hz-window .ht-cam {
+  /* 即使鏡頭下緣全黑，文字上緣也保留足夠的霧白。 */
+  mask-image: linear-gradient(black 59%, transparent 80%);
+}
+.t-haze .hz-window .ht-cam-man { background-position: center 37% !important; }
+.t-haze .hz-window .ht-cam i { animation: none; }
+.t-haze[data-screen="main-aligned"] .hz-window {
+  mask-size: 135% 112%, 100% 100%;
+}
+/* 認臉時玻璃漸清 */
+.t-haze:is([data-screen="main-aligned"], [data-screen="reg-capture"]) .hz-window::after { opacity: .55; }
+.t-haze[data-screen="main-offline"] .hz-window { height: 205px; opacity: .76; }
+.t-haze[data-screen="main-offline"] .hz-window .ht-cam-man { background-position: center 40% !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-haze .hz-window { transition: height 420ms, opacity 420ms, mask-size 420ms; }
+  .t-haze .hz-window::after { transition: opacity 420ms; }
+}
+.t-haze .hz-prompt { position: absolute; bottom: 165px; width: 100%; }
+.t-haze[data-fam="main"] .hz-title { font-size: 46px; line-height: 1.04; }
+.t-haze[data-fam="main"] .hz-detail { margin-top: 5px; line-height: 1.2; }
+.t-haze[data-fam="main"] .hz-controls {
+  bottom: 76px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.t-haze[data-fam="main"] .hz-key {
+  height: 76px;
+  gap: 3px;
+  flex-direction: column;
+  padding: 0 2px 5px;
+  line-height: 1.14;
+}
+.t-haze[data-fam="main"] .hz-key .ht-i { font-size: 27px; }
+.t-haze[data-fam="main"] .hz-key:has(br) .ht-i { display: none; }
+.t-haze[data-fam="main"] .hz-down { font-size: 34px; }
+.t-haze .hz-qr {
+  position: absolute;
+  inset: auto 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 27px;
+}
+.t-haze[data-fam="main"] .hz-qr .hz-detail { margin: 0; font-weight: 550; }
+/* 語言入口：跟箭頭同一排，字貼齊版心兩緣。比對準下方輕一級，手指的範圍一直到螢幕邊。 */
+.t-haze .hz-tongues {
+  position: absolute;
+  inset: auto -22px -22px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.t-haze .hz-tongues button:not(.hz-key) {
+  height: 60px;
+  padding: 0 22px 12px;
+  font-family: "Geist", "HT Sans TC", "HT Sans JP", sans-serif;   /* 三種頁面用同一套字型，語言名稱長得一樣 */
+  font-size: 16px;
+  font-weight: 480;
+  pointer-events: auto;
+}
+.t-haze .hz-tongues button:not(.hz-key)::before { inset: 6px 10px 18px; }
+
+/* 手機舉起後仍能讀到上方的結果與下一步。 */
+.t-haze[data-fam="pass"] .hz-title {
+  font-size: 80px;
+  font-weight: 440;
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+.t-haze[data-fam="pass"] .hz-name,
+.t-haze[data-fam="pass"] .hz-detail {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+.t-haze .hz-name { font-weight: 600; text-indent: -.5em; }
+.t-haze[data-screen="pass-visitor"] .hz-name { text-indent: 0; }
+.t-haze .hz-guest { display: flex; align-items: baseline; gap: 8px; }
+.t-haze[data-screen="pass-visitor"] .hz-title { font-size: 76px; }
+.t-haze[data-screen="pass-face"] .hz-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 21px;
+}
+.t-haze[data-screen="pass-face"] .hz-title {
+  font-size: 114px;
+  line-height: 1.1;
+  font-weight: 358;
+  letter-spacing: -.028em;
+}
+.t-haze[data-screen="pass-face"] .hz-name { order: -1; }
+.t-haze[data-screen="pass-face"] .hz-copy :is(.hz-detail,.hz-name) { margin: 0; }
+.t-haze[data-screen="exit-pass"][data-ctx="worksite"] .hz-title { font-size: 74px; }
+.t-haze[data-screen="exit-overtime"] .hz-title,
+.t-haze[data-screen="reg-pass"] .hz-title { font-size: 54px; }
+.t-haze[data-fam="reject"] .hz-title { font-size: 46px; line-height: 1.06; }
+.t-haze[data-fam="reject"] .hz-detail { margin-top: 8px; line-height: 1.26; }
+.t-haze .hz-reason {
+  font-size: 66px;
+  letter-spacing: -.045em;
+  font-weight: 440;
+  line-height: 1.07;
+}
+.t-haze .hz-reason span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 20px;
+  letter-spacing: 0;
+  font-weight: 570;
+  line-height: 1.25;
+}
+.t-haze[data-screen="reject-unknown"] .hz-reason { font-size: 46px; }
+.t-haze[data-screen="reject-unknown"] .hz-reason span { font: inherit; margin: 0; }
+.t-haze[data-screen="reject-wrongdoor"] .hz-detail { font-size: 30px; margin-top: 34px; }
+.t-haze[data-screen="reject-late"] .hz-title { font-size: 55px; }
+.t-haze[data-fam="reject"] .hz-key { background-color: #f2f7fcbd; }
+.t-haze .hz-hour {
+  font-size: 82px;
+  line-height: .9;
+  letter-spacing: -.052em;
+  font-weight: 340;
+  font-variant-numeric: proportional-nums;
+  margin: 8px 0 0 -3px;
+}
+.t-haze[data-screen="reject-time"] .hz-detail { margin-top: 3px; }
+
+/* 三片直立玻璃，整條都能按。側緣接力折射同一束斜光。 */
+.t-haze .hz-options {
+  margin-top: 34px;
+  display: grid;
+  gap: 13px;
+}
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key {
+  height: 234px;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 18px 0 0;
+  gap: 13px;
+  border-radius: 34px;
+  background: linear-gradient(90deg, #d5e5ee91, #fff8 9%, #ffffff42 27%, #dae6f137 78%, #fff9);
+}
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key::after {
+  border-radius: 32px;
+  background: linear-gradient(90deg, #fff6, #fff1 18%, #f5f9ffa3 50%, #ffffff26 84%, #fff9);
+  box-shadow: inset 4px 2px 4px #3e5a772b, inset -3px -6px 2px #fff9, inset 7px -9px 1px #ffffff8c;
+}
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key span {
+  writing-mode: vertical-rl;
+  letter-spacing: .095em;
+  font-weight: 560;
+  font-size: 20px;
+}
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key .ht-i { font-size: 34px; }
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(2) { margin-top: 13px; }
+.t-haze:is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:first-child { margin-top: 21px; }
+.t-haze[data-screen="admin-settings"] .hz-key:not(.hz-back) {
+  height: 104px;
+  padding: 0 13px 5px;
+  justify-content: flex-start;
+}
+.t-haze[data-screen="admin-settings"] .hz-options .hz-key span:last-child { margin-left: auto; }
+.t-haze[data-screen^="usb_pick"] .hz-options { gap: 5px; }
+.t-haze[data-screen^="usb_pick"] .hz-options .hz-key {
+  height: 74px;
+  justify-content: flex-start;
+  padding-left: 5px;
+  border-radius: 8px;
+}
+.t-haze[data-screen^="usb_pick"] .hz-key::after { border-radius: inherit; }
+.t-haze[data-screen^="usb_pick"] .hz-options .hz-key:first-child { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+.t-haze[data-screen^="usb_pick"] .hz-options .hz-key:last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+.t-haze dl {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: 20px;
+  gap: 13px 21px;
+}
+.t-haze dd { font-weight: 600; }
+
+/* 密碼只顯示圓點，戶號與房號才是真正可見的數字。 */
+.t-haze .hz-input {
+  position: absolute;
+  inset: auto 0 294px;
+  height: 51px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.t-haze .hz-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 157px;
+  padding: 0 3px;
+  font-size: 30px;
+}
+.t-haze [data-digit] {
+  width: 11px;
+  height: 11px;
+  border: 1.35px solid #566c81;
+  border-radius: 50%;
+  box-shadow: 0 1px 1px white, inset 0 1px 2px #0003;
+}
+.t-haze [data-digit].on { border-color: currentColor; background: currentColor; }
+.t-haze .hz-pad {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 64px;
+}
+.t-haze .hz-pad .hz-key { padding-inline: 2px; border-radius: 17px; }
+.t-haze .hz-pad [data-key] { font-size: 30px; font-weight: 470; }
+.t-haze .hz-pad [data-act] { background-color: #eef4fad9; }
+.t-haze.can-ok .hz-pad [data-act="ok"] {
+  color: white;
+  background: linear-gradient(145deg, #41596f, #102941 96%);
+  box-shadow: inset 1px 1px 2px #a7bad1, inset 0 -3px 2px #11243c, 1px 4px 6px #13243759;
+}
+.t-haze.can-ok .hz-pad [data-act="ok"]:is(.is-down,:active) {
+  color: #091929;
+  background: #ffdbac;
+}
+.t-haze.can-ok .hz-pad [data-act="ok"]::before { transition: none; }
+.t-haze[data-screen="pin-error"] .hz-detail { margin-top: 5px; }
+.t-haze[data-screen="bell-room"] .hz-title { font-size: 45px; line-height: 1; }
+
+/* 冷卻和亮度沿用時鐘的細數字。 */
+.t-haze .hz-count {
+  margin-top: 21px;
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 312;
+  letter-spacing: -.04em;
+}
+.t-haze[data-fam="cool"] .hz-plate { opacity: .60; }
+.t-haze[data-fam="cool"] .hz-title { font-size: 46px; }
+.t-haze[data-fam="cool"] .hz-count { font-size: 98px; margin-left: -4px; }
+.t-haze[data-fam="cool"] .hz-count + p { margin-top: 5px; }
+.t-haze[data-fam="cool"] p + p { margin-top: 34px; }
+.t-haze[data-fam="slider"] .hz-plate { opacity: calc(.2 + var(--bl) * .008); }
+.t-haze .hz-dimmer {
+  position: relative;
+  margin-top: 34px;
+  border-radius: 45px;
+  background: #28496422;
+  box-shadow: inset 1px 3px 6px #1936577d, inset -1px -1px 1px #fff, 0 1px 1px #fff8;
+}
+.t-haze .hz-dimmer input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 80px;
+  padding: 0 7px;
+  border-radius: inherit;
+  background: transparent;
+  touch-action: none;
+}
+.t-haze .hz-dimmer input::-webkit-slider-thumb {
+  width: 66px;
+  height: 66px;
+  appearance: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 18%, white, #f3f9ffc4 50%, #f4f6fab3 68%, #ebf5ff 85%);
+  box-shadow: inset 1px 1px 2px #fff, inset -1px -3px 2px #637e9a99,
+    inset 0 -5px 2px #fff, 1px 4px 6px #1730466b;
+}
+.t-haze .hz-dimmer i {
+  position: absolute;
+  pointer-events: none;
+  top: 21px;
+  left: calc(22px + 148px * (var(--bl) - var(--low)) / (var(--high) - var(--low)));
+  font-size: 36px;
+}
+.t-haze .hz-dimmer input:is(:active,.is-down)::-webkit-slider-thumb { background: #ffe2b2; }
+
+/* 步驟只佔用掃碼提示上方的空間。 */
+.t-haze ol { list-style: none; margin: 13px 0 0 22px; font-size: 20px; line-height: 1.25; }
+.t-haze li { position: relative; margin-top: 8px; text-wrap: balance; }
+.t-haze li b { position: absolute; right: 100%; font-weight: inherit; white-space: pre; }
+.t-haze[data-screen="visitor"] .hz-controls {
+  flex-direction: row-reverse;
+  bottom: 65px;
+  gap: 8px;
+}
+.t-haze[data-screen="visitor"] .hz-back { min-width: 68px; }
+.t-haze[data-screen="visitor"] .hz-controls .ht-i { display: none; }
+.t-haze[data-screen="visitor"] .hz-key { height: 62px; }
+.t-haze[data-screen="visitor"] .hz-primary { flex: 1; }
+.t-haze[data-screen="visitor"] .hz-title { font-size: 48px; }
+.t-haze[data-screen="visitor"] .hz-scan .hz-plate { opacity: .88; }
+.t-haze .hz-scan-mark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 74px;
+  font-size: 96px;
+}
+.t-haze[data-screen="reg-scan"] .hz-controls { bottom: auto; top: 165px; }
+.t-haze[data-screen="reg-scan"] .hz-scan-mark { font-size: 108px; }
+.t-haze[data-screen="reg-capture"] .hz-title { margin-top: 176px; font-size: 44px; }
+.t-haze[data-screen="reg-capture"] .hz-detail { margin-top: 13px; }
+.t-haze[data-screen="reg-capture"] .hz-count {
+  position: absolute;
+  bottom: 3px;
+  right: 0;
+  font-size: 44px;
+  font-weight: 440;
+}
+.t-haze[data-screen="reg-choice"] .hz-detail { margin-top: 13px; }
+.t-haze .hz-timer { position: absolute; bottom: 149px; font-size: 20px; }
+.t-haze[data-screen="reg-choice"] .hz-controls { flex-direction: row; gap: 8px; }
+.t-haze[data-screen="reg-choice"] .hz-key { flex: 1; height: 118px; font-size: 20px; }
+.t-haze[data-screen="reg-choice"] .hz-signal .hz-plate { background-position: center 54px; background-repeat: no-repeat; }
+.t-haze[data-screen="reg-choice"] .hz-signal { --y: 335px; }
+.t-haze .hz-parting {
+  --x: 136px;
+  --y: 335px;
+  --angle: 90deg;
+  --pane: url("assets/parting.webp");
+}
+.t-haze .hz-parting .hz-ray i { scale: .58 1; }
+.t-haze[data-screen="lk-wait"] .hz-detail { margin-top: 13px; }
+.t-haze[data-screen="reg-pass"] .hz-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+}
+.t-haze[data-screen="reg-pass"] .hz-name { order: -1; }
+.t-haze[data-screen="ud-exit-idle"] .hz-shutter .hz-plate { opacity: .78; }
+.t-haze[data-fam="closed"] .hz-title { margin-top: 55px; }
+.t-haze[data-screen="ud-exit-idle"] .hz-title { margin-top: 21px; }
+.t-haze[data-screen="ud-exit-idle"] .hz-detail { font-size: 30px; }
+.t-haze[data-screen="call-unknown"] .hz-detail { margin-top: 13px; }
+
+/* 手機證面：把長虹玻璃放到證的兩邊，掃描區用不透光的白色。 */
+.t-haze.ht-pass { border-radius: 26px; font-size: 20px; }
+.t-haze.ht-pass .hz-glass { overflow: clip; }
+.t-haze.ht-pass .hz-plate { background-size: 100% 100%; }
+.t-haze.ht-pass .hz-ray { left: calc(var(--x) * 1.25735 - 104px); top: calc(var(--y) * .94167 - 56px); }
+.t-haze.ht-pass:has(.hz-code) .hz-plate {
+  background-size: 100% 112%;
+  background-position: center bottom;
+}
+.t-haze.ht-pass .hz-card {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 22px 25px;
+  box-shadow: inset 0 0 0 1px #ffffffcf, inset 1px 1px 2px 1px #fff9, inset 0 -4px 3px #4054763b;
+}
+.t-haze .hz-card header,
+.t-haze .hz-card footer, .t-haze .hz-card footer span {
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+  font-size: 20px;
+  font-weight: 550;
+}
+.t-haze .hz-card .ht-i { font-size: 22px; margin-right: 5px; }
+.t-haze .hz-card h1 {
+  font-weight: 456;
+  font-size: 45px;
+  line-height: 1.1;
+  letter-spacing: -.026em;
+  margin: 13px 0 5px;
+}
+.t-haze .hz-card p { font-size: 20px; line-height: 1.25; }
+.t-haze .hz-card strong { font-weight: 620; margin-right: 5px; }
+.t-haze .hz-code {
+  position: absolute;
+  top: 152px;
+  left: 55px;
+  width: 232px;
+  height: 232px;
+  padding: 8px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px #fff, 0 0 0 5px #ffffff55, 0 7px 14px #2c465f29;
+}
+.t-haze .hz-code svg { display: block; width: 100%; height: 100%; }
+.t-haze .hz-card footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 51px;
+  justify-content: space-between;
+  background: #f3f8fcdc;
+  padding: 0 25px 3px 16px;
+  box-shadow: inset 0 1px 1px white, inset 0 -3px 2px #6a849a3b;
+}
+.t-haze.ht-pass[data-state="in"] .hz-card h1 { font-size: 64px; margin-top: 96px; }
+.t-haze.ht-pass[data-state="in"] .hz-card p { margin-top: 13px; }
+.t-haze.ht-pass[data-state="preparing"] .hz-card h1 { margin-top: 55px; }
+.t-haze.ht-pass[data-state="soon"] .hz-plate { opacity: .78; }
+
+/* ───── 旅宿換成英文、日文 ─────
+ * 標題照寬度放大：這裡寫上限，theme.js 再縮到最長那行剛好滿版。英文一律橫排。 */
+.t-haze .hz-row { display: block; width: max-content; white-space: nowrap; }
+.t-haze .hz-phrase { display: inline-block; }
+/* 外語的字疊在看不見的中文上，版面由中文撐開。字比中文短就置中，比中文長就從中文的起點往右寫。 */
+.t-haze .hz-over { display: grid; align-items: baseline; white-space: nowrap; }
+.t-haze .hz-over::before { content: attr(data-base); grid-area: 1 / 1; visibility: hidden; font-feature-settings: normal; }
+.t-haze .hz-over b { grid-area: 1 / 1; display: flex; justify-content: safe center; width: 0; min-width: 100%; font-weight: inherit; }
+/* 圖示在上面或沒有圖示的鍵，字對著鍵的中線往兩邊長 */
+.t-haze[data-fam="main"] .hz-key .hz-over b, .t-haze[data-screen="visitor"] .hz-over b, .t-haze .hz-key > .hz-over:first-child b { justify-content: center; }
+.t-haze:lang(en) .hz-title { font-size: 64px; line-height: 1; letter-spacing: -.038em; }
+.t-haze:lang(en)[data-fam="main"] .hz-title { font-size: 54px; }
+.t-haze:lang(en) .hz-detail { line-height: 1.22; }
+.t-haze:lang(en) :is(.hz-back, .hz-qr) b, .t-haze:lang(en)[data-fam="main"] .hz-key b { font-size: 18px; letter-spacing: -.015em; }
+.t-haze:lang(en):is([data-screen="bell-sent"], [data-screen="call-sent"], [data-screen="reg-capture"]) .hz-back b { font-size: 16px; margin-left: -4px; }
+.t-haze:lang(ja) { font-family: "Geist", "HT Sans JP", "HT Sans TC", sans-serif; font-weight: 500; }
+.t-haze:lang(ja) .hz-title { font-size: 50px; font-weight: 400; line-height: 1.12; letter-spacing: -.02em; font-feature-settings: "palt"; }
+.t-haze:lang(ja) :is(.hz-key, .hz-detail, .hz-name, button) { font-weight: 500; }
+.t-haze:lang(ja) :is(.hz-key, .hz-detail, li) { font-feature-settings: "palt"; word-break: auto-phrase; }
+.t-haze:lang(ja)[data-fam="main"] .hz-title { font-size: 46px; }
+.t-haze:lang(ja)[data-fam="main"] .hz-key b { font-size: 19px; }
+/* 沒有網路時說明縮成一行，鏡頭窗口才跟中文一樣大 */
+.t-haze:is(:lang(en), :lang(ja))[data-screen="main-offline"] .hz-prompt .hz-detail { font-size: 16px; white-space: nowrap; }
+/* 刷臉放行仍是整片光中央的大字：英文兩個字疊成兩行 */
+.t-haze:is(:lang(en), :lang(ja))[data-screen="pass-face"] .hz-title { font-size: 114px; line-height: .9; }
+.t-haze:lang(ja):is([data-screen="pass-qr"], [data-screen="pass-visitor"]) .hz-title { font-size: 80px; }
+.t-haze:lang(ja):is([data-screen="pass-face"], [data-screen="pass-qr"], [data-screen="pass-visitor"]) .hz-row { margin-left: -.09em; }
+.t-haze:lang(en)[data-screen="reg-pass"] .hz-title { font-size: 80px; }
+.t-haze:is(:lang(en), :lang(ja)) .hz-guest { flex-wrap: wrap; }
+/* 失效的碼：小字說哪一張，大字說怎麼了 */
+.t-haze:is(:lang(en), :lang(ja)) .hz-reason { font-size: 72px; line-height: 1; }
+.t-haze:lang(ja) .hz-reason { font-size: 60px; font-weight: 400; letter-spacing: -.02em; font-feature-settings: "palt"; line-height: 1.12; }
+.t-haze .hz-reason .hz-row + .hz-row { margin: 0; font: inherit; letter-spacing: inherit; }
+.t-haze:is(:lang(en), :lang(ja)) .hz-reason .hz-row:first-child { font-size: 22px; font-weight: 500; letter-spacing: 0; line-height: 1.25; margin-bottom: 3px; }
+.t-haze:lang(en)[data-screen="reject-unknown"] .hz-reason .hz-row:first-child { font: inherit; letter-spacing: inherit; margin: 0; }
+.t-haze:is(:lang(en), :lang(ja))[data-screen="reject-wrongdoor"] .hz-detail { font-size: 25px; margin-top: 13px; }
+/* 日文的協助：標題字小，佔的高度照中文，三片玻璃才在同一個位置 */
+.t-haze:lang(ja):is([data-screen=help],[data-screen=lang]) .hz-title { height: calc(54px * 1.09); }
+.t-haze:lang(ja):is([data-screen=help],[data-screen=lang]) .hz-options span { text-orientation: upright; }   /* QR 要站著 */
+/* 英文的協助：三片直玻璃放倒成三階，字橫著讀，整條都能按 */
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options { grid-template-columns: 1fr; gap: 9px; margin-top: 24px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key { height: 78px; flex-direction: row; padding: 0 0 5px 21px; border-radius: 26px; margin: 0; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key::after { border-radius: 24px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(1) { margin-right: 26px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key:nth-child(2) { margin-right: 13px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key span { writing-mode: horizontal-tb; letter-spacing: 0; font-size: 22px; }
+.t-haze:lang(en):is([data-screen=help],[data-screen=lang]) .hz-options .hz-key .ht-i { font-size: 30px; }
+.t-haze:is(:lang(en), :lang(ja))[data-screen="reg-scan"] .hz-title { font-size: 46px; }
+.t-haze:is(:lang(en), :lang(ja))[data-screen="reg-scan"] .hz-detail { margin-top: 8px; }
+
+/* ───────── 待機：真黑（#000），只有必要的亮 ───────── */
+.t-haze[data-screen^="idle"] { background: #000; color: #a9bac9; }
+.t-haze[data-screen^="idle"] .hz-glass, .t-haze[data-screen^="idle"] .hz-grain { display: none; }
+.t-haze[data-screen^="idle"] .hz-clock {
+  background: url("assets/dawn.webp") -22px -178px / 272px 480px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 330;
+}
+
+/* 出口待機、暫停使用也會整天亮著，跟待機同一種畫法：底色真黑，只有字發光 */
+.t-haze:is([data-screen="exit-idle"],[data-screen="ud-idle"],[data-screen="ud-exit-idle"],[data-screen="ud-idle-hotel"]) { background: #000; color: #a9bac9; }
+.t-haze:is([data-screen="exit-idle"],[data-screen="ud-idle"],[data-screen="ud-exit-idle"],[data-screen="ud-idle-hotel"]) :is(.hz-glass,.hz-grain) { display: none; }
+.t-haze:is([data-screen="exit-idle"],[data-screen="ud-idle"],[data-screen="ud-exit-idle"],[data-screen="ud-idle-hotel"]) .hz-title { color: #e1e6ea; }
+/* 暫停使用只留一道光：橫的是關上；出口還能出去，光改成直的門縫 */
+.t-haze:is([data-screen^="ud-idle"],[data-screen="ud-exit-idle"])::after { content: ""; position: absolute; left: 0; right: 0; top: 310px; height: 5px; background: linear-gradient(90deg, #6f8da8 0, #ffd9ad 34%, #ff9d5c 66%, #6f8da8 100%); }
+.t-haze[data-screen="ud-exit-idle"]::after { left: auto; right: 34px; top: 210px; bottom: 0; width: 5px; height: auto; background: linear-gradient(#6f8da8 0, #ffd9ad 40%, #ff9d5c 100%); }
+
+/* 語言入口：一顆地球 */
+.t-haze button.hz-gear.hz-globe{right:auto;left:-13px}

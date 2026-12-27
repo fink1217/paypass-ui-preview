@@ -10,6 +10,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 h1 span, h2 span { display: block; white-space: nowrap; }
 [hidden] { display: none !important; }
+.only-m { display: none; } .pin, .foot { display: contents; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 24px; background: var(--ink); color: #fff; } .skip:focus { top: 16px; }
 
@@ -68,7 +69,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
 @media (max-width: 1199px) { .hero img { height: 94%; top: 5%; right: -4vw; } .hero .say p { max-width: 19em; } .look .say p { max-width: 11em; } .unit { left: 8%; } .pay img { left: -9vw; } .rule img { right: -22vw; } }
 
 /* 直式：字在上，門機在下 */
-@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
   :root { --pad: 24px; --xl: min(11.8vw, 88px); --l: min(9vw, 64px); --m: 17px; }
   header { height: 64px; } .logo svg:first-child { width: 48px; height: 24px; } .logo svg + svg { height: 18px; width: auto; }
   .wide { display: none; } .menu { display: block; }
@@ -89,3 +90,66 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
   footer { padding: 40px 24px 48px; } footer nav { gap: 0 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* ───────── 手機「一面牆」 ─────────
+   整頁是同一面牆的一鏡到底：畫面固定在後面（take.js 畫在 .wall），字在上面淡入淡出，全部跟著手指走。
+   三級字 24／16／13、字重 400，只有按鈕 500；靠左。--v 是畫面高，跟 take.js 的算法一樣，第一張圖交接時才不會跳 */
+@media (max-width: 599px) {
+  :root { --wall: #ecebe6; --night: #222423; --pad: 24px; --xl: 24px; --l: 24px; --m: 16px; --s: 13px; --sub: #555753; --soft: #c9c9c5; }
+  html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
+  h1, h2 { font-weight: 400; line-height: 1.42; letter-spacing: .02em; margin-left: 0; }
+  .only-m { display: block; }
+  .say p, .hero .say p, .look .say p, .last p { margin-top: 12px; max-width: 21.5em; font-size: var(--m); line-height: 1.75; } .say p span, .last p span { display: inline-block; }
+  .link, .say .link { margin-top: 16px; font-size: var(--m); text-decoration: none; }
+  .link::after, .faces p::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 2px 8px; border: solid currentColor; border-width: 1.2px 1.2px 0 0; transform: rotate(45deg); }
+
+  /* 膠囊按鈕：兩端正半圓，字的墨水剛好從左圓心開始、到右圓心結束，上下也對齊圓心。
+     --l0 --r0 是「跟」左邊、「聊」右邊到字框的空白，--dy 是墨水中心離字框中心多少（都是 em，量法見 算img/按鈕.mjs） */
+  .btn, .hero .say .btn, .last .btn { --l0: .037em; --r0: .061em; --dy: .0625em; display: inline-block; box-sizing: border-box; min-width: 0; height: 46px; margin: 0; padding: 0 calc(23px - var(--r0)) 0 calc(23px - var(--l0)); border-radius: 23px; background: var(--ink); color: #fff; font-size: var(--m); font-weight: 500; line-height: calc(46px - 2 * var(--dy)); letter-spacing: 0; text-align: left; white-space: nowrap; overflow: hidden; }
+
+  header { height: 72px; } .logo svg:first-child { width: 44px; height: 22px; } .logo svg + svg { height: 16px; width: auto; }
+  .wide { display: none; } .menu { display: block; font-size: var(--m); } .menu nav { background: var(--wall); border: 0; border-radius: 0; padding: 12px 0; }
+
+  /* 五屏。沒有 JS、或系統設了減少動態時就是這樣：照片各自待在自己那屏，上下緣都淡進牆的顏色 */
+  .hero, .photo, .look, .last { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; width: auto; height: auto; min-height: 100svh; max-height: none; margin: 0; padding: 0; background: none; border: 0; text-align: left; overflow: clip; }
+  main { background: var(--night); }
+  .pin { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; padding: 0 var(--pad) 20px; }
+  .photo .say, .hero .say, .pay .say, .rule .say, .look .say { position: relative; left: auto; top: auto; transform: none; margin: 0; padding: 0; max-width: none; }
+  .hero, .pay { --v: max(100lvh, 205vw); background: var(--wall); }
+  .rule { --v: max(100lvh, 166.7vw); } .last { --v: max(100lvh, 205vw); }
+  .hero img, .rule img, .last img { position: absolute; right: auto; bottom: auto; width: auto; height: calc(var(--v) * 1.14); max-width: none; }
+  .hero img { left: 50%; top: calc((100lvh - var(--v)) * .75 - var(--v) * .07); transform: translateX(-50%); }
+  .rule img { left: 50%; top: calc(var(--v) * -.07); transform: translateX(-50%); }
+  .last img { left: calc(var(--v) * -.042); top: calc(100lvh - var(--v) * 1.07); }
+  .hero picture { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .rule picture, .last picture { -webkit-mask: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
+  .hero picture, .rule picture, .last picture { position: absolute; inset: 0; display: block; overflow: hidden; }
+
+  .hero .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; } .hero .say p span:last-child { display: none; }
+  .trial { font-size: var(--s); color: var(--sub); }
+
+  .pay { background: linear-gradient(var(--wall) 68%, var(--night)); } .pay picture { display: none; } .pay .pin { justify-content: center; padding-bottom: 15svh; }
+
+  .rule, .look, .last, footer { color: #fff; } .rule .say p, .look .say p, .last p { color: #dcdcd9; }
+
+  /* 八套待機畫面：黑底，靠畫面自己的光從暗牆上浮出來。不加框、不加陰影 */
+  .look .pin { justify-content: space-between; padding: 64px 0 20px; } .look .say { padding: 0 var(--pad); } .unit { display: none; }
+  .faces { list-style: none; display: flex; gap: 20px; padding: 0 var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; } .faces::-webkit-scrollbar { display: none; }
+  .faces li { flex: none; width: min(62vw, calc((100svh - 372px) * .5667)); min-width: 160px; scroll-snap-align: start; } .faces a { display: block; text-decoration: none; }
+  .faces img { width: 100%; height: auto; transition: transform .24s cubic-bezier(.2, .7, .3, 1); } .faces .go img { transform: scale(1.045); } .faces p { margin-top: 6px; font-size: var(--s); line-height: 38px; color: var(--soft); }
+
+  .last .pin { padding-bottom: 56px; align-items: flex-start; } .last p { max-width: 13em; } .last .btn { margin-top: 28px; background: #fff; color: var(--ink); } .last nav { display: none; }
+
+  footer { position: relative; background: var(--night); color: var(--soft); padding: 56px var(--pad) 40px; font-size: var(--s); } footer .logo { color: #fff; } footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 24px 0 32px; } footer a { padding: 11.5px 0; }
+
+  /* 一鏡到底（take.js 加上 .take 之後）。每段的高＝停留多久＋一個螢幕，往上疊一個螢幕，前後兩段的字才接得上 */
+  .take main, .take .hero, .take .pay, .take .rule, .take .last, .take footer { background: none; }
+  .wall, .grain { position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100lvh; pointer-events: none; }
+  .grain { background: url("img/take/grain.png") 0 0 / 48px; }
+  .take main, .take footer, .take header { z-index: 1; } .take header { z-index: 5; } .take main { position: relative; }
+  .take .hero, .take .photo, .take .look, .take .last { min-height: 0; height: calc((var(--stay) + 1) * 100lvh); display: block; overflow: visible; pointer-events: none; }
+  .take section + section { margin-top: -100lvh; }
+  .take .hero { --stay: .36; } .take .pay { --stay: .84; } .take .rule { --stay: .88; } .take .look { --stay: .89; } .take .last { --stay: .39; }
+  .take .pin { position: sticky; top: 0; height: 100dvh; min-height: 0; will-change: opacity, transform; } .take .on { pointer-events: auto; }
+  .take .rule picture, .take .last picture, .take.live .hero picture { display: none; } .take .hero picture { position: fixed; height: 100lvh; bottom: auto; -webkit-mask: none; mask: none; }
+}

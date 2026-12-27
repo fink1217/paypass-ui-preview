@@ -151,7 +151,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
 
   /* 八套待機畫面：黑底，靠畫面自己的光從暗牆上浮出來。不加框、不加陰影 */
   .look .pin { justify-content: space-between; padding: 64px 0 20px; } .look .say { padding: 0 var(--pad); } .unit { display: none; }
-  .faces { list-style: none; display: flex; gap: 20px; padding: 0 var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; } .faces::-webkit-scrollbar { display: none; }
+  .faces { list-style: none; display: flex; gap: 20px; padding: 0 var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; } .faces::-webkit-scrollbar { display: none; } .faces.by-hand { overflow: hidden; overscroll-behavior: auto; scroll-snap-type: none; }
   .faces li { flex: none; width: min(62vw, calc((100svh - var(--say, 198px) - 174px) * .5667)); min-width: 120px; scroll-snap-align: start; } .faces a { display: block; text-decoration: none; }
   .faces img { width: 100%; height: auto; transition: transform .24s cubic-bezier(.2, .7, .3, 1); } .faces .go img { transform: scale(1.045); } .faces p { margin-top: 6px; font-size: var(--s); line-height: 38px; color: var(--soft); }
 

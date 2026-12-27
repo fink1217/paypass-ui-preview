@@ -1,11 +1,12 @@
 /* 七頁（場地、機器、後台、使用方式、安全、洽詢、品牌）的手機版，全部在這一支，只管 599px 以下。
    跟主頁手機版同一面牆：白天暖白、入夜深灰，灰泥紋理固定在後面不動，內容從牆上滑過去。
+   間距只有三種：--near 標題和它的說明、--in 同一段裡的東西（標題到清單）、--off 段跟段之間。一種比一種大兩倍半以上，一眼看得出誰跟誰是一塊
    三級字 24／16／13、字重 400，只有按鈕 500；靠左；不用外框、卡片、分隔線、陰影。每屏最多一顆外框膠囊。
    段落記號（寫在 HTML）：fall＝圖後面的牆從白天落到晚上；dusk＝字在白天、下面入夜；dark＝已經是晚上；hand＝第一屏放手機 */
 .sw { display: contents; } .sw > source { display: none; }
 
 @media (max-width: 599px) {
-  :root { --wall: #ecebe6; --night: #222423; --pad: 24px; --xl: 24px; --l: 24px; --m: 16px; --s: 13px; --sub: #555753; --soft: #c9c9c5; --v: max(100lvh, 216.5vw); }
+  :root { --wall: #ecebe6; --night: #222423; --pad: 24px; --xl: 24px; --l: 24px; --m: 16px; --s: 13px; --sub: #555753; --soft: #c9c9c5; --near: 13px; --in: 34px; --off: 144px; --v: max(100lvh, 216.5vw); }
   html { scrollbar-width: none; scroll-padding-top: 0; background: var(--wall); } html::-webkit-scrollbar { display: none; }
   body { background: none; }
   body::before { content: ""; position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100lvh; background: url("img/wall/texture.webp") 50% 0 / cover; pointer-events: none; }
@@ -15,19 +16,19 @@
 
   h1, h2, .open h1, .sec h1 { font-size: 24px; font-weight: 400; line-height: 1.42; letter-spacing: .02em; margin-left: 0; }
   main p, .say p, .open .say p, .part .say p, .folds p, .steps p, .facts dd { max-width: 21.5em; font-size: 16px; line-height: 1.75; color: var(--sub); }
-  .say p, .open .say p { margin-top: 12px; }
+  .say p, .open .say p { margin-top: var(--near); }
   .part .say .cant, .note, main p.note { margin-top: 16px; padding: 0; border: 0; font-size: 13px; line-height: 1.75; max-width: 26em; }
 
   /* 入夜：同一套元件，只換字色 */
   .dark, .dark > *, .fall { --ink: #fff; --sub: #d6d6d2; color: #fff; }
-  .dark { background: var(--night); }
-  .fall { background: linear-gradient(var(--wall) 72px, var(--night) min(100vw, 48svh)); } .part.fall { padding-top: 56px; } .part.fall > .pic.tile { height: min(86vw, 40svh); min-height: 290px; }
+  .dark { background: var(--night); } .dusk + .dark, .fall + .dark { margin-top: -1px; }   /* 兩塊夜色疊 1px，中間才不會透出一條牆的顏色 */
+  .fall { background: linear-gradient(var(--wall) calc(var(--off) - 24px), var(--night) calc(var(--off) + min(80vw, 38svh))); } .part.fall { padding-top: var(--off); } .part.fall > .pic.tile { height: min(86vw, 40svh); min-height: 290px; }
   /* 入夜的漸層排在標題後面（不寫死位置），系統把字放大也不會讓標題掉進暗的地方；下面整片夜色是同一塊往下鋪的 */
   .dusk, .part.dusk, .part.one.dusk { display: flex; flex-direction: column; align-items: stretch; background: var(--wall); overflow: clip; } .dusk::before { content: ""; order: 1; flex: none; height: 400svh; margin-bottom: -383svh; background: linear-gradient(var(--wall), var(--night) 17svh); }
 
   /* 膠囊：跟主頁同一種。--l0 --r0 --dy 是頭尾兩個字的墨水離字框多遠，每顆自己量（算img/量墨.mjs） */
   .btn, .last .btn, .sec .btn { --l0: .037em; --r0: .061em; --dy: .0625em; display: block; box-sizing: border-box; width: max-content; min-width: 0; height: 46px; margin: 0; padding: 0 calc(23px - var(--r0)) 0 calc(23px - var(--l0)); border: 0; border-radius: 23px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; line-height: calc(46px - 2 * var(--dy)); letter-spacing: 0; white-space: nowrap; overflow: hidden; }
-  .say .link { --l0: .15em; --r0: .055em; --dy: .055em; display: block; box-sizing: border-box; width: max-content; height: 46px; margin: 24px 0 0; padding: 0 calc(22px - var(--r0)) 0 calc(22px - var(--l0)); border: 1px solid currentColor; border-radius: 23px; font-size: 16px; font-weight: 500; line-height: calc(44px - 2 * var(--dy)); letter-spacing: 0; white-space: nowrap; text-decoration: none; }
+  .say .link { --l0: .15em; --r0: .055em; --dy: .055em; display: block; box-sizing: border-box; width: max-content; height: 46px; margin: 28px 0 0; padding: 0 calc(22px - var(--r0)) 0 calc(22px - var(--l0)); border: 1px solid currentColor; border-radius: 23px; font-size: 16px; font-weight: 500; line-height: calc(44px - 2 * var(--dy)); letter-spacing: 0; white-space: nowrap; text-decoration: none; }
   .still .say .link { --l0: .025em; --r0: .045em; --dy: .0525em; }
 
   /* 頁首、選單 */
@@ -50,16 +51,18 @@
   .pic.tile, .pic.shot, .open .pic.hand, .open .pic.shot { -webkit-mask: linear-gradient(#000 74%, transparent 99%); mask: linear-gradient(#000 74%, transparent 99%); }
 
   /* 段落 */
-  .part, .part.flip { display: flex; flex-direction: column; align-items: stretch; padding: 72px 0 0; }
+  .part, .part.flip { display: flex; flex-direction: column; align-items: stretch; padding: var(--off) 0 0; }
   .part > .pic, .part.flip > .pic { order: 1; } .part > .say { order: 2; margin-top: 20px; padding: 0 var(--pad); }
-  .part.one { display: block; padding: 76px 0 0; } .part.one > .say { margin: 0; } .part.one > .say + *, .text h2 + *, .text h2 + p + .folds { margin-top: 24px; } .part.one > .note { margin-top: 20px; padding: 0 var(--pad); }
-  .text { max-width: none; margin: 0; padding: 76px var(--pad) 0; } .text h2 + p { margin-top: 12px; } .text h2 + p + .note { margin-top: 8px; } .text .note + .steps { margin-top: 28px; } .text .steps + .note { margin-top: 20px; } .dark > p { color: var(--sub); } .text .steps { margin-bottom: 0; } .text .steps + .folds { margin-top: 32px; }
+  .part.one { display: block; padding: var(--off) 0 0; } .part.one > .say { margin: 0; } .part.one > .say + *, .text h2 + *, .text h2 + p + .folds { margin-top: var(--in); } .part.one > .note { margin-top: 20px; padding: 0 var(--pad); }
+  .text { max-width: none; margin: 0; padding: var(--off) var(--pad) 0; } .text h2 + p { margin-top: var(--near); }
+  .open + .part, .open + .part.one, .open + .part.dusk, .open + .text { padding-top: calc(var(--off) - 28px); }   /* 第一屏底下已經空了 28 */ .text h2 + p + .note { margin-top: 8px; } .text .note + .steps { margin-top: 28px; } .text .steps + .note { margin-top: 20px; } .dark > p { color: var(--sub); } .text .steps { margin-bottom: 0; } .text .steps + .folds { margin-top: 32px; }
 
   /* 一次看一個，左右滑 */
   .track, .steps, .idle, .says, .marks, .inks, .reels { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; }
   .track::-webkit-scrollbar, .steps::-webkit-scrollbar, .idle::-webkit-scrollbar, .says::-webkit-scrollbar, .marks::-webkit-scrollbar, .inks::-webkit-scrollbar, .reels::-webkit-scrollbar { display: none; }
   .steps, .idle, .says, .marks, .reels { gap: 20px; padding: 0 var(--pad); } .text .steps { margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
   .steps > *, .idle > *, .says > *, .marks > *, .inks > *, .reels > * { flex: none; scroll-snap-align: start; }
+  .by-hand.by-hand { overflow: hidden; overscroll-behavior: auto; scroll-snap-type: none; }   /* 左右滑由 swipe.js 接手。overscroll-behavior 不能留著：Chrome 上它連斜著往上捲都會擋掉 */
   /* 步驟只有標題：直的排好，一眼看完，不用滑 */
   .steps { display: block; overflow: visible; padding: 0 var(--pad); } .steps li { display: flex; align-items: baseline; gap: 20px; padding: 8px 0; } .steps li::before { flex: none; width: .7em; margin: 0; font-size: 16px; line-height: 1.75; color: var(--sub); } .steps b { font-weight: 400; line-height: 1.75; }
 
@@ -72,8 +75,8 @@
   .facts .shut { display: none; }
   /* 詳細說明：標題、目錄、一組一組點開 */
   .need::after { content: ""; display: block; height: 30svh; margin-top: 40px; background: linear-gradient(var(--wall), var(--night)); }   /* 洽詢頁沒有收尾那段，從牆落到頁尾的夜色 */
-  .doc { padding-top: 120px; } .doc h1 { font-size: 24px; line-height: 1.42; } .jump { grid-template-columns: 1fr 1fr; margin-top: 20px; } .jump a { font-size: 16px; } .text.group { padding-top: 56px; } .text.group > h2 + .folds { margin-top: 12px; }
-  #rules .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 24px; } #rules .terms div { padding: 0; }
+  .doc { padding-top: 120px; } .doc h1 { font-size: 24px; line-height: 1.42; } .jump { grid-template-columns: 1fr 1fr; margin-top: 20px; } .jump a { font-size: 16px; } .text.group { padding-top: 89px; } .text.group > h2 + .folds { margin-top: var(--near); }
+  #rules .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 21px 24px; margin-top: var(--in); } #rules .terms div { padding: 0; }
   #not-yet h3 { position: relative; z-index: 1; margin: 28px 0 4px; padding: 0 var(--pad); font-size: 13px; font-weight: 400; line-height: 1.75; color: var(--sub); }
   .folds { interpolate-size: allow-keywords; } .folds details::details-content { height: 0; overflow: clip; transition: height .24s, content-visibility .24s allow-discrete; } .folds details[open]::details-content { height: auto; }
 
@@ -84,7 +87,7 @@
   .track { scroll-padding-left: 0; } .track > .part, .track > .part[hidden] { display: flex !important; flex: none; width: 100vw; padding-top: 12px; scroll-snap-align: start; scroll-snap-stop: always; }
 
   /* 門口機器：八套待機、貼近看螢幕 */
-  .faces.dusk { padding-top: 96px; } .faces .say { display: contents; } .faces .say > *, .faces .idle { order: 0; margin-left: var(--pad); margin-right: var(--pad); position: relative; z-index: 1; } .faces fieldset, .faces .pic { display: none; }
+  .faces .say { display: contents; } .faces .say > *, .faces .idle { order: 0; margin-left: var(--pad); margin-right: var(--pad); position: relative; z-index: 1; } .faces fieldset, .faces .pic { display: none; }
   .faces .idle { order: 2; margin: 0; } .faces .say .cant, .faces .say .link { order: 3; } .faces .say .cant { margin-top: 12px; color: #d6d6d2; } .faces .say .link { color: #fff; }
   .idle { list-style: none; } .idle li { width: min(62vw, calc((100svh - 372px) * .5667)); min-width: 160px; } .idle a { display: block; text-decoration: none; } .idle img { width: 100%; height: auto; }
   .idle p, .faces .idle p { margin: 6px 0 0; font-size: 13px; line-height: 38px; color: var(--soft); }
@@ -95,7 +98,8 @@
      圖的高度＝一屏扣掉字，字變大時往下長，不會被切 */
   .still { --step: 86vw; --top: 56px; --h: max(94vw, calc(100svh - var(--top) - 300px)); position: relative; padding-top: var(--top); }
   .still.fall { background: linear-gradient(var(--wall) 72px, var(--night) calc(var(--top) + var(--h) * .86)); }
-  .still.dark { --top: 32px; } .still.live { --step: 84vw; }
+  .still.dark { --top: 110px; --h: max(94vw, calc(100svh - 332px)); }   /* 圖的上緣自己就化開 34px，加起來是一個 --off */
+  .still.live { --step: 84vw; }
   .run { position: relative; z-index: 1; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: calc(100vw - var(--step)); } .run::-webkit-scrollbar { display: none; }
   .pair { display: contents; } .run section, .run section.part { flex: none; display: block; width: var(--step); padding: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; }
   .run .pic.tile, .run .pic.shot, .run .says picture { display: block; position: relative; height: var(--h); min-height: 0; }
@@ -106,7 +110,7 @@
   .lens img { opacity: 0; mix-blend-mode: plus-lighter; } .live .run :is(.pic, .says picture) { visibility: hidden; }
   /* 四種結果共用一句標題：標題停在左邊，只有小字換 */
   .run > section.tell { width: calc(var(--step) * 4); scroll-snap-align: none; } .tell .part.one { padding: 0; } .tell .says { order: 1; margin: 0 !important; padding: 0; gap: 0; overflow: visible; } .tell .says li { width: var(--step); scroll-snap-stop: always; }
-  .tell .says p { margin: 20px 0 0; padding-left: var(--pad); font-size: 13px; line-height: 23px; color: var(--sub); } .run .tell .part > .say { position: sticky; left: 0; box-sizing: border-box; width: var(--step); padding-top: 4px; } .dark .run > section.part > .say { padding-top: 47px; }
+  .tell .says p { margin: var(--near) 0 0; padding-left: var(--pad); font-size: 13px; line-height: 23px; color: var(--sub); } .run .tell .part > .say { position: sticky; left: 0; box-sizing: border-box; width: var(--step); padding-top: 21px; } .dark .run > section.part > .say { padding-top: 57px; }
   .faces .go { display: none !important; } .faces a.only-m { display: block; }
 
   /* 後台：最後兩行小字 */
@@ -132,9 +136,10 @@
   .get { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 32px; margin-top: 16px; padding: 0 var(--pad); max-width: none !important; } .get span { grid-column: 1 / 3; font-size: 13px; color: var(--soft); } .get .link { margin: 0; font-size: 13px; color: #fff; text-underline-offset: 6px; }
 
   /* 收尾：走到晚上，光從門邊漏到牆上（跟主頁同一張） */
-  .last { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: max(58svh, 440px); padding: 0 var(--pad) 48px; border: 0; text-align: left; color: #fff; overflow: clip; background: linear-gradient(var(--wall) 40px, var(--night) calc(40px + 18svh)); }
+  .last { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; --lift: calc(var(--off) - 34px); margin-top: -1px; min-height: calc(max(58svh, 440px) + var(--lift)); padding: 0 var(--pad) 48px; border: 0; text-align: left; color: #fff; overflow: clip; background: linear-gradient(var(--wall) 64px, var(--night) calc(64px + 18svh)); }
+  .still.dark + .last { --lift: 0px; }   /* 左右滑那段自己底下已經空了 */
   .dark ~ .last, .dusk ~ .last, .fall ~ .last { background: var(--night); }
-  .last::before { content: ""; position: absolute; inset: 0; background: url("img/take/110.webp") calc(var(--v) * -.19) calc(100% + var(--v) * .12) / auto calc(var(--v) * 1.14) no-repeat; filter: brightness(.78); -webkit-mask: linear-gradient(transparent 3%, #000 28%, #000 82%, transparent); mask: linear-gradient(transparent 3%, #000 28%, #000 82%, transparent); }
+  .last::before { content: ""; position: absolute; inset: var(--lift) 0 0; background: url("img/take/110.webp") calc(var(--v) * -.19) calc(100% + var(--v) * .12) / auto calc(var(--v) * 1.14) no-repeat; filter: brightness(.78); -webkit-mask: linear-gradient(transparent 3%, #000 28%, #000 82%, transparent); mask: linear-gradient(transparent 3%, #000 28%, #000 82%, transparent); }
   .last p { margin-top: 12px; max-width: 13em; color: #dcdcd9; } .last p span { display: inline-block; } .last .btn { margin-top: 28px; background: #fff; color: #1a1b1a; }
-  footer { position: relative; z-index: 1; background: var(--night); color: var(--soft); padding: 56px var(--pad) 40px; font-size: 13px; } footer .logo { color: #fff; } footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 24px 0 32px; } footer a { padding: 12px 0; } footer [aria-current] { color: #fff; }
+  footer { position: relative; z-index: 1; margin-top: -1px; background: var(--night); color: var(--soft); padding: 56px var(--pad) 40px; font-size: 13px; } footer .logo { color: #fff; } footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 24px 0 32px; } footer a { padding: 12px 0; } footer [aria-current] { color: #fff; }
 }

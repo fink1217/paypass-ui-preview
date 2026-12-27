@@ -26,7 +26,10 @@ header { z-index: 5; }
 .looks { position: absolute; left: 50%; top: calc(72px + var(--h) + 34px); display: flex; transform: translateX(-50%); }
 .looks label { position: relative; flex: none; padding: 0 10px; min-width: 44px; line-height: 44px; font-size: var(--s); text-align: center; color: var(--sub); white-space: nowrap; cursor: pointer; } .looks input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .looks b { font-weight: 400; text-underline-offset: 8px; } .looks label:hover, .looks label:has(:checked) { color: var(--ink); } .looks :checked ~ b { text-decoration: underline; text-decoration-thickness: 1.5px; } .looks label:has(:focus-visible) { outline: 3px solid var(--ink); border-radius: 4px; }
-main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 82px); display: flex; justify-content: center; align-items: baseline; gap: 1em; font-size: var(--s); line-height: 26px; color: var(--ink); white-space: nowrap; } .now i { font-style: normal; font-size: 14px; color: var(--sub); }
+main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 82px); display: flex; justify-content: center; align-items: baseline; gap: 1em; font-size: var(--s); line-height: 26px; color: var(--ink); white-space: nowrap; }  .now small { margin-left: -.4em; font-size: calc(14px * var(--k, 1)); color: var(--sub); } .now small[hidden] { display: none; }
+/* 右邊直接寫下一個是什麼，按了就過去；上下多出來的是按得到的範圍 */
+.now button { position: relative; margin: -9px 0; padding: 0 14px 0 0; border: 0; background: none; font: inherit; font-size: var(--s); line-height: 44px; color: var(--sub); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .now button:hover { color: var(--ink); } .now button:focus-visible { outline: 3px solid var(--ink); border-radius: 4px; }
+.now button::after { content: ""; position: absolute; right: 2px; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 1.3px 1.3px 0 0; transform: translateY(-50%) rotate(45deg); }
 /* 上一個、下一個：一條細線折一下，按得到的範圍 44px */
 .step { position: absolute; z-index: 1; top: calc(72px + var(--h) * .5); left: calc(50% + var(--dir) * (var(--h) * .237 + 48px) - 22px); width: 44px; height: 44px; --dir: 1; color: #767a76; transition: color .18s; } .step.back { --dir: -1; } .step:hover { color: var(--ink); }
 .step::before { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translate(calc(-50% - var(--dir) * 3px), -50%) rotate(calc(135deg - var(--dir) * 90deg)); }
@@ -42,7 +45,17 @@ main .now { position: absolute; left: 0; right: 0; top: calc(72px + var(--h) + 8
 /* 膠囊按鈕：半徑＝高的一半；看得見的筆畫（不是字框）到兩端圓心一樣遠、上下置中。--a、--z 是頭尾兩個字自帶的空隙，--y 是筆畫要往上移多少（src/pill.py 量實際畫面校過） */
 main .btn { --t: 56px; --d: 12px; --a: .0288em; --z: .0651em; --y: .5px; min-width: 0; margin-inline: auto; height: var(--t); padding: 0 calc(var(--t) / 2 + var(--d) - var(--z)) 0 calc(var(--t) / 2 + var(--d) - var(--a)); border-radius: calc(var(--t) / 2); line-height: var(--t); white-space: nowrap; }
 main .btn span { display: block; position: relative; top: calc(-1 * var(--y)); }
-html:not(.js) :is(.looks, .hand, .step) { visibility: hidden; }
+/* 一進來的提醒：圓點在螢幕上點一下、再往旁邊滑；白色那條在燈圈下面的空黑玻璃上，什麼都沒蓋到。.new 拿掉就收 */
+.tip { position: absolute; left: 50%; top: 83.9%; height: 36px; padding: 0 18px; border: 0; border-radius: 18px; background: #fff; color: #1a1b1a; font: inherit; font-size: 14px; line-height: 36px; white-space: nowrap; cursor: pointer; transform: translate(-50%, calc(-50% + 6px)); opacity: 0; transition: opacity .2s, transform .2s; -webkit-tap-highlight-color: transparent; }
+.new .tip { opacity: 1; transform: translate(-50%, -50%); transition: opacity .5s .5s, transform .5s .5s cubic-bezier(.2, .7, .3, 1); } .tip:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.tap { position: absolute; left: 50%; top: 55%; width: 10.4%; aspect-ratio: 1; margin: -5.2% 0 0 -5.2%; border-radius: 50%; background: #ffffff4d; box-shadow: 0 0 0 1.5px #ffffffd9, 0 2px 14px #0006; opacity: 0; pointer-events: none; }
+.new .tap { animation: tap 4.6s 1s infinite both; }
+@keyframes tap {
+  0% { opacity: 0; transform: scale(1.25); } 8% { opacity: 1; transform: none; } 14% { transform: scale(.78); background-color: #ffffffa6; } 21% { opacity: 1; transform: none; background-color: #ffffff4d; } 30% { opacity: 0; transform: none; }
+  40% { opacity: 0; transform: translateX(105%); } 48% { opacity: 1; transform: translateX(105%) scale(.88); animation-timing-function: cubic-bezier(.45, 0, .2, 1); } 68% { opacity: 1; transform: translateX(-105%) scale(.88); } 77%, 100% { opacity: 0; transform: translateX(-105%); }
+}
+@media (prefers-reduced-motion: reduce) { .new .tap { animation: none; opacity: 1; } }
+html:not(.js) :is(.looks, .hand, .step, .now button, .tip) { visibility: hidden; }
 
 /* 沒有 JS：八套各一張 */
 .still { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px clamp(24px, 3.6vw, 64px); } .still img { width: 100%; height: auto; aspect-ratio: 17/30; } .still p { margin-top: 14px; font-size: var(--s); color: var(--sub); }
@@ -57,7 +70,7 @@ html:not(.js) :is(.looks, .hand, .step) { visibility: hidden; }
   body { --head: 88px; --foot: 104px; --end: 2.615; --w: min((100svh - var(--head) - var(--foot) - 20px) / (.88 + var(--end)), 60vw); --top: calc(var(--head) + var(--w) * .88); }
   .unit { top: calc(var(--top) - var(--w) * 1.449); width: calc(var(--w) / .36); height: auto; }
   .under { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) 12px; display: flex; flex-direction: column; }
-  main .now { position: static; order: 0; justify-content: space-between; gap: 0 16px; font-size: 24px; line-height: 34px; } .now i { font-size: 13px; }
+  main .now { position: static; order: 0; justify-content: space-between; gap: 0 16px; font-size: calc(24px * var(--k, 1)); line-height: 34px; } .now small { margin: 0 auto 0 -8px; } .now button { margin-block: -5px; font-size: calc(15px * var(--k, 1)); }
   .looks { position: static; order: 1; transform: none; margin: 4px calc(-1 * var(--pad)) 0; padding: 0 calc(var(--pad) - 10px); overflow-x: auto; scrollbar-width: none; } .looks::-webkit-scrollbar { display: none; } .looks label { font-size: 16px; }
   /* 手機只看機器；拖手機過去刷是電腦版才有。標題、箭頭留給讀螢幕的人 */
   .hand { display: none; }
@@ -67,4 +80,10 @@ html:not(.js) :is(.looks, .hand, .step) { visibility: hidden; }
 @media (hover: none) { main .btn:hover { background: var(--ink); } }
 @media (max-width: 599px) {
   body { --head: 64px; } .try { margin-top: 0; background: none; }   /* 牆的紋理在 phone.css */
+}
+/* 電腦：跟其他頁同一面牆、標題在左邊，跟機器、手機同一條水平線，下面先是現在哪個畫面，再來換場地（順序跟手機一樣） */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .try { margin-top: 0; --s: 16px; --y0: 88px; --h: min(74svh, 100svh - 232px, 940px); } .unit { top: calc(var(--y0) - var(--u) * .1228); } .step { top: calc(var(--y0) + var(--h) * .5); }
+  .try .say { top: calc(var(--y0) + var(--h) * .5); } .try .say h1 { font-size: var(--l); } .hand { top: calc(var(--y0) + var(--h) * .5 + 32px); }
+  main .now { top: calc(var(--y0) + var(--h) + 24px); max-width: none; font-size: 22px; line-height: 34px; } .now button { margin-block: -5px; } .looks { top: calc(var(--y0) + var(--h) + 66px); }
 }

@@ -15,7 +15,7 @@
     help: '需要協助', visitor: '還沒有通行碼', 'bell-room': '按門鈴選戶', 'bell-sent': '門鈴響了', 'call-sent': '正在通知', 'call-accepted': '有人收到了', 'call-noanswer': '還沒有人接', 'call-unknown': '不確定送到沒',
     pin: '輸入密碼', 'pin-unit': '先輸入戶號', 'pin-error': '密碼不對', 'pin-cooldown': '密碼先暫停', 'lk-locked': '輸錯太多次', 'exit-idle': '出口待機', 'exit-pass': '出門', 'exit-overtime': '超過時間出門',
     'idle-offline': '沒有網路', 'main-offline': '沒網路時有人來', 'ud-idle-hotel': '暫停使用', 'ud-na': '還沒開放', 'ud-exit-idle': '出口暫停使用',
-    'main-aligned': '正在辨識', 'main-unrec': '沒認出來', 'pass-face': '刷臉進門', 'reject-face': '這扇門沒開通', 'reg-scan': '登記臉部，先掃碼', 'reg-choice': '要不要登記', 'reg-capture': '登記臉部中', 'reg-pass': '登記好了'
+    'main-aligned': '正在辨識', 'main-unrec': '沒認出來', 'pass-face': '刷臉進門', 'reject-face': '這扇門沒開通', 'reg-scan': '登記前先掃碼', 'reg-choice': '要不要登記', 'reg-capture': '登記臉部中', 'reg-pass': '登記好了'
   };
   const ORDER = Object.keys(NAME), FACE = ORDER.indexOf('main-aligned'), ADMIN = { 'admin-verify': '管理員密碼', 'admin-settings': '設定', brightness: '螢幕亮度' };
   /** 幾秒後自己去哪裡，跟門機引擎同一張表；沒寫的就一直停著 */
@@ -37,8 +37,10 @@
   const shot = (i, n = 0) => `screens/shots/${look.value}/${lang === 'zh' ? '' : lang + '/'}${i}${n ? '-' + n : ''}.webp`;
 
   /* ───────── 機器下面那行字：現在是哪個畫面 ───────── */
-  const [say, hint] = $('.now').children, HINT = hint.textContent, row = $('.looks');
-  function caption(i = id) { say.textContent = NAME[i] || ADMIN[i]; hint.textContent = ORDER.indexOf(i) >= FACE ? '選配' : HINT; status.textContent = `${look.dataset.place}，${say.textContent}`; }
+  const now = $('.now'), [say, extra, more] = now.children, row = $('.looks');
+  /** 名字長或系統字放大時，整行等比縮到放得下；行高不變，機器不會跟著跳 */
+  function snug() { now.style.setProperty('--k', 1); const w = [say, extra, more].reduce((n, e) => n + e.getBoundingClientRect().width, 0), room = now.clientWidth - 32; if (w > room) now.style.setProperty('--k', (room / w * .99).toFixed(3)); }
+  function caption(i = id) { say.textContent = NAME[i] || ADMIN[i]; extra.hidden = ORDER.indexOf(i) < FACE; more.textContent = '下一個：' + NAME[beside(1)]; snug(); status.textContent = `${look.dataset.place}，${say.textContent}`; }
 
   /* ───────── 螢幕裡兩層：圖在下、動作在上，各有兩格輪流用。按鍵另外一層 ───────── */
   const reel = put('div', { className: 'reel' }), keys = put('div', { className: 'keys' }), layer = (el) => { el.className = 'pane'; reel.append(el); return el; };
@@ -146,7 +148,7 @@
   lcd.addEventListener('touchmove', (e) => { if (slid && e.cancelable) e.preventDefault(); }, { passive: false });   // 自己接手，瀏覽器才不會當成滑行、把放手後的第一下點擊吃掉
   const near = () => { if (/^idle/.test(id)) { held = false; go(id === 'idle-offline' ? 'main-offline' : 'main-search'); } };
   lcd.addEventListener('click', (e) => { if (eat) { eat = false; e.stopPropagation(); e.preventDefault(); return; } if (!e.target.closest('.keys button')) near(); }, true);   // 滑過不算按；待機時碰哪裡都會亮
-  all('.step').forEach((b) => b.addEventListener('click', () => step(+b.value)));
+  all('.step').forEach((b) => b.addEventListener('click', () => step(+b.value))); more.addEventListener('click', () => step(1));
   addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT)$/.test(e.target.tagName) || !/^Arrow(Left|Right)$/.test(e.key) || e.repeat) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); });
   lcd.tabIndex = 0; lcd.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === lcd) { e.preventDefault(); near(); } });
 
@@ -197,18 +199,17 @@
   cases.forEach((c) => c.addEventListener('change', () => choose(c.value)));
 
   /* 機器下面那幾行有多高，機器就讓出多高：系統字放大時縮的是機器，字不會疊在一起 */
-  const fit = () => { document.body.style.setProperty('--foot', foot.offsetHeight + 'px'); wired = ''; wire(); }; new ResizeObserver(fit).observe(foot); addEventListener('resize', fit);
+  const fit = () => { document.body.style.setProperty('--foot', foot.offsetHeight + 'px'); wired = ''; wire(); snug(); }; new ResizeObserver(fit).observe(foot); addEventListener('resize', fit);
 
-  /* ───────── 開場：先待機，再自己亮起來，然後輕輕帶一下讓人知道可以滑 ───────── */
-  let touched = false;
-  ['pointerdown', 'keydown'].forEach((n) => addEventListener(n, () => { touched = true; }, true));
+  /* ───────── 開場：停在待機等人來碰。提醒亮著，一開始操作就收掉，這一趟不再出現 ───────── */
+  const tip = $('.tip'), unit = $('.unit');
+  const begun = () => { if (!unit.classList.contains('new')) return; unit.classList.remove('new'); setTimeout(() => tip.remove(), 400); removeEventListener('keydown', key0, true); };
+  const key0 = (e) => { if (/^(Arrow(Left|Right)|Enter| )$/.test(e.key)) begun(); };
+  $('.stage').addEventListener('pointerdown', begun, true); addEventListener('keydown', key0, true); tip.addEventListener('click', near);
   choose('ok');
   (async () => {
-    look.checked = true; const direct = asked(); held = !!direct; if (calm.matches && !direct) here = id = 'main-search'; caption(); fit(); show('instant');
-    fill(pics[0], id).el.style.opacity = 1; await Promise.all([load(look.value), pics[0].shown]); if (turn) return; await change(0, 0, '');
-    if (calm.matches) return;
-    await wait(1700); if (!direct && !touched && id === 'idle-hotel') { go('main-search'); await wait(1900); }
-    if (!touched && !slid) ease([{ transform: 'none' }, { transform: `translate3d(${wide() * -.09}px,0,0)`, offset: .4 }, { transform: 'none' }], 900);
+    look.checked = true; held = true; caption(); fit(); show('instant'); unit.classList.add('new');
+    fill(pics[0], id).el.style.opacity = 1; await Promise.all([load(look.value), pics[0].shown]); if (!turn) await change(0, 0, '');
   })();
-  window.HTTry = { ORDER, NAME, go, get id() { return id; }, get n() { return typed.length; }, get lang() { return lang; }, get theme() { return look.value; }, get list() { return list(); }, get film() { const v = films[0]; return v.style.opacity === '1' ? v : null; }, get moving() { return slid; }, get ready() { return !slid && !!pics[0].src; } };   // 給檢查程式看
+  window.HTTry = { ORDER, NAME, go, caption, get id() { return id; }, get n() { return typed.length; }, get lang() { return lang; }, get theme() { return look.value; }, get list() { return list(); }, get film() { const v = films[0]; return v.style.opacity === '1' ? v : null; }, get moving() { return slid; }, get ready() { return !slid && !!pics[0].src; } };   // 給檢查程式看
 })();

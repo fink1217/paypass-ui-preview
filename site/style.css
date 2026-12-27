@@ -162,28 +162,28 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
 @media (max-width: 599px) { html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; } }
 
 /* ───────── 電腦：同一面牆、同一段路、同樣五段話，只有取景是橫的 ─────────
-   產品在右、字固定在左下同一個位置；八套畫面一樣左右滑，只是一次看得到比較多 */
+   跟手機一樣的只有內容、順序和動作，構圖是電腦自己的：字大、固定在左邊中間，跟右邊的產品同一條水平線；五段都在同一個位置，捲動時只有右邊在變 */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  :root { --pad: clamp(48px, 6.6vw, 128px); --xl: clamp(36px, min(3.3vw, 6.2svh), 64px); --l: var(--xl); --m: clamp(16px, 1.2vw, 20px); --s: 14px; --low: clamp(48px, 10svh, 112px); }
-  h1, h2 { line-height: 1.38; } .say p, .hero .say p, .look .say p, .last p { margin-top: 16px; }
+  :root { --pad: clamp(48px, 6.6vw, 128px); --xl: clamp(52px, min(5.2vw, 10.4svh), 104px); --l: clamp(42px, min(3.9vw, 7.8svh), 76px); --m: clamp(17px, 1.3vw, 22px); --s: 15px; --eye: 44px; }   /* --eye 頁首佔掉的一半，字和產品都置中在剩下的地方 */
+  h1, h2 { font-weight: 500; line-height: 1.26; letter-spacing: .01em; margin-left: -.04em; } .say p, .hero .say p, .look .say p, .last p { margin-top: 21px; }
   header { height: 88px; } .logo svg:first-child { width: 60px; height: 30px; } .logo svg + svg { height: 22px; }
   .wide { display: flex; font-size: 16px; } .menu { display: none; }
-  .pin { padding: 0 var(--pad) var(--low); } .last .pin { padding-bottom: var(--low); }
+  .pin, .pay .pin, .last .pin { justify-content: center; padding: var(--eye) var(--pad) 0; }
   .hero .foot { flex-direction: row-reverse; justify-content: flex-end; gap: 24px; margin-top: 34px; } .say .link, .last .btn { margin-top: 34px; }
   .btn:hover { background: #3a3c3a; } .last .btn:hover { background: #dededa; } .say .link:hover { background: #ffffff14; } .pay .say .link:hover { background: #0000000d; }
 
   /* 照片只有兩種時候看得到：第一張圖還沒交接給 take.js、或系統設了減少動態。位置算法跟 take.js 一樣 */
   .hero, .pay, .rule, .last { --v: max(100lvh, 52.64vw); --at: .72; } .last { --at: .75; }
   .hero img, .pay img, .rule img, .last img { position: absolute; right: auto; bottom: auto; width: auto; max-width: none; height: calc(var(--v) * 1.12); top: calc((100lvh - var(--v)) * .5 - var(--v) * .06); left: calc((100% - var(--v) * 1.9) * var(--at) + var(--v) * .95); transform: translateX(-50%); }
-  .pay picture { position: absolute; inset: 0; display: block; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); } .pay .pin { justify-content: flex-end; padding-bottom: var(--low); }
+  .pay picture { position: absolute; inset: 0; display: block; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
   .take .pay picture { display: none; }
 
-  /* 八套待機：跟手機一樣上面是畫面、下面是字，左緣對齊字，右邊出血 */
-  .look .pin { justify-content: flex-end; gap: clamp(28px, 5svh, 55px); padding: 0 0 var(--low); }
-  .faces { gap: clamp(20px, 1.9vw, 34px); padding: 0 var(--pad); scroll-padding-left: var(--pad); cursor: grab; } .faces.held { cursor: grabbing; scroll-snap-type: none; } .faces.held a { pointer-events: none; }
-  .faces li { width: min(21vw, calc((100svh - var(--say, 230px) - var(--low) - 146px) * .5667)); } .faces a { -webkit-user-drag: none; user-select: none; } .faces img { -webkit-user-drag: none; }
+  /* 八套待機：字還是在左邊那個位置，右邊換成一排畫面，往右出血、可以拖 */
+  .look .pin { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; padding: var(--eye) 0 0; }
+  .faces { --side: 34px; grid-area: 1 / 2; gap: clamp(20px, 1.9vw, 34px); padding: 0 var(--pad) 0 var(--side); scroll-padding-left: var(--side); cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 var(--side)); mask: linear-gradient(90deg, transparent, #000 var(--side)); } .faces.held { cursor: grabbing; scroll-snap-type: none; } .faces.held a { pointer-events: none; }
+  .faces li { width: min(20vw, 34svh); } .faces a { -webkit-user-drag: none; user-select: none; } .faces img { -webkit-user-drag: none; }
   .faces a:hover img { transform: scale(1.02); } .faces a:hover p { color: #fff; } .faces p { margin-top: 10px; font-size: 16px; }
-  .look .row { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--pad); } .look .row .say { padding: 0; }
+  .look .row { grid-area: 1 / 1; padding-left: var(--pad); } .look .row .say { padding: 0; } .look .turn { position: absolute; right: var(--pad); bottom: clamp(28px, 5svh, 55px); }
   .turn { display: flex; gap: 13px; } .turn button { width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 23px; display: grid; place-items: center; transition: opacity .2s; } .turn button::after { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 1.4px 1.4px 0 0; transform: translateX(-2px) rotate(45deg); } .turn button:first-child::after { transform: translateX(2px) rotate(-135deg); } .turn button:hover { background: #ffffff14; } .turn button:disabled { opacity: .28; cursor: default; background: none; }
 
   .last p { max-width: 21.5em; }

@@ -26,7 +26,8 @@
   const order = () => { const o = START.slice(0, 5), seen = new Set(o); /* 五個停點先載，慢網路滑到哪都對得上 */ for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); } return o; };
   async function load() {
     const list = order(), mine = S, box = file; let k = 0;
-    const one = async () => { while (k < list.length && S === mine) { const i = list[k++]; try { box[i] = await get(i); if (S !== mine) return; if (i % 16 === 0 || Math.abs(i - spot()) < 8) open(i); } catch { /* 少一格就用旁邊那格 */ } } };
+    const one = async () => { while (k < list.length && S === mine) { const i = list[k++]; if (k === 6) document.querySelectorAll('.faces img').forEach((e) => { e.loading = 'eager'; });   /* 停點到手就換八張待機，不排在一百多格後面 */
+      try { box[i] = await get(i); if (S !== mine) return; if (i % 16 === 0 || Math.abs(i - spot()) < 8) open(i); } catch { /* 少一格就用旁邊那格 */ } } };
     await Promise.all([one(), one(), one(), one()]);
   }
   async function open(i) {

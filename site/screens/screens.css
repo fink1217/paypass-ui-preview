@@ -89,6 +89,11 @@ html:not(.js) :is(.looks, .hand, .quick, .more-all) { visibility: hidden; }
 }
 /* 手機很矮的時候（瀏覽器上下列都在）：機器裁到燈圈，「刷一下」才留在第一屏 */
 @media (max-width: 599px) and (max-height: 752px) {
-  .stage { --end: 2.273; --w: clamp(214px, (100svh - 194px) / 2.273, 70vw); }
+  .stage { --end: 2.273; --w: clamp(180px, (100svh - 200px) / 2.273, 70vw); }
   .stage::after { content: ""; position: absolute; left: 0; right: 0; top: var(--cut); bottom: 0; background: var(--wall); }
 }
+
+/* 底下不放東西：這頁只有一台機器 */
+.all, .more-all { display: none !important; }
+/* 直式畫面只有一屏：標題留給報讀器，說明不排在機器下面 */
+@media (max-width: 899px), (max-aspect-ratio: 1/1) { .try .say { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

@@ -164,14 +164,13 @@
     await fly.animate([{ transform: 'none' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})` }], ms(340)).finished;
     await fly.animate([{ opacity: 1 }, { opacity: 0 }], ms(180)).finished; fly.remove();
   });
-  addEventListener('hashchange', () => { const x = asked(); if (!x) return; if (x !== look) wear(x); if (board.hidden) expand(true); board.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' }); });
+  addEventListener('hashchange', () => { const x = asked(); if (!x) return; if (x !== look) wear(x); });
 
   /* ───────── 開場：先待機，再自己亮起來 ───────── */
   lcd.tabIndex = 0; choose('ok');
   (async () => {
     look.checked = true; $('.now b').textContent = look.dataset.name; $('.now span').textContent = look.dataset.place;
-    const direct = asked(); if (direct) { expand(true); board.scrollIntoView({ behavior: 'instant' }); }
-    await load(look.value); open(calm.matches || direct ? 'main-search' : 'idle-hotel'); await ready(door.stage);
+        await load(look.value); open(calm.matches ? 'main-search' : 'idle-hotel'); await ready(door.stage);
     if (!calm.matches) { await wait(1900); if (/^idle/.test(door.id) && !held && !turn) door.fire('near'); } near();
   })();
   window.HTTry = { get door() { return door; } };   // 給檢查程式看

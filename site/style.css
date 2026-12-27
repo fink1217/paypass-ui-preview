@@ -107,6 +107,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
      --l0 --r0 是「跟」左邊、「聊」右邊到字框的空白，--dy 是墨水中心離字框中心多少（都是 em，量法見 算img/按鈕.mjs） */
   .btn, .hero .say .btn, .last .btn { --l0: .037em; --r0: .061em; --dy: .0625em; display: inline-block; box-sizing: border-box; min-width: 0; height: 46px; margin: 0; padding: 0 calc(23px - var(--r0)) 0 calc(23px - var(--l0)); border-radius: 23px; background: var(--ink); color: #fff; font-size: var(--m); font-weight: 500; line-height: calc(46px - 2 * var(--dy)); letter-spacing: 0; text-align: left; white-space: nowrap; overflow: hidden; }
 
+  /* 可以點的那一句也用同一種膠囊，只有外框；頭尾的字不同，所以各自量墨水 */
+  .say .link { --l0: .025em; --r0: .025em; --dy: .0525em; display: inline-block; box-sizing: border-box; height: 46px; margin: 24px 0 0; padding: 0 calc(22px - var(--r0)) 0 calc(22px - var(--l0)); border: 1px solid currentColor; border-radius: 23px; font-weight: 500; line-height: calc(44px - 2 * var(--dy)); letter-spacing: 0; white-space: nowrap; } .say .link::after { content: none; }
+  .rule .say .link { --r0: .045em; } .look .say .link { --l0: .15em; --r0: .055em; --dy: .055em; }
+
   header { height: 72px; } .logo svg:first-child { width: 44px; height: 22px; } .logo svg + svg { height: 16px; width: auto; }
   .wide { display: none; } .menu { display: block; font-size: var(--m); } .menu nav { background: var(--wall); border: 0; border-radius: 0; padding: 12px 0; }
 
@@ -149,7 +153,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 16px 0; } foot
   .take main, .take footer, .take header { z-index: 1; } .take header { z-index: 5; } .take main { position: relative; }
   .take .hero, .take .photo, .take .look, .take .last { min-height: 0; height: calc((var(--stay) + 1) * 100lvh); display: block; overflow: visible; pointer-events: none; }
   .take section + section { margin-top: -100lvh; }
-  .take .hero { --stay: .36; } .take .pay { --stay: .84; } .take .rule { --stay: .88; } .take .look { --stay: .89; } .take .last { --stay: .39; }
+  .take .hero { --stay: .36; } .take .pay { --stay: .6; } .take .rule { --stay: .79; } .take .look { --stay: .83; } .take .last { --stay: .39; }
   .take .pin { position: sticky; top: 0; height: 100dvh; min-height: 0; will-change: opacity, transform; } .take .on { pointer-events: auto; }
   .take .rule picture, .take .last picture, .take.live .hero picture { display: none; } .take .hero picture { position: fixed; height: 100lvh; bottom: auto; -webkit-mask: none; mask: none; }
 }

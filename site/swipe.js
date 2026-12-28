@@ -57,3 +57,10 @@
     const edge = () => { back.disabled = box.scrollLeft < 2; next.disabled = box.scrollLeft > box.scrollWidth - box.clientWidth - 2; }; box.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
   });
 })();
+/* 頁面高度補到乘上螢幕倍率也是整數（最多多幾個像素），捲到最底才不會露出一條淺色線 */
+(() => {
+  const root = document.documentElement, foot = document.querySelector('footer'); let add = 0; if (!foot) return;
+  const rest = foot.appendChild(document.createElement('div')), off = (h) => Math.abs(h * devicePixelRatio - Math.round(h * devicePixelRatio));
+  const fit = () => { const h = root.getBoundingClientRect().height - add; let to = Math.ceil(h - .02); for (let k = 1, n = to; k < 9 && off(to) > .01; k++) if (off(n + k) < off(to)) to = n + k; if (Math.abs(to - h - add) > .02) { add = to - h; rest.style.height = add + 'px'; } };
+  new ResizeObserver(fit).observe(root);
+})();

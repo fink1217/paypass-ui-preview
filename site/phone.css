@@ -8,6 +8,7 @@
 @media (max-width: 599px), (min-width: 900px) and (min-aspect-ratio: 1/1) {
   :root { --wall: #ecebe6; --night: #222423; --pad: 24px; --xl: 24px; --l: 24px; --m: 16px; --s: 13px; --sub: #555753; --soft: #c9c9c5; --near: 13px; --in: 34px; --off: 144px; --v: max(100lvh, 216.5vw); }
   html { scroll-padding-top: 0; background: var(--wall); }
+  html.end { background: linear-gradient(var(--wall), var(--wall)) 0 0 / 100% calc(100% - 4px) no-repeat var(--night); }   /* 捲到頁尾：最底一列小數像素、手機捲過頭回彈，露出來的都是夜色 */
   body { background: none; }
   body::before { content: ""; position: fixed; z-index: 0; left: 0; top: 0; width: 100%; height: 100lvh; background: url("img/wall/texture.webp") 50% 0 / cover; pointer-events: none; }
   main > *, .track > * { background-color: var(--wall); } main, .gray { background: var(--wall); }
@@ -148,7 +149,7 @@
 /* ───────── 電腦：同一面牆、同樣的順序和動作，取景是橫的 ─────────
    跟首頁電腦版同一個規矩：產品在右、字在左下同一個位置；沒有圖的段落，標題在左、內容從 --mid 開始 */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  :root { --pad: clamp(48px, 6.6vw, 128px); --xl: clamp(52px, min(5.2vw, 10.4svh), 104px); --l: clamp(42px, min(3.9vw, 7.8svh), 76px); --m: clamp(17px, 1.3vw, 22px); --s: 15px; --eye: 44px; --near: 21px; --in: 34px; --off: clamp(144px, 24svh, 233px); --low: clamp(28px, 5svh, 55px); --mid: 52%; --v: max(100lvh, 52.64vw); --at: .72;
+  :root { --pad: clamp(48px, 6.6vw, 128px); --xl: clamp(52px, min(5.2vw, 10.4svh), 104px); --l: clamp(42px, min(3.9vw, 7.8svh), 76px); --m: clamp(17px, 1.3vw, 22px); --s: 15px; --eye: 44px; --near: 21px; --fall: linear-gradient(var(--wall), #e3e2dd 9svh, #c4c4bf 19.2svh, #8b8c89 32svh, #50524f 43.5svh, #30322f 53.8svh, var(--night) 64svh) /* 鋪滿整段、不留底色：125% 縮放時才不會從邊緣透出一條線 */; --in: 34px; --off: clamp(144px, 24svh, 233px); --low: clamp(28px, 5svh, 55px); --mid: 52%; --v: max(100lvh, 52.64vw); --at: .72;
     --row: calc((var(--l) * 1.26 - var(--m) * 1.96) / 2);   /* 右欄第一行和左邊標題第一行對齊 */ }
   body::before { background: url("img/wall-wide/texture.webp") 50% 0 / cover; }
   /* 字固定在左邊中間、跟右邊的產品同一條水平線（跟首頁同一個位置）；入夜另外留半個螢幕給牆慢慢變暗，字不會落在半亮不暗的地方 */
@@ -169,7 +170,7 @@
 
   /* 段落：有圖的一段就是一屏 */
   .part, .part.flip, .part.fall { position: relative; flex-direction: column; justify-content: center; min-height: 100svh; padding: var(--eye) var(--pad) 0; } .part > .say { margin: 0; padding: 0; }
-  .open + .part { padding-top: var(--eye); } .part.fall, .still.fall.fall, .part.faces.dusk { background: linear-gradient(var(--wall), #e3e2dd 14%, #c4c4bf 30%, #8b8c89 50%, #50524f 68%, #30322f 84%, var(--night)) 0 0 / 100% 64svh no-repeat var(--night); }
+  .open + .part { padding-top: var(--eye); } .part.fall, .still.fall.fall, .part.faces.dusk { background: var(--fall); }
   .part.fall { min-height: 150svh; padding-top: calc(50svh + var(--eye)); } .part.fall > .pic { top: calc(50svh + 88px); }
   .part.fall > .pic.tile { height: calc(100svh - 88px); min-height: 0; }
   .part.one, .open + .part.one, .text, .open + .text { display: grid; grid-template-columns: var(--mid) minmax(0, 1fr); align-items: start; min-height: 0; padding: var(--off) var(--pad) 0; } .part.one > *, .text > * { grid-column: 2; margin: 0 !important; padding: 0 !important; } .part.one > .say, .text > :is(h1, h2) { grid-column: 1; grid-row: 1 / span 9; } .part.one > .say + *, .text > :is(h1, h2) + * { margin-top: var(--row) !important; }
@@ -207,9 +208,9 @@
   .text.doc { padding-top: clamp(144px, 21svh, 200px); } .jump { gap: 8px 34px; } .jump a { font-size: var(--m); } .text.group { padding-top: 110px; } .folds summary, .facts button { font-size: var(--m); } .folds summary:hover { color: var(--sub); } .text.group > h2 + .folds { margin-top: calc(var(--row) - 12px) !important; } .jump a { line-height: 40px; }
 
   /* 收尾：首頁最後那個停點 */
-  .last { justify-content: center; min-height: 150svh; margin-top: 0; padding: calc(50svh + var(--eye)) var(--pad) 0; background: linear-gradient(var(--wall), #e3e2dd 14%, #c4c4bf 30%, #8b8c89 50%, #50524f 68%, #30322f 84%, var(--night)) 0 0 / 100% 62svh no-repeat var(--night); --lift: 50svh; --at: .75; } .last p { max-width: 21.5em; margin-top: var(--near); } .part.one + .last, .gray + .last, .text + .last { margin-top: var(--off); }
-  .dark ~ .last, .dusk ~ .last, .fall ~ .last { --lift: 0px; min-height: 100svh; margin-top: 0; padding-top: var(--eye); background: var(--night); }
-  .last::before { background: url("img/take-wide/103.webp") calc(var(--at) * 100%) 50% / auto calc(var(--v) * 1.12) no-repeat; filter: none; -webkit-mask: linear-gradient(transparent, #000 34%, #000 82%, transparent); mask: linear-gradient(transparent, #000 34%, #000 82%, transparent); }
+  .last { justify-content: center; min-height: 150svh; margin-top: 0; padding: calc(50svh + var(--eye)) var(--pad) 0; background: var(--fall); --lift: 50svh; --at: .75; } .last p { max-width: 21.5em; margin-top: var(--near); } .part.one + .last, .gray + .last, .text + .last { margin-top: var(--off); }
+  .dark ~ .last, .dusk ~ .last, .fall ~ .last { --lift: 0px; min-height: 100svh; margin-top: -1px; padding-top: var(--eye); background: var(--night); }
+  .last::before { background: url("img/take-wide/090.webp") calc(var(--at) * 100%) 50% / auto calc(var(--v) * 1.12) no-repeat; filter: none; -webkit-mask: linear-gradient(transparent, #000 34%, #000 82%, transparent); mask: linear-gradient(transparent, #000 34%, #000 82%, transparent); }
   footer { padding: 55px var(--pad); font-size: 14px; } footer nav { display: flex; gap: 0 34px; margin: 21px 0 13px; } footer a { padding: 9px 0; }
 }
 .turn { display: none; }

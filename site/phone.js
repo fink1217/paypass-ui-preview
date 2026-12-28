@@ -21,3 +21,5 @@
   const run = () => facts(small.matches);
   small.addEventListener('change', run); run();
 })();
+/* 頁尾進畫面時，網頁底色換成夜色 */
+new IntersectionObserver(([e]) => document.documentElement.classList.toggle('end', e.isIntersecting)).observe(document.querySelector('footer'));
